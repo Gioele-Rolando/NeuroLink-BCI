@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "NeuroLink BCI: 4-Channel Active Dry-Electrode EEG & Multimodal Biometric System for Ultracortex Mark IV"
+message: "If you use, reference, or build upon the NeuroLink BCI hardware or software, please cite this repository."
+type: software
+authors:
+  - given-names: "Gioele"
+    family-names: "Rolando"
+    alias: "Gioele-Rolando"
+repository-code: "https://github.com/Gioele-Rolando/NeuroLink-BCI"
+url: "https://gioele-rolando.github.io/NeuroLink-BCI/"
+version: "v4.2.0"
+date-released: "2026-12-10"
+license:
+  - "GPL-3.0-or-later"
+  - "CC-BY-NC-SA-4.0"
+keywords:
+  - "brain-computer-interface"
+  - "eeg"
+  - "active-electrodes"
+  - "ultracortex"
+  - "esp32-s3"
+  - "ads1220"
+  - "ina333"
+  - "openscad"
+  - "biometrics"
+  - "threejs"
