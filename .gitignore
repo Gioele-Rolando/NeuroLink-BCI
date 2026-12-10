@@ -1,0 +1,23 @@
+# Environment & credentials (never commit tokens)
+.env
+*.env
+
+# Python bytecode & scratch
+__pycache__/
+*.py[cod]
+*.log
+
+# Legacy / unorganized root drafts & raw exports (kept locally on disk only)
+stl/
+stl_nape_box/
+reference_openbci/
+ultracortex_m4_official/
+py.py
+Ear_Clip.*
+Nape_Box_*
+Pogo_Eholder*
+Render_*
+Sagoma_Stampa_1a1_A4.pdf
+Tavola_Tecnica_Scatola_Nuca_A3.*
+Poster_Architettura_Segnali_e_Pinout_A2.svg
+test_eholder_mod.png
