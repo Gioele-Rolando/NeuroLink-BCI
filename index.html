@@ -1,625 +1,760 @@
 <!DOCTYPE html>
-<!-- Copyright (c) 2026 Gioele Rolando (@Gioele-Rolando) | NeuroLink BCI v4.2 | GPL-3.0-or-later -->
-<html lang="it">
+<!-- Copyright (c) 2026 Gioele Rolando (@Gioele-Rolando) | NeuroLink BCI | Software: GPL-3.0-or-later | Hardware & Docs: CC BY-NC-SA 4.0 -->
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuroLink BCI v4.2 Hex-Light — Studio 3D Completo, Onde Live &amp; Pinout</title>
+<title>NeuroLink BCI - Active Dry-Electrode EEG for Ultracortex Mark IV</title>
+<meta name="description" content="Open-hardware 4-channel active dry-electrode EEG and multimodal biometric BCI by Gioele Rolando, with parametric OpenSCAD files, live EEG/IMU filter simulator, and WebGL 3D Studio.">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%; height: 100%; overflow: hidden;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #060a12; color: #e2e8f0;
+  :root {
+    --bg: #0c0e12;
+    --surface: #14171f;
+    --surface-2: #1b202b;
+    --border: #262c3a;
+    --text: #edeff4;
+    --text-muted: #98a2b3;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --accent-fg: #051b12;
+    --accent-tint: rgba(16, 185, 129, 0.09);
+    --scope-bg: #0f1218;
+    --scope-grid: #1e2431;
+    --radius-lg: 8px;
+    --radius-sm: 6px;
+    --font-sans: "Plus Jakarta Sans", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
   }
-  .app { display: flex; flex-direction: column; width: 100%; height: 100%; }
-  header {
-    min-height: 48px; background: #0d1526; border-bottom: 1px solid #1e293b;
-    padding: 6px 14px; display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; flex-wrap: wrap; z-index: 20;
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f7f9;
+      --surface: #fbfcfd;
+      --surface-2: #eceff4;
+      --border: #d5dbe3;
+      --text: #141820;
+      --text-muted: #4b5563;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-fg: #f8fafc;
+      --accent-tint: rgba(5, 150, 105, 0.08);
+      --scope-bg: #f1f4f8;
+      --scope-grid: #dce2ea;
+    }
   }
-  .brand { display: flex; align-items: center; gap: 9px; }
-  .badge { background: linear-gradient(135deg, #0284c7, #10b981); color: #fff; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; }
-  .brand h1 { font-size: 13.5px; font-weight: 700; color: #f8fafc; }
-  .toolbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .slider-pill {
-    display: flex; align-items: center; gap: 7px; background: #162033;
-    border: 1px solid #334155; padding: 4px 10px; border-radius: 6px; font-size: 12px;
+
+  html[data-theme="light"] {
+    --bg: #f6f7f9;
+    --surface: #fbfcfd;
+    --surface-2: #eceff4;
+    --border: #d5dbe3;
+    --text: #141820;
+    --text-muted: #4b5563;
+    --accent: #059669;
+    --accent-hover: #047857;
+    --accent-fg: #f8fafc;
+    --accent-tint: rgba(5, 150, 105, 0.08);
+    --scope-bg: #f1f4f8;
+    --scope-grid: #dce2ea;
   }
-  .slider-pill label { color: #38bdf8; font-weight: 700; }
-  input[type=range] { accent-color: #38bdf8; cursor: pointer; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* Single-line Nav (64px max) */
+  .site-nav {
+    position: sticky; top: 0; z-index: 30;
+    height: 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; height: 100%; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .wordmark { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
+  .nav-links { display: flex; align-items: center; gap: 20px; }
+  .nav-links a:not(.btn) { font-size: 14px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+  .nav-links a:not(.btn):hover { color: var(--text); }
+
+  /* Uniform Control Buttons & Radius (6px) */
   .btn {
-    background: #162033; color: #e2e8f0; border: 1px solid #334155;
-    padding: 5px 9px; border-radius: 6px; font-size: 11.2px; font-weight: 600;
-    cursor: pointer; transition: 0.15s; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 9px 15px; border-radius: var(--radius-sm);
+    font-family: var(--font-sans); font-size: 13.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    cursor: pointer; white-space: nowrap;
+    transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
   }
-  .btn:hover { background: #26344d; border-color: #38bdf8; }
-  .btn.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
-  .btn.green.active { background: #059669; border-color: #34d399; }
-  .btn.amber.active { background: #b45309; border-color: #fbbf24; color: #fff; }
-  .btn.red { background: #7f1d1d; border-color: #f87171; }
+  .btn:hover { border-color: var(--accent); background: var(--surface-2); }
+  .btn:active { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accent); color: var(--accent-fg);
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+  .btn.is-active {
+    background: var(--accent); border-color: var(--accent); color: var(--accent-fg);
+  }
+  .btn-nav { padding: 6px 12px; font-size: 13px; }
 
-  .workspace {
-    flex: 1; min-height: 0; min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(340px, 1fr) 405px;
-    grid-template-rows: minmax(260px, 1fr) 212px;
+  /* Section 1: Asymmetric Split Hero (Fits initial viewport) */
+  .hero {
+    min-height: calc(100dvh - 64px);
+    display: flex; align-items: center;
+    padding: 40px 0 48px;
   }
-  #viewport {
-    grid-column: 1; grid-row: 1;
-    position: relative; min-width: 320px; min-height: 260px; overflow: hidden;
-    background: radial-gradient(circle at 48% 45%, #132038 0%, #050810 100%);
+  .hero-grid {
+    display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center;
   }
-  .cam-bar {
-    position: absolute; top: 10px; left: 10px; right: 10px;
-    display: flex; flex-wrap: wrap; gap: 5px; z-index: 8; pointer-events: none;
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent); margin-bottom: 14px;
   }
-  .cam-bar .btn { pointer-events: auto; background: rgba(13, 21, 38, 0.88); backdrop-filter: blur(4px); }
-  .legend-pill {
-    position: absolute; bottom: 8px; left: 10px; z-index: 8;
-    background: rgba(10, 16, 28, 0.88); border: 1px solid #1e293b;
-    padding: 5px 10px; border-radius: 6px; font-size: 11px; color: #94a3b8;
-    pointer-events: none;
+  .hero h1 {
+    font-size: clamp(1.85rem, 3.0vw, 2.7rem);
+    font-weight: 700; letter-spacing: -0.03em; line-height: 1.06;
+    margin-bottom: 16px;
   }
-  #labelsLayer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
-  .tag3d {
-    position: absolute; transform: translate(-50%, -100%);
-    background: rgba(9, 14, 26, 0.88); border: 1px solid #38bdf8;
-    color: #f8fafc; padding: 2px 6px; border-radius: 4px;
-    font-size: 10px; font-weight: 700; white-space: nowrap;
-    pointer-events: auto; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  .hero-sub {
+    font-size: 16.5px; color: var(--text-muted); max-width: 46ch; margin-bottom: 26px;
   }
-  .tag3d:hover { background: #0284c7; border-color: #fff; }
+  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hero-media {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; aspect-ratio: 4 / 3;
+  }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* LIVE OSCILLOSCOPE DOCK */
-  .scope-dock {
-    grid-column: 1; grid-row: 2;
-    background: #090e1a; border-top: 1px solid #1e293b;
-    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  /* Shared Section Structure (No eyebrows on Sections 2-5) */
+  .section { padding: 72px 0; border-top: 1px solid var(--border); }
+  .sec-head { max-width: 62ch; margin-bottom: 32px; }
+  .sec-head h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 10px;
   }
-  .scope-hdr {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 5px 10px; background: #0e1729; border-bottom: 1px solid #1e293b;
-    gap: 6px; flex-wrap: wrap;
-  }
-  .scope-title { font-size: 11.2px; font-weight: 700; color: #38bdf8; }
-  .scenario-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-  .scope-body { flex: 1; display: flex; min-height: 0; }
-  .scope-channels {
-    width: 220px; border-right: 1px solid #1e293b; display: flex; flex-direction: column;
-    justify-content: space-around; padding: 3px 6px; background: #0b1120;
-  }
-  .ch-row {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 10.3px; padding: 2px 5px; border-radius: 4px; cursor: pointer;
-    border-left: 3px solid transparent;
-  }
-  .ch-row:hover { background: #1e293b; }
-  .ch-val { font-family: Consolas, monospace; font-weight: 700; font-size: 10px; }
-  #scopeCanvas { flex: 1; width: 100%; height: 100%; display: block; min-width: 120px; }
+  .sec-head p { font-size: 15.5px; color: var(--text-muted); }
 
-  /* RIGHT 4-TAB SIDEBAR */
-  aside {
-    grid-column: 2; grid-row: 1 / span 2;
-    background: #0a101d; border-left: 1px solid #1e293b;
-    display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  /* Section 2: 4-Cell Asymmetric Bento Grid */
+  .bento-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
   }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #0e1729; border-bottom: 1px solid #1e293b; }
-  .tab-btn {
-    padding: 9px 4px; font-size: 11px; font-weight: 700; color: #94a3b8;
-    background: transparent; border: none; border-bottom: 2px solid transparent;
-    cursor: pointer; transition: 0.15s;
+  .bento-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
   }
-  .tab-btn:hover { color: #e2e8f0; }
-  .tab-btn.active { color: #38bdf8; border-bottom-color: #38bdf8; background: #111c33; }
-  .tab-pane { display: none; flex: 1; overflow-y: auto; padding: 11px 13px; }
-  .tab-pane.active { display: block; }
+  .bento-card.tinted { background: var(--accent-tint); border-color: var(--accent); }
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .bento-card h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .bento-card p { font-size: 14px; color: var(--text-muted); }
 
-  .sec-h { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #38bdf8; margin: 10px 0 6px; font-weight: 800; }
-  .sec-h:first-child { margin-top: 0; }
-  .card {
-    background: #11192b; border: 1px solid #24324a; border-radius: 7px;
-    padding: 10px; font-size: 11.6px; line-height: 1.46; margin-bottom: 8px;
+  .photo-pair {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   }
-  .card h3 { font-size: 12.8px; color: #facc15; margin-bottom: 4px; }
-  .kv { display: grid; grid-template-columns: 88px 1fr; gap: 4px 6px; font-size: 11px; margin-top: 6px; }
-  .kv .k { color: #94a3b8; font-weight: 700; }
-  .chain-pill {
-    margin-top: 7px; padding: 6px 8px; border-radius: 5px;
-    background: #0c2340; border: 1px solid #0284c7; font-size: 10.6px; color: #bae6fd;
+  .photo-pair img {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
   }
-  .warn-pill {
-    margin-top: 6px; padding: 6px 8px; border-radius: 5px;
-    background: #351114; border: 1px solid #ef4444; font-size: 10.6px; color: #fecaca;
+  .metric-big {
+    font-family: var(--font-mono); font-size: clamp(2.4rem, 4vw, 3.2rem);
+    font-weight: 700; letter-spacing: -0.04em; color: var(--accent); line-height: 1;
   }
-  .layer-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.4px; padding: 3px 0; }
-  .layer-row label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
-  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .mono-meta {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted);
+  }
+  .cad-shot {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+  }
+  .rules-list { list-style: none; display: grid; gap: 10px; font-size: 14px; }
+  .rules-list li { color: var(--text-muted); }
+  .rules-list strong { color: var(--text); font-family: var(--font-mono); font-size: 13px; }
+  .doc-links { display: flex; gap: 10px; flex-wrap: wrap; }
 
-  .pin-sel { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-  .pin-table { width: 100%; border-collapse: collapse; font-size: 10.8px; margin-top: 6px; }
-  .pin-table th, .pin-table td { border: 1px solid #1e293b; padding: 4px 6px; text-align: left; }
-  .pin-table th { background: #162033; color: #38bdf8; }
-  .pin-table tr.clickable:hover { background: #162947; cursor: pointer; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
-
-  .route-btn {
-    width: 100%; text-align: left; background: #11192b; border: 1px solid #24324a;
-    color: #e2e8f0; border-radius: 6px; padding: 7px 9px; margin-bottom: 6px;
-    cursor: pointer; font-size: 11.2px; transition: 0.15s;
+  /* Section 3: Interactive 3D CAD Studio (8fr / 4fr Workbench) */
+  .studio-header-row {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 24px;
   }
-  .route-btn:hover, .route-btn.active { border-color: #38bdf8; background: #132542; }
+  .studio-header-row .sec-head { margin-bottom: 0; }
+  .studio-grid {
+    display: grid; grid-template-columns: 8fr 4fr; gap: 16px; align-items: stretch;
+  }
+  .viewport-box {
+    position: relative; height: 500px; min-height: 360px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .viewport-box canvas { display: block; width: 100%; height: 100%; outline: none; }
+  .vp-status {
+    position: absolute; bottom: 10px; left: 12px;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted);
+    background: var(--bg); border: 1px solid var(--border); padding: 4px 9px;
+    border-radius: var(--radius-sm); pointer-events: none;
+  }
+  .studio-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 18px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .ctrl-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600; margin-bottom: 7px;
+  }
+  .ctrl-label span.mono { font-family: var(--font-mono); color: var(--accent); font-size: 12.5px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .inspector-box {
+    margin-top: auto; padding: 14px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 13px;
+  }
+  .inspector-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .inspector-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 6px; }
+  .inspector-box code {
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+  }
 
-  #loading {
-    position: fixed; inset: 0; background: #060a12; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 8px; z-index: 99;
+  /* Section 4: Interactive EEG & IMU Artifact Simulator */
+  .sim-shell {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .sim-toolbar {
+    padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .motion-ctrl {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .motion-slider-wrap { display: flex; align-items: center; gap: 8px; min-width: 210px; font-size: 13px; }
+  .motion-slider-wrap span.mono { font-family: var(--font-mono); color: var(--accent); min-width: 52px; }
+  .sim-body {
+    display: grid; grid-template-columns: 240px 1fr; min-height: 290px;
+  }
+  .sim-channels {
+    border-right: 1px solid var(--border); padding: 10px 12px;
+    display: flex; flex-direction: column; justify-content: space-around; gap: 6px;
+  }
+  .sim-ch {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 8px; border-radius: var(--radius-sm); border-left: 3px solid var(--border);
+    font-size: 12.5px; cursor: pointer;
+  }
+  .sim-ch:hover { background: var(--surface-2); }
+  .sim-ch .val { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+  .sim-canvas-wrap { position: relative; min-height: 290px; background: var(--scope-bg); }
+  #simCanvas { display: block; width: 100%; height: 100%; }
+
+  /* Section 5: 2x2 Spec Card Grid (no 10-row hairline tables) */
+  .spec-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .spec-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .spec-card h3 { font-size: 16px; font-weight: 700; }
+  .spec-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent); }
+  .spec-card p { font-size: 14px; color: var(--text-muted); }
+  .lab-shot {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border-radius: var(--radius-sm); border: 1px solid var(--border);
+  }
+
+  /* Minimalist Footer */
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0;
+    font-size: 13.5px; color: var(--text-muted);
+  }
+  .footer-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .footer-links a:hover { color: var(--text); }
+
+  /* Explicit < 768px Responsive Collapse */
+  @media (max-width: 768px) {
+    .container, .nav-inner { padding-left: 16px; padding-right: 16px; }
+    .nav-links { gap: 8px; }
+    .btn-nav { padding: 7px 10px; font-size: 12px; }
+    .nav-links a.hide-sm { display: none; }
+    .hero-grid > *, .studio-grid > *, .sim-body > *, .bento-card { min-width: 0; }
+    .motion-slider-wrap { min-width: 0; width: 100%; }
+    .hero { min-height: auto; padding: 28px 0 40px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+    .section { padding: 48px 0; }
+    .span-7, .span-5 { grid-column: span 12; }
+    .studio-grid { grid-template-columns: 1fr; }
+    .viewport-box { height: 340px; min-height: 300px; }
+    .sim-body { grid-template-columns: 1fr; }
+    .sim-channels { border-right: none; border-bottom: 1px solid var(--border); }
+    .spec-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div id="loading">
-  <div style="font-size:18px;font-weight:800;color:#38bdf8;">Caricamento NeuroLink BCI v4.2 Hex-Light Studio...</div>
-  <div style="font-size:12px;color:#94a3b8;">Mesh reali stl_v4 (Pogo v6.1, Cap v4.1, Cap Lock v1, Bay v4.2, Spider, LiPo Pod) &amp; Ultracortex M4</div>
-</div>
 
-<div class="app">
-  <header>
-    <div class="brand">
-      <span class="badge">NEUROLINK v4.2 HEX-LIGHT</span>
-      <h1>Studio 3D Esplosivo: Component Bay (~20.8 g), Elettrodi Pogo v6.1, Cable Management &amp; Onde</h1>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="wordmark">NeuroLink BCI</a>
+    <div class="nav-links">
+      <a href="#hardware" class="hide-sm">Hardware</a>
+      <a href="#studio" class="hide-sm">3D Studio</a>
+      <a href="#simulator" class="hide-sm">Simulator</a>
+      <a href="#specs" class="hide-sm">Specs</a>
+      <button type="button" class="btn btn-nav" id="themeToggle" onclick="toggleTheme()">Light mode</button>
+      <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener" class="btn btn-primary btn-nav">GitHub</a>
     </div>
-    <div class="toolbar">
-      <div class="slider-pill">
-        <label for="explodeRange">Esplosione: <span id="explodeVal">0%</span></label>
-        <input id="explodeRange" type="range" min="0" max="100" value="0" style="width:118px;">
-      </div>
-      <button class="btn" id="btnAnim">&#9654; Esplodi Auto</button>
-      <button class="btn amber active" id="btnLipo">&#128267; Modulo LiPo Futuro: ON</button>
-      <button class="btn active" id="btnPulses">&#9889; Flusso Segnali</button>
-      <button class="btn active" id="btnTags">&#127991; Etichette 3D</button>
-      <button class="btn" id="btnXray">X-Ray</button>
-    </div>
-  </header>
-
-  <div class="workspace">
-    <!-- 3D INTERACTIVE VIEWPORT -->
-    <div id="viewport">
-      <div class="cam-bar">
-        <button class="btn active" onclick="setCam('full', this)">Casco Completo</button>
-        <button class="btn" onclick="setCam('cables', this)">Cable Management</button>
-        <button class="btn" onclick="setCam('nape', this)">Zoom Component Bay v4.2</button>
-        <button class="btn" onclick="setCam('inside', this)">Interno 5 PCB</button>
-        <button class="btn" onclick="setCam('electrode', this)">Focus Elettrodo v4.1</button>
-        <button class="btn" onclick="setCam('bio', this)">Braccialetto &amp; Arduino</button>
-      </div>
-      <div id="labelsLayer"></div>
-      <div class="legend-pill">
-        <b>3D:</b> SX Ruota · DX Sposta · Rotella Zoom · <b>Click su qualsiasi STL o onda</b> per pinout reale v4.2 e origine segnale
-      </div>
-    </div>
-
-    <!-- LIVE SYNCHRONIZED BRAINWAVE & BIOMETRIC OSCILLOSCOPE -->
-    <div class="scope-dock">
-      <div class="scope-hdr">
-        <span class="scope-title">&#128200; ONDE CEREBRALI &amp; SENSORI BIOMETRICI (SINCRONIZZATI CON HOTSPOT CORTICALI)</span>
-        <div class="scenario-btns">
-          <button class="btn active" id="sc-alpha" onclick="setScenario('alpha', this)">&#129496; Occhi Chiusi (Alpha POz)</button>
-          <button class="btn" id="sc-focus" onclick="setScenario('focus', this)">&#129504; Focus / Calcolo (Beta Fp1-2)</button>
-          <button class="btn" id="sc-motor" onclick="setScenario('motor', this)">&#9995; Moto Mano DX (Mu C3)</button>
-          <button class="btn" id="sc-ssvep" onclick="setScenario('ssvep', this)">&#9889; SSVEP 12Hz (Arduino)</button>
-          <button class="btn" id="sc-motion" onclick="setScenario('motion', this)">&#127939; Test Movimento</button>
-          <button class="btn green active" id="btnIca" onclick="toggleIca()">Filtro MPU-9250 ICA: ON</button>
-        </div>
-      </div>
-      <div class="scope-body">
-        <div class="scope-channels">
-          <div class="ch-row" style="border-left-color:#f472b6;" onclick="focusSignal('CH1')">
-            <span style="color:#f472b6;font-weight:700;">CH1 Fp1 (WCMCU+Pogo)</span><span class="ch-val" id="val-ch1">18 µV</span>
-          </div>
-          <div class="ch-row" style="border-left-color:#38bdf8;" onclick="focusSignal('CH2')">
-            <span style="color:#38bdf8;font-weight:700;">CH2 Fp2 (WCMCU+Pogo)</span><span class="ch-val" id="val-ch2">16 µV</span>
-          </div>
-          <div class="ch-row" style="border-left-color:#4ade80;" onclick="focusSignal('CH3')">
-            <span style="color:#4ade80;font-weight:700;">CH3 C3  (Motoria SX)</span><span class="ch-val" id="val-ch3">22 µV</span>
-          </div>
-          <div class="ch-row" style="border-left-color:#facc15;" onclick="focusSignal('CH4')">
-            <span style="color:#facc15;font-weight:700;">CH4 POz (Visiva Alpha)</span><span class="ch-val" id="val-ch4">58 µV</span>
-          </div>
-          <div class="ch-row" style="border-left-color:#c084fc;" onclick="focusSignal('MPU9250')">
-            <span style="color:#c084fc;font-weight:700;">IMU MPU-9250 (Nuca I2C)</span><span class="ch-val" id="val-imu">0.02 G</span>
-          </div>
-          <div class="ch-row" style="border-left-color:#10b981;" onclick="focusSignal('BIO')">
-            <span style="color:#10b981;font-weight:700;">BIO (GSR · NTC · PPG)</span><span class="ch-val" id="val-bio">68 BPM · 33.4°C</span>
-          </div>
-        </div>
-        <canvas id="scopeCanvas"></canvas>
-      </div>
-    </div>
-
-    <!-- RIGHT 4-TAB ENGINEERING SIDEBAR -->
-    <aside>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('tab-inspect', this)">Ispettore</button>
-        <button class="tab-btn" onclick="openTab('tab-pinout', this)">Pinout v4.2</button>
-        <button class="tab-btn" onclick="openTab('tab-cables', this)">Cablaggio</button>
-        <button class="tab-btn" onclick="openTab('tab-specs', this)">Pesi &amp; BOM</button>
-      </div>
-
-      <!-- TAB 1: INSPECTOR & LAYERS -->
-      <div id="tab-inspect" class="tab-pane active">
-        <div class="sec-h">Origine Segnale &amp; Scheda Pezzo</div>
-        <div id="inspectorCard" class="card"></div>
-
-        <div class="sec-h">Visibilità Livelli 3D</div>
-        <div class="card">
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('brain', this.checked)"><span class="sw" style="background:#f472b6"></span>Corteccia 3D &amp; Hotspot Onde</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('helmet', this.checked)"><span class="sw" style="background:#cbd5e1"></span>Casco Ultracortex Mark IV (M)</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('electrodes', this.checked)"><span class="sw" style="background:#10b981"></span>4× Elettrodi v4.1 (Pogo v6.1 + Molla Inv + Lock)</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('cables', this.checked)"><span class="sw" style="background:#f97316"></span>Cable Management + Clip Strut</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('shells', this.checked)"><span class="sw" style="background:#0284c7"></span>Spider Mount + LiPo Pod + Bay v4.2 Base/Lid</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('pcbs', this.checked)"><span class="sw" style="background:#22c55e"></span>5× PCB Reali + 100µF + 7× Dupont</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('peripherals', this.checked)"><span class="sw" style="background:#a855f7"></span>Braccialetto Bio + Arduino SSVEP</label></div>
-        </div>
-
-        <div class="sec-h">Sezione Orizzontale 3D</div>
-        <div class="card" style="display:flex;align-items:center;gap:8px;font-size:11.4px;">
-          <input id="clipEn" type="checkbox" onchange="updateClip()"><span>Taglio</span>
-          <input id="clipY" type="range" min="-20" max="155" value="155" style="flex:1;" oninput="updateClip()">
-        </div>
-      </div>
-
-      <!-- TAB 2: INTERACTIVE PINOUT -->
-      <div id="tab-pinout" class="tab-pane">
-        <div class="sec-h">Modulo / Sequenza Saldatura</div>
-        <div class="pin-sel">
-          <button class="btn active" onclick="showPinout('patchbay', this)">Patch Bay 7×</button>
-          <button class="btn" onclick="showPinout('esp32', this)">ESP32-S3</button>
-          <button class="btn" onclick="showPinout('wcmcu', this)">WCMCU-333</button>
-          <button class="btn" onclick="showPinout('adc', this)">2× CJMCU-1220</button>
-          <button class="btn" onclick="showPinout('power', this)">HC-5509 &amp; MPU</button>
-          <button class="btn" onclick="showPinout('solder', this)">Ordine Saldature 1–7</button>
-        </div>
-        <div id="pinoutContainer" class="card"></div>
-      </div>
-
-      <!-- TAB 3: CABLE MANAGEMENT -->
-      <div id="tab-cables" class="tab-pane">
-        <div class="sec-h">Percorsi Cavi 30AWG &amp; Tasche Drop-In</div>
-        <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Clicca una tratta per illuminare quel cavo in neon sul casco 3D e verificare l'ingresso nella Component Bay v4.2.</p>
-        <div id="cableList"></div>
-        <button class="btn" style="width:100%;margin-top:4px;" onclick="highlightRoute(null)">Ripristina Tutti i Cavi</button>
-      </div>
-
-      <!-- TAB 4: WEIGHTS, SPECIFICATIONS & BOM -->
-      <div id="tab-specs" class="tab-pane">
-        <div class="sec-h">Architettura Elettrica Reale v4.2</div>
-        <div class="card">
-          <table class="pin-table">
-            <tr><th>Modulo / Parametro</th><th>Specifica Misurata</th></tr>
-            <tr><td>Pre-Amp @ 0 cm</td><td>4× <b>WCMCU-333 (INA333)</b> @ <b>3.3V</b> · VIN- &#8596; VREF</td></tr>
-            <tr><td>Molla Elettrodo</td><td><b>Molla conica INVERTITA</b>: Ø7 mm UP sotto Cap · Ø5 mm DOWN su Pogo v6.1</td></tr>
-            <tr><td>ADC 24-bit SPI</td><td>2× <b>CJMCU-1220</b> (20×22 mm, tol 2.0) · <b>CLK &rarr; GND</b>!</td></tr>
-            <tr><td>IMU Cancellazione Moto</td><td><b>MPU-9250/6500</b> bare (26×15 mm, dissaldata) · I2C 0x68</td></tr>
-            <tr><td>MCU Elaborazione</td><td><b>ESP32-S3 SuperMini</b> (18×23.5 mm) · USB-C @ X=-12.5</td></tr>
-            <tr><td>Charger + Alimentazione</td><td><b>HC-5509</b> (20×27 mm, USB +1.5mm) &middot; <b>OUT+ &rarr; ESP 5V</b></td></tr>
-            <tr><td>Fissaggio PCB / Lid</td><td><b>ZERO viti</b>: Biadesivo 3M in angoli L + 4× Snap Tabs</td></tr>
-          </table>
-        </div>
-        <div class="sec-h">Pesi Reali STL v4.2 (PLA 1.24 g/cm³ · ~86% sliced)</div>
-        <div class="card">
-          <table class="pin-table">
-            <tr><th>File STL (`stl_v4/`)</th><th>Volume</th><th>Peso Bambu A1</th></tr>
-            <tr><td><b>04a_Component_Bay_Base</b></td><td>11.73 cm³</td><td>~12.5 g (14.6 g sol.)</td></tr>
-            <tr><td><b>04b_Component_Bay_Lid</b></td><td>7.74 cm³</td><td>~8.3 g (9.6 g sol.)</td></tr>
-            <tr><td><b>TOTALE BAY (04a+04b)</b></td><td><b>19.47 cm³</b></td><td><b>~20.8 g</b> (budget 20–30g!)</td></tr>
-            <tr><td><b>05_Helmet_Spider_Mount</b></td><td>4.89 cm³</td><td>~5.2 g (6.1 g sol.)</td></tr>
-            <tr><td><b>01_Pogo_Eholder_v6_1</b> (`stl/a.stl`)</td><td>1.21 cm³</td><td>~1.3 g (1.5 g sol.)</td></tr>
-            <tr><td><b>02a+02b_Cap_v4_1</b> (reale)</td><td>6.04 cm³</td><td>~6.5 g (7.5 g sol.)</td></tr>
-            <tr><td><b>03_Octabolt_Cap_Lock_v1</b> (opz.)</td><td>4.48 cm³</td><td>~4.8 g (non usato su Full Octa)</td></tr>
-            <tr><td><b>06_Future_LiPo_Pod_Base</b></td><td>8.43 cm³</td><td>~9.0 g (10.5 g sol.)</td></tr>
-          </table>
-        </div>
-        <div class="sec-h">Viteria Ridotta all'Ossso</div>
-        <div class="card">
-          Solo <b>4× viti M3</b> nei 4 fori liberi d'angolo <code>(±30.5, ±29.5)</code> per unire Component Bay + Spider (+ eventuale LiPo Pod) su Plane 8 del casco. Nessuna vite per PCB o coperchio!
-        </div>
-      </div>
-    </aside>
   </div>
-</div>
+</nav>
+
+<main>
+  <!-- Section 1: Asymmetric Split Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">OPEN HARDWARE BCI BY GIOELE ROLANDO</div>
+        <h1>Active dry-electrode EEG for Ultracortex Mark IV.</h1>
+        <p class="hero-sub">Four local INA333 pre-amplifiers, dual 24-bit ADCs, and an IMU motion filter inside a 20.8 g snap-fit rear bay.</p>
+        <div class="hero-actions">
+          <a href="#studio" class="btn btn-primary">Open 3D Studio</a>
+          <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener" class="btn">Repository</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="renders_v4/04_Casco_Completo_v4_2_Assemblato_Cablato.png" width="1920" height="1440" alt="Assembled NeuroLink BCI headset on Ultracortex Mark IV frame">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Hardware Overview (4-Cell Asymmetric Bento) -->
+  <section id="hardware" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Built and tested on printed hardware.</h2>
+        <p>Every enclosure tolerance was measured against real PCBs and Bambu Lab A1 PLA prints, keeping all electronics screwless.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card span-7">
+          <div class="photo-pair">
+            <img src="docs/photos/03_ultracortex_helmet_prototype.jpg" width="576" height="738" alt="Ultracortex helmet frame with Full Octa electrode">
+            <img src="docs/photos/01_full_octa_active_electrode.jpg" width="472" height="645" alt="Assembled Full Octa active dry electrode in hand">
+          </div>
+          <div>
+            <h3>Full Octa Active Dry Electrode (0 cm Pre-Amp)</h3>
+            <p>Each scalp node stacks a 6-pin gold Pogo header, custom Pogo Eholder (1.21 cm3), an internal copper conical spring inside the Octabolt slot, and a friction-fit WCMCU-333 cap with a flush 4-pin Dupont socket.</p>
+          </div>
+        </div>
+
+        <div class="bento-card span-5">
+          <div>
+            <div class="metric-big">20.8 g</div>
+            <div class="mono-meta">19.47 cm3 PLA (Base 11.73 cm3 + Lid 7.74 cm3)</div>
+          </div>
+          <div>
+            <h3>Hex-Light Rear Component Bay</h3>
+            <p>Measures 82 x 80 x 13.8 mm with zero internal PCB screws and zero lid screws. Uses 3M foam tape inside open L-cradles, 7 drop-in Dupont pockets blocked by 26.7 mm lid stop ribs, and a -14 mm Spider Mount offset to clear POz.</p>
+          </div>
+          <img class="cad-shot" src="renders_v4/03_Stack_Nuca_Spider_LiPo_ComponentBay.png" width="1920" height="1440" alt="Spider Mount, optional LiPo Pod, and Component Bay stack">
+        </div>
+
+        <div class="bento-card span-5">
+          <img class="cad-shot" src="renders_v4/02_Component_Bay_v4_2_HexLight_Interno_5PCB.png" width="1920" height="1440" alt="Internal 5-PCB bay layout">
+          <div>
+            <h3>Five-Board Internal Layout</h3>
+            <p>Holds 2x CJMCU-1220 ADCs (tol 2.0 mm), a bare desoldered MPU-9250 aligned on two 2.1 mm floor pips, an ESP32-S3 SuperMini, and an HC-5509 charger with a +1.5 mm offset USB-C cutout.</p>
+          </div>
+        </div>
+
+        <div class="bento-card span-7 tinted">
+          <div>
+            <h3>Wiring Rules and 1:1 Fabrication Files</h3>
+            <ul class="rules-list">
+              <li><strong>HC-5509 OUT+ to ESP32 5V:</strong> Always power ESP32-S3 through its 5V VBUS pin, never directly onto 3V3.</li>
+              <li><strong>CJMCU-1220 CLK to GND:</strong> Bridge the CLK pad to ground on both ADC boards to enable the internal oscillator.</li>
+              <li><strong>WCMCU-333 1.65 V VREF:</strong> Power at 3.3 V and bridge VIN- to VREF across Pin 2 of all 4 active electrodes.</li>
+            </ul>
+          </div>
+          <div class="doc-links">
+            <a href="renders_v4/Sagoma_1a1_Component_Bay_v4_2_A4.pdf" target="_blank" rel="noopener" class="btn btn-sm">Download 1:1 A4 Check PDF</a>
+            <a href="renders_v4/Tavola_Component_Bay_v4_2_Saldature.png" target="_blank" rel="noopener" class="btn btn-sm">Wiring Blueprint PNG</a>
+            <a href="PROGETTO_SCATOLA_NUCA_NEUROLINK.md" target="_blank" rel="noopener" class="btn btn-sm">Italian Build Manual</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Embedded Interactive 3D CAD Studio -->
+  <section id="studio" class="section">
+    <div class="container">
+      <div class="studio-header-row">
+        <div class="sec-head">
+          <h2>Interactive 3D assembly</h2>
+          <p>Inspect all 13 pre-welded STL parts directly in WebGL. Click any electrode, board, or cable to trace its signal chain.</p>
+        </div>
+        <a href="NeuroLink_Complete_BCI_Studio.html" class="btn">Open Fullscreen Workbench</a>
+      </div>
+
+      <div class="studio-grid">
+        <div class="viewport-box" id="studioViewport">
+          <div class="vp-status" id="vpStatus">Loading WebGL geometry...</div>
+        </div>
+
+        <aside class="studio-panel">
+          <div>
+            <div class="ctrl-label">Camera Views</div>
+            <div class="btn-group" id="camGroup">
+              <button type="button" class="btn btn-sm is-active" onclick="setStudioCam('full', this)">Full Headset</button>
+              <button type="button" class="btn btn-sm" onclick="setStudioCam('nape', this)">Rear Bay</button>
+              <button type="button" class="btn btn-sm" onclick="setStudioCam('inside', this)">Internal PCBs</button>
+              <button type="button" class="btn btn-sm" onclick="setStudioCam('electrode', this)">Active Electrode</button>
+              <button type="button" class="btn btn-sm" onclick="setStudioCam('cables', this)">Cables</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label">
+              <span>Explode Assembly</span>
+              <span class="mono" id="explodeReadout">0%</span>
+            </div>
+            <input type="range" id="explodeInput" min="0" max="100" value="0">
+          </div>
+
+          <div>
+            <div class="ctrl-label">Hardware Layers</div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm" id="btnAuto">Auto Explode</button>
+              <button type="button" class="btn btn-sm is-active" id="btnLipo">LiPo Pod: ON</button>
+              <button type="button" class="btn btn-sm" id="btnXray">X-Ray Shell</button>
+              <button type="button" class="btn btn-sm is-active" id="btnPulses">Signal Pulses</button>
+            </div>
+          </div>
+
+          <div class="inspector-box" id="inspectorBox">
+            <h4>Component Bay and Spider Stack</h4>
+            <p>Rear plane 8 mount drops the 82 x 80 mm bay by -14 mm beneath POz and supports an optional LiPo power sled underneath.</p>
+            <code>4x M3 (30.5, 29.5) | Bay PLA: 20.8 g</code>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive EEG & IMU Motion-Filter Simulator -->
+  <section id="simulator" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>EEG and IMU artifact simulator</h2>
+        <p>Test how head acceleration captured by the rear MPU-9250 injects low-frequency motion drift into EEG leads and how adaptive ICA suppression clears the trace.</p>
+      </div>
+
+      <div class="sim-shell">
+        <div class="sim-toolbar">
+          <div class="btn-group" id="scenarioGroup">
+            <button type="button" class="btn btn-sm is-active" onclick="setSimState('alpha', this)">Eyes Closed (Alpha 10 Hz)</button>
+            <button type="button" class="btn btn-sm" onclick="setSimState('focus', this)">Mental Focus (Beta 20 Hz)</button>
+            <button type="button" class="btn btn-sm" onclick="setSimState('motor', this)">Hand Motor (C3 Mu ERD)</button>
+            <button type="button" class="btn btn-sm" onclick="setSimState('ssvep', this)">12 Hz SSVEP</button>
+          </div>
+          <div class="motion-ctrl">
+            <div class="motion-slider-wrap">
+              <label for="motionInput">Head Movement:</label>
+              <input type="range" id="motionInput" min="0" max="100" value="0">
+              <span class="mono" id="motionReadout">0.00 g</span>
+            </div>
+            <button type="button" class="btn btn-sm is-active" id="btnFilter">MPU-9250 Adaptive Filter: ON</button>
+          </div>
+        </div>
+
+        <div class="sim-body">
+          <div class="sim-channels">
+            <div class="sim-ch" style="border-left-color:#ec4899;" onclick="focusFromSim('CH1')">
+              <span>CH1 Fp1</span><span class="val" id="m-ch1">18 uV</span>
+            </div>
+            <div class="sim-ch" style="border-left-color:#0ea5e9;" onclick="focusFromSim('CH2')">
+              <span>CH2 Fp2</span><span class="val" id="m-ch2">16 uV</span>
+            </div>
+            <div class="sim-ch" style="border-left-color:#10b981;" onclick="focusFromSim('CH3')">
+              <span>CH3 C3</span><span class="val" id="m-ch3">24 uV</span>
+            </div>
+            <div class="sim-ch" style="border-left-color:#f59e0b;" onclick="focusFromSim('CH4')">
+              <span>CH4 POz</span><span class="val" id="m-ch4">52 uV</span>
+            </div>
+            <div class="sim-ch" style="border-left-color:#8b5cf6;" onclick="focusFromSim('MPU9250')">
+              <span>MPU-9250 Z</span><span class="val" id="m-imu">0.01 g</span>
+            </div>
+            <div class="sim-ch" style="border-left-color:#14b8a6;" onclick="focusFromSim('BIO')">
+              <span>GSR / Temp</span><span class="val" id="m-bio">33.4 C</span>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="simCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: 4-Card Technical Summary -->
+  <section id="specs" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>System specifications</h2>
+        <p>Verified hardware measurements, print weights, and desktop calibration tooling.</p>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-card">
+          <h3>Analog Front-End</h3>
+          <div class="spec-val">4x WCMCU-333 (INA333)</div>
+          <p>Dry 6-pin gold Pogo contacts feed local 0 cm differential amplification against a 1.65 V buffered reference over 3.3 V DC.</p>
+        </div>
+
+        <div class="spec-card">
+          <h3>Conversion and Motion IMU</h3>
+          <div class="spec-val">2x ADS1220 + MPU-9250</div>
+          <p>24-bit SPI conversion on ESP32-S3 SuperMini (CLK bridged to GND) paired with I2C address 0x68 9-axis kinematics and 100 uF supply buffering.</p>
+        </div>
+
+        <div class="spec-card">
+          <h3>Printed Mass (Bambu Lab A1)</h3>
+          <div class="spec-val">32.6 g Total Custom PLA</div>
+          <p>Component Bay Base + Lid: 20.8 g (19.47 cm3). Spider Mount: 5.2 g. Four Full Octa caps + Pogo Eholders: 6.6 g combined per headset set.</p>
+        </div>
+
+        <div class="spec-card">
+          <h3>Desktop Python Serial Lab</h3>
+          <img class="lab-shot" src="docs/photos/04_live_eeg_imu_neuro_simulator.jpg" width="1024" height="575" alt="Python Tkinter live EEG and IMU calibration desktop monitor">
+          <p>Run <code>python software/neurolink_live_lab.py</code> for USB serial yaw-drift zeroing, live 10-20 band bars, GSR conductance, and real-time ICA gating.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>Gioele Rolando (@Gioele-Rolando) - Hardware: <a href="LICENSE-HARDWARE.md">CC BY-NC-SA 4.0</a> - Software: <a href="LICENSE">GPL-3.0</a></div>
+    <div class="footer-links">
+      <a href="THIRD_PARTY_NOTICES.md">Upstream: OpenBCI Ultracortex Mark IV</a>
+      <a href="CITATION.cff">Cite (CFF)</a>
+      <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
 
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
 <script src="stl_bundle.js"></script>
 <script>
+// Theme state (Dark default unless system prefers-color-scheme: light or manual toggle)
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem("nl_theme"); } catch (e) {}
+  const sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  const theme = saved || (sysLight ? "light" : "dark");
+  applyTheme(theme);
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.textContent = (theme === "dark") ? "Light mode" : "Dark mode";
+  if (scene) scene.background = new THREE.Color(theme === "dark" ? 0x10131b : 0xf1f4f8);
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "dark";
+  const next = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem("nl_theme", next); } catch (e) {}
+  applyTheme(next);
+}
+
+// Component inspector lookup (plain language, zero em-dashes)
 const PART_INFO = {
-  CH1: { title: "CH1 — Fp1 (Full Octa Reale v4.1 + Pogo a.stl)", origin: "Corteccia Prefrontale Sinistra (Area 10/46). Onde Beta (13–30 Hz) di concentrazione ed EOG.", dims: "Pogo 6P → Pogo_Eholder (stl/a.stl, 4.5mm fuori sotto) → Octabolt (13.6mm filetti esposti) → Molla conica interna → Cap v4.1 a frizione diretta (Dupont +X a filo)", chain: "Cute → 6× Pogo (ponticello U) → Foro Ø2mm → WCMCU-333 (Pin1:3.3V, Pin2:1.65V, Pin3:GND, Pin4:OUT) → Porta SX CH1 → CJMCU-1220 #1", safety: "Molla conica Ø5→Ø7mm dentro il corpo Octabolt + Cap v4.1 a tenuta meccanica diretta" },
-  CH2: { title: "CH2 — Fp2 (Full Octa Reale v4.1 + Pogo a.stl)", origin: "Corteccia Prefrontale Destra. Carico cognitivo e onde Gamma (>30 Hz).", dims: "Octabolt + Eholder (a.stl) + Molla interna + Cap v4.1 Base/Lid a frizione diretta", chain: "Cute → 6× Pogo → WCMCU-333 (3.3V, VIN- ponticellato VREF) → Arco DX → Porta SX CH2 → CJMCU-1220 #1", safety: "Connettore femmina 4P a filo nella finestra +X del cappuccio senza ingombri esterni" },
-  CH3: { title: "CH3 — C3 (Motoria Primaria SX · Full Octa Reale)", origin: "Area Motoria Mano Destra: il Ritmo Mu (8–12 Hz) subisce desincronizzazione (ERD) durante il movimento o l'immaginazione motoria.", dims: "Octabolt + Eholder (a.stl) + Molla interna + Cap v4.1 Base/Lid a frizione diretta", chain: "Cute → 6× Pogo → WCMCU-333 → Ponte Parietale → Porta SX CH3 → CJMCU-1220 #2 AIN0", safety: "Tensione massima 3.3V DC · Isolamento completo" },
-  CH4: { title: "CH4 — POz / Oz (Visiva Occipitale · Alpha)", origin: "Lobo Occipitale Visivo (V1/V2). Genera Onde Alpha (8–13 Hz, 40–100 µV) a occhi chiusi e picco SSVEP 12 Hz.", dims: "Octabolt + Eholder (a.stl) + Molla interna + Cap v4.1 Base/Lid (gioco -14mm sotto Spider Mount)", chain: "Cute → 6× Pogo → WCMCU-333 → Cavo corto 11cm → Porta SX CH4 → CJMCU-1220 #2 AIN2", safety: "Lo Spider Mount abbassa la Component Bay di -14 mm evitando ogni collisione con POz" },
-  EAR: { title: "Clip Orecchie A1 (1.65V REF) & A2 (GND)", origin: "Lobi auricolari elettricamente neutri: riferimento virtuale a metà tensione 1.65V + stabilizzazione massa corpo.", dims: "2× 07_Ear_Clip.stl (1.34 cm³)", chain: "Lobi A1/A2 → Porta DX EAR (Z=9.5 drop-in) → Nodo centrale 1.65V VREF [0.2,-25.5]", safety: "Nessun contatto con alimentazione USB esterna durante test EEG" },
-  MPU9250: { title: "IMU MPU-9250/6500 (Bare, 26×15 mm · tol 1.6)", origin: "Accelerometro + Giroscopio + Magnetometro 9-Assi (I2C 0x68, WHO_AM_I 0x70/71/73) al centro esatto della Component Bay [0.0, 1.5].", dims: "26.0 × 15.0 mm (header 10 pin dissaldato, 2× pioli Ø2.1 @ ±10.16, -2.90 + biadesivo 3M)", chain: "Movimenti Testa → MPU-9250 (I2C GPIO8/9) → ESP32-S3 → Cancellazione Adattiva Artefatti Motion", safety: "Pioli meccanici + schiuma biadesiva eliminano micro-vibrazioni senza usare viti" },
-  BIO: { title: "Sensore Biometrico Polso/Dito (BIO 4P Drop-in)", origin: "MAX30102 + GSR Sudorazione + Termistore NTC cute: correla attivazione simpatica/stress con le bande Beta/Alpha.", dims: "Tasca drop-in DX @ Y=+1.0 (Z=9.5 mm) + Cavo 85 cm", chain: "Polso/Dito → Porta DX BIO → ESP32-S3 GPIO1/2 + I2C", safety: "3.3V protetti + fermo meccanico anti-push dal coperchio" },
-  SYNC: { title: "Stimolatore Visivo Arduino Uno + LED 8×8 (SYNC)", origin: "Genera flash hardware precisi a 12 Hz (SSVEP) per modulare CH4 POz.", dims: "Tasca drop-in DX @ Y=-18.0 + Arduino Uno R3", chain: "ESP32-S3 GPIO5 → Porta DX SYNC → Arduino → Matrice LED", safety: "Trigger ottico isolato o basso voltaggio 3.3V" },
-  NAPE: { title: "Component Bay v4.2 Hex-Light + Spider + LiPo Pod", origin: "Scatola posteriore ultraleggera (82×80×13.8 mm, ~20.8 g sliced in PLA) su Spider Mount (-14 mm su Plane 8). Zero viti interne: biadesivo in L aperte, 7 Dupont drop-in con nervatura anti-push |X|=26.7 e 4 snap tabs. Espandibile sotto col Modulo LiPo Futuro (SR250 PPTC + SS12D00).", dims: "Bay 82×80×13.8 mm (19.47 cm³) · Spider 4.89 cm³ · LiPo Pod 8.43 cm³", chain: "Plane 8 Casco → 4× M3 Spider → (LiPo Pod) → Base 04a → 5 PCB su Biadesivo → Lid 04b a scatto", safety: "Passaggio inferiore [-5.5, -10.5] per future linee LiPo 3.7V protette SR250 + SS12D00" },
+  CH1: { title: "CH1 - Fp1 Active Full Octa", text: "Prefrontal left site with 6-pin gold Pogo needles, copper bore spring, and friction-fit WCMCU-333 cap.", code: "Pin1: 3.3V | Pin2: 1.65V REF | Pin3: GND | Pin4: OUT -> ADS1220 #1" },
+  CH2: { title: "CH2 - Fp2 Active Full Octa", text: "Prefrontal right site mounted on Octabolt thread sleeve with flush 4-pin female Dupont header.", code: "WCMCU-333 G=1001x -> CJMCU-1220 #1 AIN2" },
+  CH3: { title: "CH3 - C3 Motor Cortex", text: "Left primary motor site tracking 8-12 Hz Mu desynchronization during right-hand movement.", code: "C3 -> CJMCU-1220 #2 AIN0 (CLK bridged to GND)" },
+  CH4: { title: "CH4 - POz Occipital", text: "Occipital visual cortex site positioned cleanly above the -14 mm dropped Spider Mount.", code: "POz -> 11 cm lead -> Left Pocket CH4" },
+  EAR: { title: "Ear Clips A1 / A2", text: "Neutral earlobe reference (1.65 V virtual ground) and common bias stabilization.", code: "Right Pocket EAR (Z=9.5 mm) -> Star 1.65V Node" },
+  MPU9250: { title: "MPU-9250 Bare IMU", text: "Desoldered 9-axis sensor aligned on two 2.1 mm floor pips with 3M foam tape for motion artifact sensing.", code: "I2C 0x68 (GPIO8/9) -> Adaptive Artifact Cancellation" },
+  BIO: { title: "Biometric Wristband", text: "MAX30102 pulse oximetry paired with finger GSR conductance and NTC skin temperature.", code: "Right Pocket BIO -> ESP32 GPIO1/GPIO2 + I2C" },
+  SYNC: { title: "Arduino 12 Hz SSVEP", text: "External Arduino Uno R3 visual stimulus trigger synced over GPIO5.", code: "ESP32 GPIO5 -> Right Pocket SYNC" },
+  NAPE: { title: "Component Bay v4.2 and Spider Stack", text: "82 x 80 x 13.8 mm Hex-Light bay (20.8 g PLA), zero PCB/lid screws, optional LiPo + SR250 PPTC pod below.", code: "4x M3 (30.5, 29.5) | Spider drop: -14.0 mm" },
 };
 
-const PINOUT_HTML = {
-  patchbay: `<h3>Patch Bay Drop-In v4.2 (7× Tasche Z=9.5 + Anti-Push)</h3>
-    <p style="font-size:10.6px;color:#94a3b8;">I connettori scendono dall'alto (goccia B7000) e restano bloccati dalla nervatura interna del Lid a |X|=26.7 mm. Clicca una riga:</p>
-    <table class="pin-table">
-      <tr><th>Porta (Lato)</th><th>Pinout Fisico 1 &rarr; 4</th><th>Destinazione PCB</th></tr>
-      <tr class="clickable" onclick="highlightRoute('CH1')"><td><span class="dot" style="background:#f472b6"></span><b>SX CH1 (Y=+19.8)</b></td><td>1:3.3V · 2:1.65V · 3:GND · 4:OUT</td><td>CJMCU-1220 #1 AIN0</td></tr>
-      <tr class="clickable" onclick="highlightRoute('CH2')"><td><span class="dot" style="background:#38bdf8"></span><b>SX CH2 (Y=+6.6)</b></td><td>1:3.3V · 2:1.65V · 3:GND · 4:OUT</td><td>CJMCU-1220 #1 AIN2</td></tr>
-      <tr class="clickable" onclick="highlightRoute('CH3')"><td><span class="dot" style="background:#4ade80"></span><b>SX CH3 (Y=-6.6)</b></td><td>1:3.3V · 2:1.65V · 3:GND · 4:OUT</td><td>CJMCU-1220 #2 AIN0</td></tr>
-      <tr class="clickable" onclick="highlightRoute('CH4')"><td><span class="dot" style="background:#facc15"></span><b>SX CH4 (Y=-19.8)</b></td><td>1:3.3V · 2:1.65V · 3:GND · 4:OUT</td><td>CJMCU-1220 #2 AIN2</td></tr>
-      <tr class="clickable" onclick="highlightRoute('EAR_A1')"><td><span class="dot" style="background:#ec4899"></span><b>DX EAR (Y=+19.0)</b></td><td>1:A1 REF (1.65V) · 2:A2 GND</td><td>Nodo 1.65V / GND</td></tr>
-      <tr class="clickable" onclick="highlightRoute('BIO')"><td><span class="dot" style="background:#10b981"></span><b>DX BIO (Y=+1.0)</b></td><td>3.3V · GND · GSR · NTC / SDA·SCL</td><td>ESP32 GPIO1/2 + I2C</td></tr>
-      <tr class="clickable" onclick="highlightRoute('SYNC')"><td><span class="dot" style="background:#6366f1"></span><b>DX SYNC (Y=-18.0)</b></td><td>1:3.3V · 2:TRIG(GPIO5) · 3:GND</td><td>Arduino Uno SSVEP</td></tr>
-    </table>`,
-  esp32: `<h3>ESP32-S3 SuperMini [-12.5, -26.85] (18.0 × 23.5 mm)</h3>
-    <div class="warn-pill"><b>REGOLA D'ORO ALIMENTAZIONE:</b> <code>HC-5509 OUT+</code> va al pin <b>5V (VBUS)</b> di ESP32-S3! <b>MAI</b> sul pin <code>3V3</code>!</div>
-    <table class="pin-table">
-      <tr><th>Pin ESP32-S3</th><th>Segnale</th><th>Collegato a</th></tr>
-      <tr><td><b>5V / GND</b></td><td>Ingresso Potenza</td><td>HC-5509 OUT+ / OUT- (passa dal regolatore LDO 3.3V interno)</td></tr>
-      <tr><td><b>GPIO8 / GPIO9</b></td><td>Bus I2C</td><td>MPU-9250 (0x68) SDA/SCL + opz. MAX30102</td></tr>
-      <tr><td><b>GPIO11/12/13</b></td><td>SPI MOSI/SCK/MISO</td><td>2× CJMCU-1220 in parallelo</td></tr>
-      <tr><td><b>GPIO10 / GPIO6</b></td><td>SPI CS1 / CS2</td><td>CJMCU-1220 #1 (CS1) · CJMCU-1220 #2 (CS2)</td></tr>
-      <tr><td><b>GPIO4 / GPIO7</b></td><td>DRDY1 / DRDY2</td><td>Interrupt campioni pronti dai due ADC</td></tr>
-      <tr><td><b>GPIO1 / GPIO2</b></td><td>ADC BIO</td><td>BIO GSR (A0) · Termistore NTC (A1)</td></tr>
-      <tr><td><b>GPIO5</b></td><td>Trigger</td><td>SYNC Porta DX &rarr; Arduino 12 Hz</td></tr>
-    </table>`,
-  wcmcu: `<h3>WCMCU-333 (INA333 @ 0 cm) + Pogo v6.1 + Molla Invertita</h3>
-    <div class="chain-pill"><b>Cablaggio 4P su Cap v4.1 (+X):</b><br>
-    <b>Pin 1:</b> 3.3V &middot; <b>Pin 2:</b> 1.65V REF &middot; <b>Pin 3:</b> GND &middot; <b>Pin 4:</b> OUT</div>
-    <table class="pin-table">
-      <tr><th>Pad WCMCU-333</th><th>Collegamento Esatto</th></tr>
-      <tr><td><b>VCC / GND</b></td><td>Dupont Pin 1 (3.3V) · Dupont Pin 3 (GND)</td></tr>
-      <tr><td><b>VIN+</b></td><td>Filo centrale Ø0.5mm dal ponte a U sui 6× Pogo Pin dorati</td></tr>
-      <tr><td><b>VIN- &amp; VREF</b></td><td><b>Ponticellati insieme</b> sulla piazzola al bus <b>1.65V REF</b> (Pin 2)</td></tr>
-      <tr><td><b>OUT</b></td><td>Dupont Pin 4 &rarr; filo segnale verso ingresso positivo CJMCU-1220</td></tr>
-    </table>
-    <div class="warn-pill"><b>MOLLA INTERNA INVERTITA + CAP A FRIZIONE:</b> La molla conica in rame/bronzo lavora <b>dentro il foro cavo dell'Octabolt</b> (Ø5 mm in basso su <code>stl/a.stl</code>, Ø7 mm in alto sotto Cap v4.1); <code>Cap v4.1</code> calza a frizione diretta sull'esagono senza clip esterne!</div>`,
-  adc: `<h3>2× CJMCU-1220 (20.0 × 22.0 mm, tol 2.0) @ Y=+25.2</h3>
-    <div class="warn-pill"><b>PIN CLK OBBLIGATORIO:</b> Su entrambi i moduli CJMCU-1220 ponticella il pad <b>CLK &rarr; GND</b> per usare l'oscillatore interno!</div>
-    <table class="pin-table">
-      <tr><th>Canale EEG</th><th>Modulo ADC</th><th>Ingressi Differenziali</th></tr>
-      <tr><td><b>CH1 (Fp1)</b></td><td>CJMCU-1220 #1 [-12.6, 25.2]</td><td>AIN0 (+) = CH1 OUT · AIN1 (-) = 1.65V REF</td></tr>
-      <tr><td><b>CH2 (Fp2)</b></td><td>CJMCU-1220 #1 [-12.6, 25.2]</td><td>AIN2 (+) = CH2 OUT · AIN3 (-) = 1.65V REF</td></tr>
-      <tr><td><b>CH3 (C3)</b></td><td>CJMCU-1220 #2 [+12.6, 25.2]</td><td>AIN0 (+) = CH3 OUT · AIN1 (-) = 1.65V REF</td></tr>
-      <tr><td><b>CH4 (POz)</b></td><td>CJMCU-1220 #2 [+12.6, 25.2]</td><td>AIN2 (+) = CH4 OUT · AIN3 (-) = 1.65V REF</td></tr>
-    </table>`,
-  power: `<h3>HC-5509 Charger + MPU-9250 + Futuro Modulo LiPo</h3>
-    <table class="pin-table">
-      <tr><th>Modulo</th><th>Coordinate &amp; Cablaggio v4.2</th></tr>
-      <tr><td><b>HC-5509</b> [13.2, -25.1]</td><td>USB-C sfalsata <b>+1.5 mm</b> (X=+14.7). <b>OUT+ &rarr; ESP32 5V</b>, B+/B- scendono dallo slot <b>[-5.5, -10.5]</b> verso il futuro Pod.</td></tr>
-      <tr><td><b>MPU-9250</b> [0.0, +1.5]</td><td>Header dissaldato, <b>WHO_AM_I 0x70/71/73</b> (I2C 0x68). Appoggiata su 2 pioli <b>Ø2.1</b> (@ ±10.16, -2.90) con biadesivo 3M.</td></tr>
-      <tr><td><b>Bus 1.65V + 100µF</b></td><td>Culla dedicata <b>[0.2, -25.5]</b>: partitore 2×10kΩ da 3.3V + cond. 100µF tampone.</td></tr>
-      <tr><td><b>LiPo Pod Futuro</b></td><td>LiPo 3.7V &rarr; Fusibile autoripristinante <b>SR250 PPTC</b> &rarr; Interruttore <b>SS12D00</b> &rarr; B+/B- HC-5509.</td></tr>
-    </table>`,
-  solder: `<h3>Ordine Raccomandato di Saldatura a Banco (Step 1–7)</h3>
-    <div style="font-size:11px;line-height:1.55;">
-      <b>1. Preparazione moduli:</b> Dissalda la barra dritta su MPU-9250; ponticella <b>CLK&rarr;GND</b> sui 2 CJMCU-1220; ponticella <b>VIN-&harr;VREF</b> sui 4 WCMCU-333.<br>
-      <b>2. Alimentazione sicura:</b> Salda <b>HC-5509 OUT+ &rarr; ESP32 5V</b> (mai su 3V3!) e GND comune.<br>
-      <b>3. Nodo 1.65V + 100µF:</b> Assembla partitore 10k/10k su 3V3 + cond. 100µF nella culla <code>[0.2,-25.5]</code> e collega tutti i pin 2 Dupont.<br>
-      <b>4. Bus SPI &amp; I2C:</b> Stendi SCK/MOSI/MISO condivisi tra ESP32 e i 2 ADS1220, più CS1/CS2, DRDY1/DRDY2 e I2C verso MPU-9250.<br>
-      <b>5. Fissaggio Zero-Viti:</b> Applica quadrotti di biadesivo 3M sotto i 5 PCB e posizionali nelle L aperte (MPU centrata sui 2 pioli Ø2.1).<br>
-      <b>6. Tasche Drop-in Dupont:</b> Inserisci i 7 header femmina dall'alto sulle mensole <code>Z=9.5</code> con una micro-goccia di B7000.<br>
-      <b>7. Chiusura a Scatto &amp; Casco:</b> Chiudi <code>Lid v4.2</code> (la battuta a |X|=26.7 blocca i connettori) e avvita le 4× M3 sugli angoli verso <code>Spider Mount</code> (e Pod se montato).
-    </div>`
-};
+let scene, camera, renderer, controls, helmetTilt = new THREE.Group(), rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
+let animParts = [], cables = [], pulses = [], lipoParts = [], bayParts = [];
+let lipoOn = true, xrayOn = false, pulsesOn = true, autoExplode = false, explodeVal = 0, animPhase = 0;
+let simState = "alpha", filterOn = true, motionLevel = 0.0, simT = 0;
+const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const ROUTE_META = [
-  { key: "CH1", color: "#f472b6", len: "26 cm", wires: "4× 30AWG (1:3V3 · 2:1V65 · 3:GND · 4:OUT)", desc: "Fp1 (+X Dupont) → Arco SX → Tasca CH1 (Y=+19.8)" },
-  { key: "CH2", color: "#38bdf8", len: "24 cm", wires: "4× 30AWG (1:3V3 · 2:1V65 · 3:GND · 4:OUT)", desc: "Fp2 (+X Dupont) → Arco DX → Tasca CH2 (Y=+6.6)" },
-  { key: "CH3", color: "#4ade80", len: "19 cm", wires: "4× 30AWG (1:3V3 · 2:1V65 · 3:GND · 4:OUT)", desc: "C3 (+X Dupont) → Ponte Parietale → Tasca CH3 (Y=-6.6)" },
-  { key: "CH4", color: "#facc15", len: "12 cm", wires: "4× 30AWG (1:3V3 · 2:1V65 · 3:GND · 4:OUT)", desc: "POz (+X Dupont) → Sotto Spider (-14mm) → Tasca CH4 (Y=-19.8)" },
-  { key: "EAR_A1", color: "#ec4899", len: "22 cm", wires: "1× 30AWG + Anello Ag/PTFE", desc: "Lobo SX A1 (1.65V REF) → Tasca DX EAR (Y=+19.0)" },
-  { key: "EAR_A2", color: "#f43f5e", len: "28 cm", wires: "1× 30AWG + Anello Ag/PTFE", desc: "Lobo DX A2 (GND Bias) → Tasca DX EAR (Y=+19.0)" },
-  { key: "BIO",  color: "#10b981", len: "85 cm", wires: "4/6× 30AWG Intrecciati", desc: "Braccialetto (GSR+NTC+PPG) → Tasca DX BIO (Y=+1.0)" },
-  { key: "SYNC", color: "#6366f1", len: "90 cm", wires: "3× 30AWG (3V3/TRIG/GND)", desc: "Arduino Uno + LED 8×8 → Tasca DX SYNC (Y=-18.0)" },
-];
-
-// ================= THREE.JS 3D ENGINE =================
-let scene, camera, renderer, controls, clipPlane;
-let rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
-let layerGroups = { brain: new THREE.Group(), helmet: new THREE.Group(), electrodes: new THREE.Group(), cables: new THREE.Group(), shells: new THREE.Group(), pcbs: new THREE.Group(), peripherals: new THREE.Group() };
-let animParts = [], hotspots = {}, cableEntries = [], pulses = [], tagAnchors = [];
-let ssvepLedMesh = null, mpuMesh = null, helmetTiltGroup = new THREE.Group();
-let lipoGroupParts = [], bayMoveParts = [];
-let lipoOn = true;
-let raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
-let explodeVal = 0.0, autoAnim = false, animPhase = 0, showPulses = true, showTags = true, xrayMode = false;
-let scenario = "alpha", icaOn = true, highlightedRoute = null, simT = 0;
-
-function buildGeo(k) {
-  const m = window.NEUROLINK_MODELS[k];
+function stlGeo(key) {
+  const m = window.NEUROLINK_MODELS[key];
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(m.v), 3));
   g.setIndex(new THREE.BufferAttribute(new Uint32Array(m.i), 1));
   g.computeVertexNormals();
   return g;
 }
-function mat(col, metal=0.1, rough=0.48, transp=false, op=1.0) {
-  return new THREE.MeshStandardMaterial({
-    color: col, metalness: metal, roughness: rough, transparent: transp, opacity: op,
-    depthWrite: !transp, clippingPlanes: [clipPlane], clipShadows: true
-  });
+function stdMat(col, metal = 0.1, rough = 0.48, transp = false, op = 1.0) {
+  return new THREE.MeshStandardMaterial({ color: col, metalness: metal, roughness: rough, transparent: transp, opacity: op, depthWrite: !transp });
 }
-function regPart(obj, infoKey, expVec=[0,0,0], layerKey=null) {
+function reg(obj, key, exp = [0, 0, 0], isShell = false) {
   const basePos = obj.position.clone();
-  obj.traverse(c => { if (c.isMesh) { c.userData.infoKey = infoKey; c.castShadow = true; c.receiveShadow = true; } });
-  if (layerKey) obj._layerKey = layerKey;
-  const entry = { obj, basePos, vec: new THREE.Vector3(...expVec), infoKey };
-  animParts.push(entry);
-  return entry;
+  obj.traverse(c => { if (c.isMesh) { c.userData.infoKey = key; } });
+  const rec = { obj, basePos, vec: new THREE.Vector3(...exp), isShell };
+  animParts.push(rec);
+  return rec;
 }
-function makeBox(w, h, d, col, metal=0.1, rough=0.5) {
-  return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(col, metal, rough));
+function boxMesh(w, h, d, col) {
+  return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stdMat(col, 0.12, 0.45));
 }
-function makePCB(w, l, t, col, usbOffsetX=null) {
+function pcbGroup(w, l, t, col, usbX = null) {
   const g = new THREE.Group();
-  const b = makeBox(w, l, t, col, 0.15, 0.42); b.position.z = t/2; g.add(b);
-  const ic = makeBox(w*0.34, l*0.26, 1.3, 0x0f172a, 0.25, 0.38); ic.position.z = t + 0.65; g.add(ic);
-  if (usbOffsetX !== null) {
-    const u = makeBox(8.8, 7.2, 3.2, 0xcbd5e1, 0.85, 0.22);
-    u.position.set(usbOffsetX, -l/2 + 2.8, t + 1.6);
-    g.add(u);
+  const board = boxMesh(w, l, t, col); board.position.z = t / 2; g.add(board);
+  const ic = boxMesh(w * 0.34, l * 0.25, 1.3, 0x0f172a); ic.position.z = t + 0.65; g.add(ic);
+  if (usbX !== null) {
+    const usb = new THREE.Mesh(new THREE.BoxGeometry(8.8, 7.2, 3.2), stdMat(0xcbd5e1, 0.85, 0.24));
+    usb.position.set(usbX, -l / 2 + 2.8, t + 1.6);
+    g.add(usb);
   }
   return g;
 }
-function makeInvertedConicalSpringMesh() {
+function boreSpringMesh() {
   const pts = [];
-  const turns = 6.5, steps = 84, h = 11.0, rBot = 2.48, rTop = 3.50;
-  for (let i = 0; i <= steps; i++) {
-    const u = i / steps;
-    const r = rBot + (rTop - rBot) * u;
-    const a = u * turns * Math.PI * 2;
-    pts.push(new THREE.Vector3(r * Math.cos(a), u * h, r * Math.sin(a)));
+  for (let i = 0; i <= 76; i++) {
+    const u = i / 76, r = 2.48 + (3.5 - 2.48) * u, a = u * 6.5 * Math.PI * 2;
+    pts.push(new THREE.Vector3(r * Math.cos(a), u * 11.0, r * Math.sin(a)));
   }
-  const curve = new THREE.CatmullRomCurve3(pts);
-  return new THREE.Mesh(new THREE.TubeGeometry(curve, 84, 0.30, 8, false), mat(0xd97706, 0.85, 0.25));
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 76, 0.3, 7, false), stdMat(0xd97706, 0.85, 0.25));
 }
-function makePogo6Cluster() {
+function pogoClusterMesh() {
   const g = new THREE.Group();
-  const base = makeBox(6.0, 2.8, 4.0, 0x18181b, 0.2, 0.45);
-  base.position.y = 1.4;
-  g.add(base);
-  const pinMat = mat(0xfacc15, 0.9, 0.2);
-  const pGeo = new THREE.CylinderGeometry(0.48, 0.48, 4.2, 10);
-  [-2.0, 0, 2.0].forEach(px => [-1.0, 1.0].forEach(pz => {
-    const p = new THREE.Mesh(pGeo, pinMat);
-    p.position.set(px, -1.9, pz);
-    g.add(p);
+  const holder = boxMesh(6.0, 2.8, 4.0, 0x18181b); holder.position.y = 1.4; g.add(holder);
+  const gMat = stdMat(0xfacc15, 0.9, 0.2);
+  const geo = new THREE.CylinderGeometry(0.48, 0.48, 4.2, 10);
+  [-2, 0, 2].forEach(px => [-1, 1].forEach(pz => {
+    const pin = new THREE.Mesh(geo, gMat);
+    pin.position.set(px, -1.9, pz);
+    g.add(pin);
   }));
   return g;
 }
 
-function init3D() {
-  const vp = document.getElementById("viewport");
+function initStudio3D() {
+  const vp = document.getElementById("studioViewport");
+  const statusEl = document.getElementById("vpStatus");
+  if (!window.THREE || !window.NEUROLINK_MODELS || !window.NEUROLINK_CABLES) {
+    statusEl.textContent = "Bundle files unavailable";
+    return;
+  }
+
   scene = new THREE.Scene();
-  clipPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 500);
-  camera = new THREE.PerspectiveCamera(40, Math.max(1, vp.clientWidth) / Math.max(1, vp.clientHeight), 1, 2200);
-  camera.position.set(250, 155, -245);
+  const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
+  scene.background = new THREE.Color(isDark ? 0x10131b : 0xf1f4f8);
+
+  camera = new THREE.PerspectiveCamera(40, Math.max(1, vp.clientWidth) / Math.max(1, vp.clientHeight), 1, 2000);
+  camera.position.set(235, 145, -235);
 
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(Math.max(320, vp.clientWidth), Math.max(260, vp.clientHeight));
-  renderer.localClippingEnabled = true;
+  renderer.setSize(vp.clientWidth, vp.clientHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
   vp.appendChild(renderer.domElement);
 
   controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.target.set(-15, 58, -5);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.target.set(-10, 56, 0);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.68));
-  const d1 = new THREE.DirectionalLight(0xffffff, 0.95); d1.position.set(220, 320, -240); scene.add(d1);
-  const d2 = new THREE.DirectionalLight(0x7dd3fc, 0.50); d2.position.set(-240, 110, 230); scene.add(d2);
-  const d3 = new THREE.DirectionalLight(0xfbbf24, 0.24); d3.position.set(0, -150, -150); scene.add(d3);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const dl1 = new THREE.DirectionalLight(0xffffff, 0.95); dl1.position.set(210, 310, -240); scene.add(dl1);
+  const dl2 = new THREE.DirectionalLight(0x94a3b8, 0.45); dl2.position.set(-220, 120, 220); scene.add(dl2);
 
-  const grid = new THREE.GridHelper(480, 24, 0x1e293b, 0x0d1526);
-  grid.position.y = -32;
-  scene.add(grid);
-
-  scene.add(helmetTiltGroup);
+  scene.add(helmetTilt);
   rootGroup.rotation.x = -Math.PI / 2;
-  helmetTiltGroup.add(rootGroup);
-  Object.values(layerGroups).forEach(g => rootGroup.add(g));
+  helmetTilt.add(rootGroup);
 
-  // 1. CORTEX + HOTSPOTS
-  const brainMat = mat(0x94a3b8, 0.05, 0.6, true, 0.22);
-  [-30, 30].forEach(sx => {
-    const hemi = new THREE.Mesh(new THREE.SphereGeometry(76, 32, 24), brainMat);
-    hemi.scale.set(0.54, 0.96, 0.77);
-    hemi.position.set(sx, -4, 62);
-    layerGroups.brain.add(hemi);
-  });
+  // Frame halves
+  rootGroup.add(reg(new THREE.Mesh(stlGeo("helmet_front"), stdMat(0xdbe2ec, 0.06, 0.52)), "NAPE", [0, -24, 0], true).obj);
+  rootGroup.add(reg(new THREE.Mesh(stlGeo("helmet_back"),  stdMat(0xcbd5e1, 0.06, 0.52)), "NAPE", [0,  16, 0], true).obj);
+
+  // 4x Full Octa active electrodes (1:1 geometry)
+  const gOct = stlGeo("octabolt");
+  const gEh  = stlGeo("pogo_v61");       gEh.rotateX(-Math.PI / 2);
+  const gCap = stlGeo("cap_v41_base");   gCap.rotateX(-Math.PI / 2);
+  const gLid = stlGeo("cap_v41_lid");    gLid.rotateY(Math.PI); gLid.rotateX(-Math.PI / 2);
+
   [
-    ["CH1", [-22, -88, 42], 0xf472b6],
-    ["CH2", [ 22, -88, 42], 0x38bdf8],
-    ["CH3", [-66,  14, 78], 0x4ade80],
-    ["CH4", [  0,  82, 70], 0xfacc15],
-  ].forEach(([k, pos, col]) => {
-    const m = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7, transparent: true, opacity: 0.85, clippingPlanes: [clipPlane] });
-    const sp = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 20), m);
-    sp.position.set(...pos); sp.userData.infoKey = k;
-    hotspots[k] = sp;
-    layerGroups.brain.add(sp);
-  });
-
-  // 2. OFFICIAL ULTRACORTEX MARK IV HELMET
-  layerGroups.helmet.add(regPart(new THREE.Mesh(buildGeo("helmet_front"), mat(0xe2e8f0, 0.06, 0.52)), "NAPE", [0, -24, 0]).obj);
-  layerGroups.helmet.add(regPart(new THREE.Mesh(buildGeo("helmet_back"),  mat(0xcbd5e1, 0.06, 0.52)), "NAPE", [0,  16, 0]).obj);
-
-  // 3. 4× REAL FULL OCTA ACTIVE ELECTRODES (Exact physical match: a.stl + bore spring + friction-fit Cap v4.1)
-  const geoOct     = buildGeo("octabolt");
-  const geoEh      = buildGeo("pogo_v61");       geoEh.rotateX(-Math.PI / 2);
-  const geoCapBase = buildGeo("cap_v41_base");   geoCapBase.rotateX(-Math.PI / 2);
-  const geoCapLid  = buildGeo("cap_v41_lid");    geoCapLid.rotateY(Math.PI); geoCapLid.rotateX(-Math.PI / 2);
-
-  const sites = [
-    { key: "CH1", tag: "Fp1 (CH1 Beta · Full Octa)",  pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553], col: 0xf472b6 },
-    { key: "CH2", tag: "Fp2 (CH2 Gamma · Full Octa)", pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273], col: 0x38bdf8 },
-    { key: "CH3", tag: "C3 (CH3 Mu · Full Octa)",     pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592], col: 0x4ade80 },
-    { key: "CH4", tag: "POz (CH4 Alpha · Full Octa)", pos: [  0.24,  104.40, 78.96], nrm: [ 0.0010,  0.9771, 0.2127], col: 0xfacc15 },
-  ];
-  sites.forEach(s => {
+    { k: "CH1", pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553] },
+    { k: "CH2", pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273] },
+    { k: "CH3", pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592] },
+    { k: "CH4", pos: [  0.24,  104.40, 78.96], nrm: [ 0.0010,  0.9771, 0.2127] },
+  ].forEach(s => {
     const sg = new THREE.Group();
     sg.position.set(...s.pos);
     sg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...s.nrm).normalize());
 
-    const pogo = makePogo6Cluster(); pogo.position.y = -10.3; sg.add(pogo);
-    const eh   = new THREE.Mesh(geoEh, mat(0x1e293b, 0.12, 0.55)); eh.position.y = -10.0; sg.add(eh);
-    const oct  = new THREE.Mesh(geoOct, mat(0x27303f, 0.14, 0.50)); oct.position.y = -5.5; sg.add(oct);
-    const spr  = makeInvertedConicalSpringMesh(); spr.position.y = 11.2; sg.add(spr);
-    const capB = new THREE.Mesh(geoCapBase, mat(0x1e2430, 0.10, 0.58)); capB.position.y = 16.8; sg.add(capB);
+    const pogo = pogoClusterMesh(); pogo.position.y = -10.3; sg.add(pogo);
+    const eh   = new THREE.Mesh(gEh,  stdMat(0x1e293b, 0.12, 0.55)); eh.position.y = -10.0; sg.add(eh);
+    const oct  = new THREE.Mesh(gOct, stdMat(0x27303f, 0.14, 0.50)); oct.position.y = -5.5; sg.add(oct);
+    const spr  = boreSpringMesh(); spr.position.y = 11.2; sg.add(spr);
+    const capB = new THREE.Mesh(gCap, stdMat(0x1e2430, 0.10, 0.58)); capB.position.y = 16.8; sg.add(capB);
+    const pcb  = pcbGroup(15.0, 13.0, 1.5, 0x1d4ed8, null); pcb.rotation.x = -Math.PI / 2; pcb.position.y = 27.5; sg.add(pcb);
 
-    const wcmcu = makePCB(15.0, 13.0, 1.5, 0x1d4ed8, null);
-    wcmcu.rotation.x = -Math.PI / 2; wcmcu.position.y = 27.5; sg.add(wcmcu);
-
-    // Flush Black 4-Socket Female Dupont Header ([· · · ·]) dead flush at +X=13.55 mm
-    const plugGrp = new THREE.Group();
-    plugGrp.position.y = 27.5;
-    const plugBody = makeBox(10.10, 2.60, 10.10, 0x111827, 0.10, 0.48);
-    plugBody.position.set(8.50, 1.0, 0);
-    plugGrp.add(plugBody);
-    const pinGold = mat(0xeab308, 0.9, 0.25);
+    const dup = new THREE.Group(); dup.position.y = 27.5;
+    const dupB = boxMesh(10.1, 2.6, 10.1, 0x111827); dupB.position.set(8.5, 1.0, 0); dup.add(dupB);
     [-3.81, -1.27, 1.27, 3.81].forEach(pz => {
-      const pDot = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.95, 0.95), pinGold);
-      pDot.position.set(13.40, 1.0, pz);
-      plugGrp.add(pDot);
+      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.95, 0.95), stdMat(0xeab308, 0.9, 0.25));
+      pin.position.set(13.4, 1.0, pz); dup.add(pin);
     });
-    sg.add(plugGrp);
+    sg.add(dup);
 
-    const capL = new THREE.Mesh(geoCapLid, mat(0x2d3748, 0.10, 0.56)); capL.position.y = 37.3; sg.add(capL);
+    const capL = new THREE.Mesh(gLid, stdMat(0x2d3748, 0.10, 0.56)); capL.position.y = 37.3; sg.add(capL);
 
-    sg._subLayers = [
-      { obj: pogo,    by: -10.3, dy: -34 },
-      { obj: eh,      by: -10.0, dy: -18 },
-      { obj: oct,     by:  -5.5, dy:  +6 },
-      { obj: spr,     by: +11.2, dy: +26 },
-      { obj: capB,    by: +16.8, dy: +40 },
-      { obj: wcmcu,   by: +27.5, dy: +54 },
-      { obj: plugGrp, by: +27.5, dy: +54 },
-      { obj: capL,    by: +37.3, dy: +70 },
+    sg._subs = [
+      { o: pogo, by: -10.3, dy: -32 }, { o: eh, by: -10.0, dy: -16 },
+      { o: oct, by: -5.5, dy: 6 },     { o: spr, by: 11.2, dy: 24 },
+      { o: capB, by: 16.8, dy: 38 },   { o: pcb, by: 27.5, dy: 52 },
+      { o: dup, by: 27.5, dy: 52 },    { o: capL, by: 37.3, dy: 68 },
     ];
-    regPart(sg, s.key, s.nrm.map(v => v * 26));
-    layerGroups.electrodes.add(sg);
-    tagAnchors.push({ obj: capB, text: s.tag, key: s.key, col: "#" + s.col.toString(16).padStart(6, "0") });
+    reg(sg, s.k, s.nrm.map(v => v * 26));
+    rootGroup.add(sg);
   });
 
-  // Ear Clips A1 & A2
-  const geoEar = buildGeo("ear_clip");
-  [[-86, 8, 2, "A1 REF 1.65V", 0.3], [86, 8, 2, "A2 GND/Bias", Math.PI - 0.3]].forEach(([x,y,z,txt,ry]) => {
-    const ec = new THREE.Mesh(geoEar, mat(0xec4899, 0.1, 0.48));
-    ec.position.set(x, y, z); ec.rotation.set(Math.PI/2, ry, 0);
-    layerGroups.electrodes.add(regPart(ec, "EAR", [x < 0 ? -22 : 22, 0, -14]).obj);
-    tagAnchors.push({ obj: ec, text: txt, key: "EAR", col: "#ec4899" });
+  // Ear Clips
+  const gEar = stlGeo("ear_clip");
+  [[-86, 8, 2, 0.3], [86, 8, 2, Math.PI - 0.3]].forEach(([x, y, z, ry]) => {
+    const ec = new THREE.Mesh(gEar, stdMat(0x94a3b8, 0.12, 0.48));
+    ec.position.set(x, y, z); ec.rotation.set(Math.PI / 2, ry, 0);
+    rootGroup.add(reg(ec, "EAR", [x < 0 ? -22 : 22, 0, -14]).obj);
   });
 
-  // 4. REAR NAPE STACK v4.2 ON PLANE 8 (14.86°)
-  napeAnchor.position.set(-0.43, 114.20, 51.40);
+  // Plane 8 Nape Stack
+  napeAnchor.position.set(-0.43, 114.2, 51.4);
   const bx = new THREE.Vector3(-1, 0, 0);
   const bz = new THREE.Vector3(-0.0144, 0.9665, 0.2564).normalize();
   const by = new THREE.Vector3().crossVectors(bz, bx).normalize();
@@ -628,377 +763,271 @@ function init3D() {
   rootGroup.add(napeAnchor);
 
   const bayCy = -14.0;
-  const addNape = (obj, grp, infoKey, lp, ev, category=null) => {
+  function addNape(obj, infoKey, lp, ev, role = null, isShell = false) {
     obj.position.set(...lp);
     napeAnchor.add(obj);
-    const entry = regPart(obj, infoKey, ev, grp);
-    if (category === "lipo") lipoGroupParts.push(entry);
-    if (category === "bay") { entry._zLipoOn = lp[2]; entry._zLipoOff = lp[2] - 11.4; bayMoveParts.push(entry); }
-    return entry;
-  };
+    const rec = reg(obj, infoKey, ev, isShell);
+    if (role === "lipo") lipoParts.push(rec);
+    if (role === "bay") { rec.zOn = lp[2]; rec.zOff = lp[2] - 11.4; bayParts.push(rec); }
+    return rec;
+  }
 
-  // A. 05_Helmet_Spider_Mount (plane 8 -> (±30.5, ±29.5) shifted -14 mm)
-  addNape(new THREE.Mesh(buildGeo("spider_mount"), mat(0xf59e0b, 0.12, 0.46)), "shells", "NAPE", [0, 0, 0], [0, 0, 16]);
+  addNape(new THREE.Mesh(stlGeo("spider_mount"), stdMat(0xf59e0b, 0.12, 0.46)), "NAPE", [0, 0, 0], [0, 0, 16], null, true);
+  addNape(new THREE.Mesh(stlGeo("lipo_pod"), stdMat(0x0ea5e9, 0.1, 0.45, true, 0.9)), "NAPE", [0, bayCy, 6.1], [0, 0, 38], "lipo", true);
+  addNape(boxMesh(48, 34, 8.2, 0x94a3b8), "NAPE", [0, bayCy, 11.6], [0, 0, 44], "lipo");
 
-  // B. 06_Future_LiPo_Pod_Base (toggled via #btnLipo)
-  addNape(new THREE.Mesh(buildGeo("lipo_pod"), mat(0x0ea5e9, 0.1, 0.44, true, 0.90)), "shells", "NAPE", [0, bayCy, 6.1], [0, 0, 38], "lipo");
-  addNape(makeBox(48, 34, 8.2, 0x94a3b8, 0.2, 0.4),  "pcbs", "NAPE", [0, bayCy, 11.6], [0, 0, 44], "lipo");
-  addNape(makeBox(6, 8, 2.5, 0xeab308, 0.25, 0.35),  "pcbs", "NAPE", [-19, bayCy+14, 9.5], [-8, 8, 48], "lipo");
-  addNape(makeBox(4.2, 8, 5.0, 0x18181b, 0.2, 0.45), "pcbs", "NAPE", [28.9, bayCy, 11.6], [10, 0, 46], "lipo");
+  const zBay = 17.5, zPcb = zBay + 1.8;
+  addNape(new THREE.Mesh(stlGeo("bay_v42_base"), stdMat(0x334155, 0.12, 0.48)), "NAPE", [0, bayCy, zBay], [0, 0, 68], "bay", true);
+  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH1", [-12.6, bayCy + 25.2, zPcb], [-10, 10, 102], "bay");
+  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH3", [ 12.6, bayCy + 25.2, zPcb], [ 10, 10, 102], "bay");
+  addNape(pcbGroup(26, 15, 1.6, 0x1d4ed8, null), "MPU9250", [0, bayCy + 1.5, zPcb], [0, 0, 106], "bay");
+  addNape(pcbGroup(18, 23.5, 1.6, 0x0f172a, 0.0), "NAPE", [-12.5, bayCy - 26.85, zPcb], [-10, -10, 104], "bay");
+  addNape(pcbGroup(20, 27, 1.6, 0x9a3412, 1.5),   "NAPE", [ 13.2, bayCy - 25.10, zPcb], [ 10, -10, 104], "bay");
 
-  // C. Component Bay v4.2 Base (04a) + 5 Real PCBs + 100uF + 7 Drop-in Duponts + Lid (04b)
-  const zBay = 17.5;
-  addNape(new THREE.Mesh(buildGeo("bay_v42_base"), mat(0x334155, 0.12, 0.48)), "shells", "NAPE", [0, bayCy, zBay], [0, 0, 68], "bay");
+  const gBayLid = stlGeo("bay_v42_lid"); gBayLid.rotateY(Math.PI);
+  addNape(new THREE.Mesh(gBayLid, stdMat(0x0284c7, 0.1, 0.44, true, 0.78)), "NAPE", [0, bayCy, zBay + 13.8], [0, 0, 128], "bay", true);
 
-  const zPcb = zBay + 1.8;
-  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH1",     [-12.6, bayCy + 25.2, zPcb], [-10, +10, 102], "bay");
-  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH3",     [ 12.6, bayCy + 25.2, zPcb], [+10, +10, 102], "bay");
-  mpuMesh = addNape(makePCB(26.0, 15.0, 1.6, 0x1d4ed8, null), "pcbs", "MPU9250", [0.0, bayCy + 1.5, zPcb], [0, 0, 106], "bay").obj;
-  addNape(makePCB(18.0, 23.5, 1.6, 0x0f172a, 0.0),  "pcbs", "NAPE",    [-12.5, bayCy - 26.85, zPcb], [-10, -10, 104], "bay");
-  addNape(makePCB(20.0, 27.0, 1.6, 0x9a3412, 1.5),  "pcbs", "NAPE",    [ 13.2, bayCy - 25.10, zPcb], [+10, -10, 104], "bay");
-  const capC = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 6.5, 14), mat(0x3b82f6, 0.2, 0.35));
-  addNape(capC, "pcbs", "NAPE", [0.2, bayCy - 25.5, zPcb + 2.4], [0, -6, 108], "bay");
-
-  // 7 Drop-in Dupont Connectors
-  [[19.8, 0xf472b6, "CH1"], [6.6, 0x38bdf8, "CH2"], [-6.6, 0x4ade80, "CH3"], [-19.8, 0xfacc15, "CH4"]].forEach(([py, col, k]) => {
-    addNape(makeBox(13.5, 10.0, 2.7, col, 0.12, 0.45), "cables", k, [-34.6, bayCy + py, zBay + 10.8], [-28, 0, 78], "bay");
-  });
-  addNape(makeBox(13.5, 5.6, 2.7, 0xec4899, 0.12, 0.45),  "cables", "EAR",  [34.6, bayCy + 19.0, zBay + 10.8], [28, 0, 78], "bay");
-  addNape(makeBox(13.5, 10.0, 2.7, 0x10b981, 0.12, 0.45), "cables", "BIO",  [34.6, bayCy +  1.0, zBay + 10.8], [28, 0, 78], "bay");
-  addNape(makeBox(13.5, 10.0, 2.7, 0x6366f1, 0.12, 0.45), "cables", "SYNC", [34.6, bayCy - 18.0, zBay + 10.8], [28, 0, 78], "bay");
-
-  // Component Bay Lid 04b (flipped rotY=PI so engraved labels face outward!)
-  const geoLid = buildGeo("bay_v42_lid"); geoLid.rotateY(Math.PI);
-  const lidEntry = addNape(new THREE.Mesh(geoLid, mat(0x0284c7, 0.1, 0.42, true, 0.85)), "shells", "NAPE", [0, bayCy, zBay + 13.8], [0, 0, 128], "bay");
-  tagAnchors.push({ obj: lidEntry.obj, text: "Component Bay v4.2 Hex-Light (~20.8 g)", key: "NAPE", col: "#38bdf8" });
-
-  // 5. 3D CABLE MANAGEMENT + PULSES + STRUT CLIPS
-  const rData = window.NEUROLINK_CABLES;
-  const routeColors = { CH1: 0xf472b6, CH2: 0x38bdf8, CH3: 0x4ade80, CH4: 0xfacc15, EAR_A1: 0xec4899, EAR_A2: 0xf43f5e, BIO: 0x10b981, SYNC: 0x6366f1 };
-  const routeInfo   = { CH1: "CH1", CH2: "CH2", CH3: "CH3", CH4: "CH4", EAR_A1: "EAR", EAR_A2: "EAR", BIO: "BIO", SYNC: "SYNC" };
-
-  Object.entries(rData.routes).forEach(([rk, pts]) => {
-    const vecs = pts.map(p => new THREE.Vector3(...p));
-    const curve = new THREE.CatmullRomCurve3(vecs);
-    const radius = rk === "BIO" ? 2.0 : (rk.startsWith("EAR") ? 1.25 : 1.65);
-    const cMat = new THREE.MeshStandardMaterial({ color: routeColors[rk], roughness: 0.42, metalness: 0.1, clippingPlanes: [clipPlane] });
-    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 44, radius, 10, false), cMat);
-    mesh.userData.infoKey = routeInfo[rk];
-    layerGroups.cables.add(mesh);
-    cableEntries.push({ key: rk, basePts: vecs, curve, mesh, mat: cMat, baseColor: routeColors[rk], radius });
-
-    for (let i = 0; i < 5; i++) {
-      const pMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const pm = new THREE.Mesh(new THREE.SphereGeometry(radius * 1.35, 10, 10), pMat);
-      layerGroups.cables.add(pm);
-      pulses.push({ mesh: pm, curve, key: rk, u: i / 5.0, speed: rk === "SYNC" ? -0.26 : 0.24 });
+  // Cables and Pulses
+  const rCols = { CH1: 0xec4899, CH2: 0x0ea5e9, CH3: 0x10b981, CH4: 0xf59e0b, EAR_A1: 0x94a3b8, EAR_A2: 0x64748b, BIO: 0x14b8a6, SYNC: 0x6366f1 };
+  Object.entries(window.NEUROLINK_CABLES.routes).forEach(([rk, pts]) => {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+    const rad = rk === "BIO" ? 2.0 : 1.5;
+    const cMat = new THREE.MeshStandardMaterial({ color: rCols[rk] || 0x10b981, roughness: 0.45 });
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, rad, 8, false), cMat);
+    mesh.userData.infoKey = rk.startsWith("EAR") ? "EAR" : rk;
+    rootGroup.add(mesh);
+    cables.push({ mesh, mat: cMat });
+    for (let i = 0; i < 4; i++) {
+      const pm = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.35, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      rootGroup.add(pm);
+      pulses.push({ mesh: pm, curve, u: i * 0.25, spd: rk === "SYNC" ? -0.25 : 0.24 });
     }
   });
 
-  const geoClip = buildGeo("cable_clip");
-  rData.clips.forEach(cl => {
-    const cm = new THREE.Mesh(geoClip, mat(0xf97316, 0.1, 0.45));
+  const gClip = stlGeo("cable_clip");
+  window.NEUROLINK_CABLES.clips.forEach(cl => {
+    const cm = new THREE.Mesh(gClip, stdMat(0xf59e0b, 0.1, 0.46));
     cm.position.set(...cl.pos);
     cm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...cl.nrm).normalize());
-    cm.userData.infoKey = routeInfo[cl.route] || "NAPE";
-    layerGroups.cables.add(cm);
+    rootGroup.add(cm);
   });
 
-  // 6. PERIPHERALS: WRISTBAND + ARDUINO SSVEP
-  const bioG = new THREE.Group(); bioG.position.set(-172, 52, 2);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(32, 32, 24, 32, 1, true), mat(0x1e293b, 0.1, 0.6));
-  band.rotation.x = Math.PI/2; bioG.add(band);
-  const maxBox = makeBox(20, 8, 16, 0x10b981); maxBox.position.set(0, 32, 0); bioG.add(maxBox);
-  const gsrBox = makeBox(20, 4, 26, 0xdc2626); gsrBox.position.set(0, -35, 0); bioG.add(gsrBox);
-  const ntcDot = new THREE.Mesh(new THREE.SphereGeometry(3.4, 14, 14), mat(0x0f172a, 0.4, 0.3)); ntcDot.position.set(15, -30, 0); bioG.add(ntcDot);
-  regPart(bioG, "BIO", [-20, 0, 0]);
-  layerGroups.peripherals.add(bioG);
-  tagAnchors.push({ obj: maxBox, text: "Braccialetto (MAX30102+GSR+NTC)", key: "BIO", col: "#10b981" });
-
-  const ardG = new THREE.Group(); ardG.position.set(-142, -84, 0);
-  ardG.add(makeBox(68, 53, 3.0, 0x0284c7, 0.12, 0.45));
-  const ledBase = makeBox(34, 34, 8.0, 0x0f172a); ledBase.position.set(8, 0, 5.5); ardG.add(ledBase);
-  ssvepLedMesh = new THREE.Mesh(new THREE.BoxGeometry(28, 28, 1.6), new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xef4444, emissiveIntensity: 0.4 }));
-  ssvepLedMesh.position.set(8, 0, 10.2); ardG.add(ssvepLedMesh);
-  regPart(ardG, "SYNC", [-15, -18, 0]);
-  layerGroups.peripherals.add(ardG);
-  tagAnchors.push({ obj: ledBase, text: "Arduino Uno R3 + LED SSVEP 12Hz", key: "SYNC", col: "#6366f1" });
-
-  // Build floating 3D HTML tags
-  const lblLayer = document.getElementById("labelsLayer");
-  tagAnchors.forEach(ta => {
-    const el = document.createElement("div");
-    el.className = "tag3d"; el.style.borderColor = ta.col; el.textContent = ta.text;
-    el.onclick = () => focusSignal(ta.key);
-    lblLayer.appendChild(el); ta.el = el;
-  });
-
-  const clEl = document.getElementById("cableList");
-  ROUTE_META.forEach(rm => {
-    const b = document.createElement("button");
-    b.className = "route-btn"; b.id = "rt-" + rm.key;
-    b.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:700;"><span><span class="dot" style="background:${rm.color}"></span>${rm.key}</span><span style="color:#38bdf8;">${rm.len}</span></div>
-                   <div style="font-size:10.3px;color:#94a3b8;margin-top:2px;">${rm.wires}<br>${rm.desc}</div>`;
-    b.onclick = () => highlightRoute(rm.key);
-    clEl.appendChild(b);
-  });
-
-  // Wire UI Events
-  document.getElementById("explodeRange").addEventListener("input", e => setExplode(Number(e.target.value) / 100));
-  document.getElementById("btnAnim").onclick = function() {
-    autoAnim = !autoAnim; this.classList.toggle("active", autoAnim);
-    this.textContent = autoAnim ? "❚❚ Pausa" : "▶ Esplodi Auto";
+  // Wire controls
+  document.getElementById("explodeInput").addEventListener("input", e => setExplode(Number(e.target.value) / 100));
+  document.getElementById("btnAuto").onclick = function () {
+    autoExplode = !autoExplode;
+    this.classList.toggle("is-active", autoExplode);
+    this.textContent = autoExplode ? "Pause Explode" : "Auto Explode";
   };
-  document.getElementById("btnLipo").onclick = function() {
+  document.getElementById("btnLipo").onclick = function () {
     lipoOn = !lipoOn;
-    this.classList.toggle("active", lipoOn);
-    this.innerHTML = lipoOn ? "&#128267; Modulo LiPo Futuro: ON" : "&#128267; Modulo LiPo Futuro: OFF";
-    lipoGroupParts.forEach(e => { e.obj.visible = lipoOn; });
-    bayMoveParts.forEach(e => { e.basePos.z = lipoOn ? e._zLipoOn : e._zLipoOff; });
+    this.classList.toggle("is-active", lipoOn);
+    this.textContent = lipoOn ? "LiPo Pod: ON" : "LiPo Pod: OFF";
+    lipoParts.forEach(r => { r.obj.visible = lipoOn; });
+    bayParts.forEach(r => { r.basePos.z = lipoOn ? r.zOn : r.zOff; });
     setExplode(explodeVal);
   };
-  document.getElementById("btnPulses").onclick = function() {
-    showPulses = !showPulses; this.classList.toggle("active", showPulses);
-    pulses.forEach(p => p.mesh.visible = showPulses && layerGroups.cables.visible);
-  };
-  document.getElementById("btnTags").onclick = function() {
-    showTags = !showTags; this.classList.toggle("active", showTags);
-    document.getElementById("labelsLayer").style.display = showTags ? "block" : "none";
-  };
-  document.getElementById("btnXray").onclick = function() {
-    xrayMode = !xrayMode; this.classList.toggle("active", xrayMode);
-    animParts.forEach(p => {
-      if (p.obj._layerKey === "shells" || p.obj.parent === layerGroups.helmet) {
-        p.obj.traverse(c => { if (c.isMesh && c.material) { c.material.transparent = xrayMode; c.material.opacity = xrayMode ? 0.30 : 1.0; c.material.depthWrite = !xrayMode; } });
+  document.getElementById("btnXray").onclick = function () {
+    xrayOn = !xrayOn;
+    this.classList.toggle("is-active", xrayOn);
+    animParts.forEach(r => {
+      if (r.isShell) {
+        r.obj.traverse(c => {
+          if (c.isMesh && c.material) {
+            c.material.transparent = xrayOn;
+            c.material.opacity = xrayOn ? 0.28 : 1.0;
+            c.material.depthWrite = !xrayOn;
+          }
+        });
       }
     });
   };
+  document.getElementById("btnPulses").onclick = function () {
+    pulsesOn = !pulsesOn;
+    this.classList.toggle("is-active", pulsesOn);
+    pulses.forEach(p => { p.mesh.visible = pulsesOn; });
+  };
 
-  renderer.domElement.addEventListener("pointerdown", onPick);
-  window.addEventListener("resize", handleResize);
-  showPinout("patchbay", null);
-  selectInfo("NAPE");
-  document.getElementById("loading").style.display = "none";
-  requestAnimationFrame(loop);
-}
+  renderer.domElement.addEventListener("pointerdown", ev => {
+    const r = renderer.domElement.getBoundingClientRect();
+    pointer.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
+    pointer.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(rootGroup.children, true);
+    if (hits.length && hits[0].object.userData.infoKey) showInspector(hits[0].object.userData.infoKey);
+  });
 
-function handleResize() {
-  const vp = document.getElementById("viewport");
-  const w = Math.max(320, vp.clientWidth), h = Math.max(260, vp.clientHeight);
-  camera.aspect = w / h; camera.updateProjectionMatrix();
-  renderer.setSize(w, h);
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => {
+      const w = Math.max(240, vp.clientWidth), h = Math.max(240, vp.clientHeight);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      renderer.render(scene, camera);
+    }).observe(vp);
+  }
+
+  statusEl.textContent = "Drag to orbit, scroll to zoom, click any component";
 }
 
 function setExplode(t) {
   explodeVal = t;
-  document.getElementById("explodeVal").textContent = Math.round(t * 100) + "%";
-  animParts.forEach(p => {
-    p.obj.position.copy(p.basePos).addScaledVector(p.vec, t);
-    if (p.obj._subLayers) {
-      p.obj._subLayers.forEach(sl => {
-        sl.obj.position.y = sl.by + sl.dy * t;
-        if (sl.bx !== undefined) sl.obj.position.x = sl.bx + sl.dx * t;
-      });
-    }
+  document.getElementById("explodeReadout").textContent = Math.round(t * 100) + "%";
+  animParts.forEach(r => {
+    r.obj.position.copy(r.basePos).addScaledVector(r.vec, t);
+    if (r.obj._subs) r.obj._subs.forEach(s => { s.o.position.y = s.by + s.dy * t; });
   });
-  const cOp = Math.max(0.18, 1.0 - t * 0.85);
-  cableEntries.forEach(ce => { ce.mat.transparent = t > 0.05; ce.mat.opacity = highlightedRoute === ce.key ? 1.0 : cOp; });
+  const op = Math.max(0.2, 1 - t * 0.8);
+  cables.forEach(c => { c.mat.transparent = t > 0.05; c.mat.opacity = op; });
 }
 
-function setVis(layer, vis) {
-  if (layerGroups[layer]) layerGroups[layer].visible = vis;
-  napeAnchor.children.forEach(ch => {
-    if (ch._layerKey === layer) {
-      const isLipo = lipoGroupParts.some(e => e.obj === ch);
-      ch.visible = vis && (!isLipo || lipoOn);
-    }
-  });
-  if (layer === "cables") pulses.forEach(p => p.mesh.visible = vis && showPulses);
-}
-
-function updateClip() {
-  const en = document.getElementById("clipEn").checked;
-  clipPlane.constant = en ? Number(document.getElementById("clipY").value) : 500;
-}
-
-function setCam(preset, btn) {
-  if (btn) { document.querySelectorAll(".cam-bar .btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
-  const P = {
-    full:      { pos: [250, 155, -245], tgt: [-15, 58, -5] },
-    cables:    { pos: [220, 175, -175], tgt: [10, 68, -25] },
-    nape:      { pos: [115, 100, -305], tgt: [0, 38, -142] },
-    inside:    { pos: [15, 115, -280],  tgt: [0, 38, -142] },
-    electrode: { pos: [-72, 92, 225],   tgt: [-30, 46, 128] },
-    bio:       { pos: [-260, 130, 150], tgt: [-135, 25, 15] },
+function setStudioCam(preset, btn) {
+  if (btn) {
+    document.querySelectorAll("#camGroup .btn").forEach(b => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+  }
+  const map = {
+    full:      { pos: [235, 145, -235], tgt: [-10, 56, 0],     key: "NAPE" },
+    cables:    { pos: [215, 175, -170], tgt: [10, 68, -25],    key: "CH1" },
+    nape:      { pos: [115, 100, -305], tgt: [0, 38, -142],    key: "NAPE" },
+    inside:    { pos: [15, 115, -280],  tgt: [0, 38, -142],    key: "MPU9250" },
+    electrode: { pos: [-72, 92, 225],   tgt: [-30, 46, 128],   key: "CH1" },
   }[preset];
-  if (!P) return;
-  camera.position.set(...P.pos); controls.target.set(...P.tgt); controls.update();
+  if (!map || !camera) return;
+  camera.position.set(...map.pos);
+  controls.target.set(...map.tgt);
+  controls.update();
+  showInspector(map.key);
 }
 
-function openTab(id, btn) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active"); document.getElementById(id).classList.add("active");
+function showInspector(key) {
+  const d = PART_INFO[key];
+  if (!d) return;
+  document.getElementById("inspectorBox").innerHTML = `
+    <h4>${d.title}</h4>
+    <p>${d.text}</p>
+    <code>${d.code}</code>`;
 }
 
-function showPinout(key, btn) {
-  if (btn) { document.querySelectorAll(".pin-sel .btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); }
-  document.getElementById("pinoutContainer").innerHTML = PINOUT_HTML[key] || "";
+// EEG & IMU Motion-Filter Simulator
+const N_BUF = 240;
+const sBuf = { CH1: new Float32Array(N_BUF), CH2: new Float32Array(N_BUF), CH3: new Float32Array(N_BUF), CH4: new Float32Array(N_BUF), IMU: new Float32Array(N_BUF), BIO: new Float32Array(N_BUF) };
+
+function setSimState(st, btn) {
+  simState = st;
+  if (btn) {
+    document.querySelectorAll("#scenarioGroup .btn").forEach(b => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+  }
+}
+function focusFromSim(key) {
+  showInspector(key);
+  if (key === "MPU9250") setStudioCam("inside", null);
+  else if (key === "CH1" || key === "CH2") setStudioCam("electrode", null);
+  else if (key === "NAPE") setStudioCam("nape", null);
 }
 
-function highlightRoute(rk) {
-  highlightedRoute = rk;
-  document.querySelectorAll(".route-btn").forEach(b => b.classList.toggle("active", b.id === "rt-" + rk));
-  cableEntries.forEach(ce => {
-    const match = (!rk || ce.key === rk);
-    ce.mat.emissive.setHex(rk && match ? ce.baseColor : 0x000000);
-    ce.mat.emissiveIntensity = rk && match ? 0.85 : 0.0;
-    ce.mat.transparent = !!rk && !match;
-    ce.mat.opacity = (!rk || match) ? 1.0 : 0.16;
-  });
-  if (rk) selectInfo(rk.startsWith("EAR") ? "EAR" : rk);
-}
-
-function selectInfo(key) {
-  const m = PART_INFO[key];
-  if (!m) return;
-  document.getElementById("inspectorCard").innerHTML = `
-    <h3>${m.title}</h3>
-    <div style="color:#e2e8f0;"><b>Origine del segnale:</b> ${m.origin}</div>
-    <div class="chain-pill"><b>Percorso Segnale:</b> ${m.chain}</div>
-    <div class="kv">
-      <div class="k">Architettura:</div><div>${m.dims}</div>
-      <div class="k">Sicurezza/Note:</div><div style="color:#4ade80;">${m.safety}</div>
-    </div>`;
-}
-
-function focusSignal(key) {
-  selectInfo(key);
-  if (["CH1","CH2","CH3","CH4","BIO","SYNC"].includes(key)) highlightRoute(key);
-  else if (key === "EAR") highlightRoute("EAR_A1");
-  else highlightRoute(null);
-  if (key === "CH1" || key === "CH2") setCam("electrode", null);
-  else if (key === "BIO" || key === "SYNC") setCam("bio", null);
-  else if (key === "MPU9250" || key === "NAPE") setCam("nape", null);
-}
-
-function isVis(obj) { let c = obj; while (c) { if (!c.visible) return false; c = c.parent; } return true; }
-function onPick(ev) {
-  const r = renderer.domElement.getBoundingClientRect();
-  mouse.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
-  mouse.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
-  raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(rootGroup.children, true).filter(h => isVis(h.object));
-  if (hits.length && hits[0].object.userData.infoKey) focusSignal(hits[0].object.userData.infoKey);
-}
-
-// ================= LIVE OSCILLOSCOPE =================
-const BUF_LEN = 240;
-const waveBuf = { CH1: new Float32Array(BUF_LEN), CH2: new Float32Array(BUF_LEN), CH3: new Float32Array(BUF_LEN), CH4: new Float32Array(BUF_LEN), IMU: new Float32Array(BUF_LEN), BIO: new Float32Array(BUF_LEN) };
-
-function setScenario(sc, btn) {
-  scenario = sc;
-  document.querySelectorAll(".scenario-btns .btn:not(#btnIca)").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-}
-function toggleIca() {
-  icaOn = !icaOn;
-  const b = document.getElementById("btnIca");
-  b.classList.toggle("active", icaOn); b.classList.toggle("red", !icaOn);
-  b.textContent = icaOn ? "Filtro MPU-9250 ICA: ON" : "Filtro MPU-9250 ICA: OFF";
-}
-
-function stepOscilloscope() {
+function stepSim() {
   simT += 0.025;
-  const t = simT, isMotion = (scenario === "motion");
-  const motionWave = isMotion ? Math.sin(2 * Math.PI * 1.4 * t) : 0.02 * Math.sin(2 * Math.PI * 0.7 * t);
-  const rawArt = isMotion ? (68 * Math.sin(2 * Math.PI * 2.4 * t) + 22 * Math.sin(2 * Math.PI * 38 * t)) : 0;
-  const effArt = icaOn ? rawArt * 0.07 : rawArt;
+  const t = simT;
+  const motWave = motionLevel * 48 * Math.sin(2 * Math.PI * 1.45 * t);
+  const rawArt = motionLevel * (78 * Math.sin(2 * Math.PI * 2.1 * t) + 26 * Math.sin(2 * Math.PI * 34 * t));
+  const art = filterOn ? rawArt * 0.06 : rawArt;
 
-  helmetTiltGroup.rotation.z = isMotion ? 0.14 * Math.sin(2 * Math.PI * 1.1 * t) : helmetTiltGroup.rotation.z * 0.9;
-  helmetTiltGroup.rotation.x = isMotion ? 0.09 * Math.sin(2 * Math.PI * 1.4 * t) : helmetTiltGroup.rotation.x * 0.9;
-  if (ssvepLedMesh) ssvepLedMesh.material.emissiveIntensity = (scenario === "ssvep") ? (Math.sin(2 * Math.PI * 12.0 * t) > 0 ? 1.8 : 0.1) : 0.25;
-
-  const aAmp = (scenario === "alpha") ? 48 : 14, bAmp = (scenario === "focus") ? 36 : 10;
-  const muAmp = (scenario === "motor") ? 7 : 26, ssvepAmp = (scenario === "ssvep") ? 42 : 0;
-
-  const ch1 = bAmp * Math.sin(2*Math.PI*19.5*t) + 8*Math.sin(2*Math.PI*6.2*t) + effArt + (Math.random()-0.5)*4;
-  const ch2 = bAmp*1.1 * Math.sin(2*Math.PI*24.0*t) + (scenario==="focus"?16:4)*Math.sin(2*Math.PI*36*t) + effArt*0.9 + (Math.random()-0.5)*4;
-  const ch3 = muAmp * Math.sin(2*Math.PI*10.5*t) + (scenario==="motor"?22:8)*Math.sin(2*Math.PI*20*t) + effArt*0.75 + (Math.random()-0.5)*3;
-  const ch4 = aAmp * Math.sin(2*Math.PI*10.0*t) + ssvepAmp * Math.sin(2*Math.PI*12.0*t) + effArt*1.1 + (Math.random()-0.5)*3;
-  const ppg = 28 * Math.pow(Math.max(0, Math.sin(Math.PI * (scenario==="focus"?1.45:1.12) * t)), 4) - 8;
-
-  const push = (arr, v) => { arr.copyWithin(0, 1); arr[BUF_LEN - 1] = v; };
-  push(waveBuf.CH1, ch1); push(waveBuf.CH2, ch2); push(waveBuf.CH3, ch3); push(waveBuf.CH4, ch4);
-  push(waveBuf.IMU, motionWave * 45); push(waveBuf.BIO, ppg);
-
-  const glow = (k, val) => { if (hotspots[k]) hotspots[k].material.emissiveIntensity = 0.35 + Math.min(1.6, Math.abs(val) / 28); };
-  glow("CH1", ch1); glow("CH2", ch2); glow("CH3", scenario === "motor" ? 45 : ch3); glow("CH4", ch4);
-
-  if (Math.floor(simT * 40) % 4 === 0) {
-    document.getElementById("val-ch1").textContent = Math.round(Math.abs(ch1) + 12) + " µV";
-    document.getElementById("val-ch2").textContent = Math.round(Math.abs(ch2) + 10) + " µV";
-    document.getElementById("val-ch3").textContent = (scenario === "motor" ? "ERD " : "") + Math.round(Math.abs(ch3) + 8) + " µV";
-    document.getElementById("val-ch4").textContent = (scenario === "ssvep" ? "12Hz " : "") + Math.round(Math.abs(ch4) + 14) + " µV";
-    document.getElementById("val-imu").textContent = isMotion ? (icaOn ? "0.62G [ICA OK]" : "0.62G [ART!]") : "0.02 G";
-    document.getElementById("val-bio").textContent = (scenario === "focus") ? "84 BPM · 32.9°C" : "68 BPM · 33.5°C";
+  if (!reduceMotion) {
+    helmetTilt.rotation.z = motionLevel > 0.02 ? (0.16 * motionLevel * Math.sin(2 * Math.PI * 1.1 * t)) : (helmetTilt.rotation.z * 0.9);
+    helmetTilt.rotation.x = motionLevel > 0.02 ? (0.10 * motionLevel * Math.sin(2 * Math.PI * 1.4 * t)) : (helmetTilt.rotation.x * 0.9);
   }
 
-  const cv = document.getElementById("scopeCanvas"), cw = cv.clientWidth, ch = cv.clientHeight;
-  if (cw > 20 && ch > 20) {
-    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+  const alpha = simState === "alpha" ? 44 : 12;
+  const beta  = simState === "focus" ? 34 : 10;
+  const mu    = simState === "motor" ? 6  : 24;
+  const ssvep = simState === "ssvep" ? 40 : 0;
+
+  const v1 = beta * Math.sin(2 * Math.PI * 20 * t) + 7 * Math.sin(2 * Math.PI * 6 * t) + art + (Math.random() - 0.5) * 3.5;
+  const v2 = beta * 1.1 * Math.sin(2 * Math.PI * 23 * t) + (simState === "focus" ? 14 : 4) * Math.sin(2 * Math.PI * 36 * t) + art * 0.9 + (Math.random() - 0.5) * 3.5;
+  const v3 = mu * Math.sin(2 * Math.PI * 10.5 * t) + (simState === "motor" ? 18 : 7) * Math.sin(2 * Math.PI * 21 * t) + art * 0.8 + (Math.random() - 0.5) * 3;
+  const v4 = alpha * Math.sin(2 * Math.PI * 10 * t) + ssvep * Math.sin(2 * Math.PI * 12 * t) + art * 1.05 + (Math.random() - 0.5) * 3;
+  const vBio = 26 * Math.pow(Math.max(0, Math.sin(Math.PI * (simState === "focus" ? 1.4 : 1.1) * t)), 4) - 8;
+
+  const push = (a, v) => { a.copyWithin(0, 1); a[N_BUF - 1] = v; };
+  push(sBuf.CH1, v1); push(sBuf.CH2, v2); push(sBuf.CH3, v3); push(sBuf.CH4, v4);
+  push(sBuf.IMU, motWave + (Math.random() - 0.5) * 1.5); push(sBuf.BIO, vBio);
+
+  if (Math.floor(simT * 40) % 5 === 0) {
+    document.getElementById("m-ch1").textContent = Math.round(Math.abs(v1) + 10) + " uV";
+    document.getElementById("m-ch2").textContent = Math.round(Math.abs(v2) + 9) + " uV";
+    document.getElementById("m-ch3").textContent = Math.round(Math.abs(v3) + 8) + " uV";
+    document.getElementById("m-ch4").textContent = Math.round(Math.abs(v4) + 12) + " uV";
+    document.getElementById("m-imu").textContent = motionLevel.toFixed(2) + " g";
+    document.getElementById("m-bio").textContent = simState === "focus" ? "33.1 C" : "33.5 C";
+  }
+
+  const cv = document.getElementById("simCanvas");
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (w > 20 && h > 20) {
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     const ctx = cv.getContext("2d");
-    ctx.fillStyle = "#070c17"; ctx.fillRect(0, 0, cw, ch);
-    ctx.strokeStyle = "#131f36"; ctx.lineWidth = 1;
+    const cs = getComputedStyle(document.documentElement);
+    ctx.fillStyle = cs.getPropertyValue("--scope-bg").trim() || "#0f1218";
+    ctx.fillRect(0, 0, w, h);
+    const gridCol = cs.getPropertyValue("--scope-grid").trim() || "#1e2431";
+
     const rows = [
-      [waveBuf.CH1, "#f472b6"], [waveBuf.CH2, "#38bdf8"], [waveBuf.CH3, "#4ade80"],
-      [waveBuf.CH4, "#facc15"], [waveBuf.IMU, "#c084fc"], [waveBuf.BIO, "#10b981"]
+      [sBuf.CH1, "#ec4899"], [sBuf.CH2, "#0ea5e9"], [sBuf.CH3, "#10b981"],
+      [sBuf.CH4, "#f59e0b"], [sBuf.IMU, "#8b5cf6"], [sBuf.BIO, "#14b8a6"],
     ];
-    const rowH = ch / rows.length;
+    const rowH = h / rows.length;
     rows.forEach(([arr, col], idx) => {
-      const midY = (idx + 0.5) * rowH;
-      ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(cw, midY); ctx.stroke();
-      ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+      const mid = (idx + 0.5) * rowH;
+      ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+      ctx.strokeStyle = col; ctx.lineWidth = 1.65;
       ctx.beginPath();
-      for (let i = 0; i < BUF_LEN; i++) {
-        const x = (i / (BUF_LEN - 1)) * cw;
-        const y = midY - Math.max(-0.46, Math.min(0.46, arr[i] / 115)) * rowH;
+      for (let i = 0; i < N_BUF; i++) {
+        const x = (i / (N_BUF - 1)) * w;
+        const y = mid - Math.max(-0.44, Math.min(0.44, arr[i] / 110)) * rowH;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.stroke(); ctx.strokeStyle = "#131f36"; ctx.lineWidth = 1;
+      ctx.stroke();
     });
   }
 }
 
-function updateTags() {
-  if (!showTags) return;
-  const vp = document.getElementById("viewport"), w = vp.clientWidth, h = vp.clientHeight, v = new THREE.Vector3();
-  tagAnchors.forEach(ta => {
-    ta.obj.getWorldPosition(v); v.project(camera);
-    const ok = v.z < 1 && v.x > -0.96 && v.x < 0.96 && v.y > -0.92 && v.y < 0.88;
-    ta.el.style.display = ok ? "block" : "none";
-    if (ok) { ta.el.style.left = ((v.x * 0.5 + 0.5) * w) + "px"; ta.el.style.top = ((-v.y * 0.5 + 0.5) * h) + "px"; }
-  });
-}
-
-function loop() {
-  requestAnimationFrame(loop);
-  if (autoAnim) {
-    animPhase += 0.014;
+function tick() {
+  requestAnimationFrame(tick);
+  if (autoExplode && !reduceMotion) {
+    animPhase += 0.015;
     const t = 0.5 - 0.5 * Math.cos(animPhase);
-    document.getElementById("explodeRange").value = Math.round(t * 100);
+    document.getElementById("explodeInput").value = Math.round(t * 100);
     setExplode(t);
   }
-  if (showPulses && layerGroups.cables.visible) {
+  if (pulsesOn && !reduceMotion && pulses.length) {
     pulses.forEach(p => {
-      p.u = (p.u + p.speed * 0.016 + 1.0) % 1.0;
+      p.u = (p.u + p.spd * 0.016 + 1) % 1;
       p.curve.getPointAt(p.u, p.mesh.position);
     });
   }
-  stepOscilloscope(); controls.update(); renderer.render(scene, camera); updateTags();
+  stepSim();
+  if (renderer && scene && camera) {
+    controls.update();
+    renderer.render(scene, camera);
+  }
 }
 
-window.addEventListener("load", init3D);
+window.addEventListener("load", () => {
+  initTheme();
+  document.getElementById("motionInput").addEventListener("input", e => {
+    motionLevel = Number(e.target.value) / 100;
+    document.getElementById("motionReadout").textContent = motionLevel.toFixed(2) + " g";
+  });
+  document.getElementById("btnFilter").onclick = function () {
+    filterOn = !filterOn;
+    this.classList.toggle("is-active", filterOn);
+    this.textContent = filterOn ? "MPU-9250 Adaptive Filter: ON" : "MPU-9250 Adaptive Filter: OFF";
+  };
+  initStudio3D();
+  requestAnimationFrame(tick);
+});
 </script>
 </body>
 </html>
