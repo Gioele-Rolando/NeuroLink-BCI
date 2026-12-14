@@ -1,68 +1,70 @@
-# NeuroLink BCI v4.2 Hex-Light: Documentazione Costruttiva
+# NeuroLink BCI v6.0 Structural Pro - Specifiche Meccaniche e Assemblaggio
 
-**Sistema:** Casco EEG Multimodale 4 Canali con Elettrodi Attivi **Full Octa** (`WCMCU-333` + `Pogo 6P` + `stl/a.stl`) + IMU `MPU-9250/6500` + Braccialetto Biometrico (`MAX30102` + `GSR` + `NTC`) + Stimolatore `Arduino Uno SSVEP`  
-**Telaio:** OpenBCI Ultracortex Mark IV (Taglia Medium), montaggio posteriore su `Plane 8` (`14.86 deg`) tramite **Spider Mount** (`-14.0 mm` offset sotto `POz`)  
-**Stampante target:** Bambu Lab A1 (`0.16-0.20 mm`, generatore pareti Arachne, `2` pareti, `15%` infill Gyroid, **100% support-free**)
-
----
-
-## 1. File Generati e Struttura Organizzata (`v4.2`)
-
-- **Sorgenti Parametrici OpenSCAD (`cad_v4/` e Root):**
-  - Scena Master Casco Completo v4.2: [00_Master_Full_Helmet_v4_2.scad](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/cad_v4/00_Master_Full_Helmet_v4_2.scad) (sincronizzata su [Full_Helmet_NeuroLink_Assembly.scad](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/Full_Helmet_NeuroLink_Assembly.scad))
-  - Supporto Pogo Elettrodo Attivo v6.1: [01_Pogo_Eholder_Definitivo_v6_1.scad](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/cad_v4/01_Pogo_Eholder_Definitivo_v6_1.scad)
-  - Clip Opzionale Cappuccio Octabolt v1: [03_Octabolt_Cap_Lock_v1.scad](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/cad_v4/03_Octabolt_Cap_Lock_v1.scad)
-  - Component Bay v4.2 Hex-Light (Zero-Viti su PCB/Lid): [04_Component_Bay_v4_2_HexLight.scad](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/cad_v4/04_Component_Bay_v4_2_HexLight.scad)
-  - Spider Mount Casco + Futuro LiPo Pod: [05_Helmet_Spider_and_Battery_Pod_v4_2.scad](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/cad_v4/05_Helmet_Spider_and_Battery_Pod_v4_2.scad)
-- **Modelli STL Pronti per Bambu Studio (`stl_v4/`):**
-  - [01_Pogo_Eholder_v6_1.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/01_Pogo_Eholder_v6_1.stl) (`1.21 cm³`, `1.50 g` solido / `~1.3 g` sliced, copia esatta di [stl/a.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl/a.stl)) - **4x**
-  - [02a_WCMCU333_Cap_v4_1_Base.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/02a_WCMCU333_Cap_v4_1_Base.stl) (`4.61 cm³`, `5.72 g` solido) + [02b_WCMCU333_Cap_v4_1_Lid.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/02b_WCMCU333_Cap_v4_1_Lid.stl) (`1.43 cm³`, `1.77 g` solido) - **4x**
-  - [03_Octabolt_Cap_Lock_v1.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/03_Octabolt_Cap_Lock_v1.stl) (`4.48 cm³`, `5.55 g` solido, `Z=[0.00, 26.15]`, opzionale non necessario sui Full Octa a frizione)
-  - [04a_Component_Bay_Base.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/04a_Component_Bay_Base.stl) (`11.73 cm³`, `14.55 g` solido, `82.0 x 80.0 x 12.6 mm`)
-  - [04b_Component_Bay_Lid.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/04b_Component_Bay_Lid.stl) (`7.74 cm³`, `9.59 g` solido, `82.0 x 80.0 x 8.0 mm`)
-  - **Piatto Unico A1 (Base + Lid):** [04_Component_Bay_Print_Both_A1.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/04_Component_Bay_Print_Both_A1.stl) (`19.47 cm³` totali, `24.15 g` al 100% solido / `~20.8 g` effettivi Bambu Studio)
-  - [05_Helmet_Spider_Mount.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/05_Helmet_Spider_Mount.stl) (`4.89 cm³`, `6.06 g` solido / `~5.2 g` sliced, offset `-14.0 mm` sotto `POz`)
-  - [06_Future_LiPo_Pod_Base.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/06_Future_LiPo_Pod_Base.stl) (`8.43 cm³`, `10.45 g` solido / `~9.0 g` sliced, espansione futura LiPo `3.7V` + `SR250` + `SS12D00`)
-  - [07_Ear_Clip.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/07_Ear_Clip.stl) (`1.34 cm³`, **2x**) e [08_Strut_Cable_Clip.stl](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/stl_v4/08_Strut_Cable_Clip.stl) (`0.30 cm³`, **10x**)
-- **Render Studio & Tavole Tecniche (`renders_v4/`):**
-  - [01_Gruppo_Elettrodo_Attivo_v4_1_Esploso_e_Chiuso.png](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/01_Gruppo_Elettrodo_Attivo_v4_1_Esploso_e_Chiuso.png)
-  - [02_Component_Bay_v4_2_HexLight_Interno_5PCB.png](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/02_Component_Bay_v4_2_HexLight_Interno_5PCB.png)
-  - [03_Stack_Nuca_Spider_LiPo_ComponentBay.png](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/03_Stack_Nuca_Spider_LiPo_ComponentBay.png)
-  - [04_Casco_Completo_v4_2_Assemblato_Cablato.png](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/04_Casco_Completo_v4_2_Assemblato_Cablato.png)
-  - [05_Casco_Completo_v4_2_Esploso_Totale.png](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/05_Casco_Completo_v4_2_Esploso_Totale.png)
-  - [Tavola_Component_Bay_v4_2_Saldature.png](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/Tavola_Component_Bay_v4_2_Saldature.png)
-  - [Sagoma_1a1_Component_Bay_v4_2_A4.pdf](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/renders_v4/Sagoma_1a1_Component_Bay_v4_2_A4.pdf) (stampa al 100% con righello di calibrazione `100.0 mm`)
-- **Sito & Studio 3D Interattivo Offline:**
-  - [index.html](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/index.html) / [NeuroLink_Complete_BCI_Studio.html](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/NeuroLink_Complete_BCI_Studio.html) / [Exploded_View_NeuroLink_Ultracortex.html](file:///c:/Users/gioro/Desktop/NeuroLinkEEG/Exploded_View_NeuroLink_Ultracortex.html)
+Autore: Gioele Rolando
+Licenza Hardware: [CC BY-NC-SA 4.0](LICENSE-HARDWARE.md)
+Studio 3D Interattivo: [NeuroLink_Complete_BCI_Studio.html](NeuroLink_Complete_BCI_Studio.html)
 
 ---
 
-## 2. Architettura Component Bay v4.2 Hex-Light (`82.0 x 80.0 x 13.8 mm`)
+## 1. Novita della Revisione v6.0 Structural Pro
 
-- **Fissaggio Zero-Viti sui PCB e sul Coperchio:**
-  - I 5 moduli poggiano su **biadesivo in schiuma 3M** dentro **angoli a L aperti** (`tol = 2.0 mm` sui due ADC; `tol = 1.6 mm` su IMU e caricatore; `tol = 1.4 mm` su ESP32):
-    1. `2x CJMCU-1220` (`20.0 x 22.0 mm`) @ `[-12.6, +25.2]` e `[+12.6, +25.2]` (`tol = 2.0 mm`).
-    2. `MPU-9250/6500` **bare senza pin** (`26.0 x 15.0 mm`) @ `[0.0, +1.5]` (`tol = 1.6 mm`) centrata su **2x pioli Ø2.1 x 1.3 mm** a `(±10.16, -2.90)`.
-    3. `ESP32-S3 SuperMini` (`18.0 x 23.5 mm`) @ `[-12.5, -26.85]` con accesso `USB-C` centrato a `X = -12.5`.
-    4. `HC-5509 Charger` (`20.0 x 27.0 mm`) @ `[+13.2, -25.10]` con finestra `USB-C` sfalsata di **`+1.5 mm`** (`X = +14.7`).
-  - **Culla centrale `100 µF + Nodo 1.65V VREF`** @ `[+0.2, -25.5]` e **passaggio inferiore LiPo** @ `[-5.5, -10.5]`.
-  - **7 Tasche Drop-in Dupont (`Z = 9.5 mm`)**: i connettori femmina scendono dall'alto (goccia di colla B7000); chiudendo `04b_Component_Bay_Lid` (4 clip flessibili diagonali con gusset alla radice), la striscia pressore e la **nervatura verticale anti-push a `|X| = 26.7 mm`** ne bloccano ogni arretramento meccanico.
-  - Solo **4x fori M3 d'angolo (`±30.5, ±29.5 mm`, `Ø3.4 mm`)** per fissare la scatola su `Spider Mount` (e opzionalmente sul `Future LiPo Pod` a sandwich).
+Con nessun limite di filamento, tutta la meccanica posteriore e indossabile e stata riprogettata per massima rigidita strutturale, ventilazione termica completa, compatibilita 100% con i bulloni posteriori `Oz` e `POz` e protezione di tutti i sensori biometrici:
+
+1. **Component Bay v6.0 Pro (`04a_Base` + `04b_Lid`)**: guscio rinforzato `86.0 x 82.0 x 15.2 mm` con pareti da `2.2 mm`, fondo pieno da `1.8 mm` predisposto per schermatura Faraday, coperchio a lamelle (`1.8 mm`) con ganci a scatto diagonali e feritoie di raffreddamento. Ritenzione ad L aperta (`+2.0 mm` sui due `CJMCU-1220`, `+1.6 mm` su `ESP32-S3 SuperMini`, `MPU-9250/6500` e carica `HC-5509`), pioli conici `Ø2.25->1.75 mm` per IMU, e 7 tunnel Dupont con rinforzo a 45 gradi (`BIO 6P` da `15.9 mm`, `SYNC 3P` da `8.3 mm`, ingressi EEG e alimentazione).
+2. **Quick-Slide Bridge Mount, Sled X-Truss e LiPo Safety Vault (`05`, `06`, `07`)**: ponte posteriore ad arco alto `42.0 mm` avvitato sulle 4 borchie M3 originali di `Plane 8` del casco OpenBCI Ultracortex Mark IV (`(±24.25, +24.55)` e `(±17.63, -24.55)`, `bore_d = 3.50 mm`). Include un portale aperto `48.2 x 40.0 mm` centrato su `Oz` e spazio superiore aperto sopra `POz` per avvitare e sbloccare entrambi gli Octabolt senza rimuovere il pacco elettronica. Una leva a pollice con finecorsa da `2.0 mm` sblocca in 1 secondo la slitta `06_QuickSlide_Sled_Plate` (4 sedi esagonali prigioniere M3 a `(±30.5, ±29.5)`) insieme al box batteria chiuso `07_LiPo_Safety_Vault` (`2.0 mm` pareti, `1.8 mm` fondo, asole Velcro, alloggiamento fusibile autoripristinante `SR250` e protezioni interruttore).
+3. **Ergo Ear Clips `A1` / `A2` (`08_Ergo_Ear_Clip_v6`)**: clip auricolare monoblocco a pinza inversa (`51.2 x 25.4 x 8.4 mm`) con snodo a S flessibile, molla posteriore ad Omega da `1.8 mm` e apertura a riposo di `2.20 mm`. Quattro passanti `Ø1.35 mm` con cave da `0.9 mm` permettono di tessere il filo nudo in rame argentato PTFE `30 AWG (UL1423)` direttamente sulla superficie di contatto senza stagnare su PLA, piu scarico trazione posteriore.
+4. **Biometric Watch Bay v6.0 (`09a_Saddle_Base` + `09b_Top_Bezel`)**: cassa ergonomica da polso/avambraccio (`R = 72 mm` curvatura anatomica, passanti cinturino `22.6 x 3.4 mm` per semi-cinturino standard da `22 mm`) che integra lungo l'asse dell'avambraccio tutti i sensori biometrici: finestra ottica inferiore `+0.8 mm` per `MAX30102` PPG/SpO2, pozzetto termicamente isolato `Ø4.2 mm` per termistore cutaneo `10k NTC` a `16.5 mm` di interasse, finestra superiore `39.0 x 16.4 mm` per le tracce dorate del sensore GSR (`Elegoo Water Level Detection Sensor` `62.0 x 20.0 x 1.6 mm`), e porta `6P BIO` Dupont a filo cassa.
 
 ---
 
-## 3. Regole Critiche di Cablaggio e Ordine Saldature (Step 1-7)
+## 2. Verifica Geometrica 3D delle Collisioni (`Oz`, `POz`, `O1`, `O2`)
 
-1. **`HC-5509 OUT+` -> pin `5V` di `ESP32-S3`** (il regolatore LDO interno dell'ESP32 genera `3.3V` stabili). Mai collegare `HC-5509 OUT+` direttamente al pin `3V3`.
-2. **`2x CJMCU-1220`:** ponticellare il pad **`CLK -> GND`** su entrambi i moduli ADC per abilitare l'oscillatore interno.
-3. **Full Octa (`WCMCU-333`):** alimentazione su **`3.3V`**, **`VIN-` ponticellato con `VREF` (`1.65V`)**; sul Dupont 4P femmina a filo: `Pin 1: 3.3V | Pin 2: 1.65V REF | Pin 3: GND | Pin 4: OUT`.
-4. **Molla conica interna all'Octabolt:** punta **stretta (`Ø5 mm`) in basso** calzata sul codolo di `stl/a.stl`, base **larga (`Ø7 mm`) in alto** a contatto col tetto di `Cap v4.1`.
+Tutte le distanze sono campionate direttamente dalle mesh STL in coordinate `Plane 8` dopo la compilazione finale:
 
-### Sequenza operativa a banco
-1. **Preparazione moduli:** dissalda la barra dritta su `MPU-9250`; ponticella `CLK->GND` sui 2 `CJMCU-1220`; ponticella `VIN- <-> VREF` sui 4 `WCMCU-333`.
-2. **Alimentazione sicura:** salda `HC-5509 OUT+ -> ESP32 5V` e `GND` comune.
-3. **Nodo `1.65V VREF + 100 µF`:** partitore `10 kOhm / 10 kOhm` da `3.3V` + condensatore `100 µF` nella culla `[+0.2, -25.5]` -> tutti i Pin 2 Dupont (`CH1..CH4` + `EAR Pin 1`).
-4. **Bus `SPI` & `I2C`:** `SCK/MOSI/MISO` condivisi sui 2 ADC + `CS1/CS2` (`GPIO10/GPIO6`) e `DRDY1/DRDY2` (`GPIO4/GPIO7`); `MPU-9250` su `I2C` (`GPIO8/9`, `0x68`).
-5. **Posa su Biadesivo 3M:** incolla i 5 PCB negli angoli a L aperti (allinea `MPU-9250` sui 2 pioli `Ø2.1`).
-6. **Tasche Drop-in Dupont:** posa dall'alto i 7 header femmina su `Z = 9.5 mm` con una goccia di B7000.
-7. **Chiusura e Casco:** chiudi `Lid v4.2` a scatto (fermo `|X|=26.7`) e serra le **4x viti M3** sullo `Spider Mount` fissato a `Plane 8` del casco.
+| Nodo 10-20 | Raggio Libero Stelo (`> 10.5 mm`) | Raggio Libero Ghiera (`> 15.0 mm`) | Spazio Posteriore | Esito |
+| :--- | :--- | :--- | :--- | :--- |
+| `Oz` | `14.40 mm` | `20.16 mm` | `44.86 mm` (Cap `37.3 mm`, Lock `39.5 mm`) | PASS |
+| `POz` | `20.10 mm` | `27.37 mm` | `45.40 mm` | PASS |
+| `O1` | `18.60 mm` | `22.39 mm` | `999.00 mm` (libero) | PASS |
+| `O2` | `18.71 mm` | `23.25 mm` | `999.00 mm` (libero) | PASS |
+
+Allineamento fori M3 `(±30.5, ±29.5)` su `04a`, `06` e `07`: `r = 1.69 mm` (`Ø = 3.39 mm`).
+
+---
+
+## 3. Catalogo Parti STL v6.0 (`stl_v6/`) e Pesi
+
+| File STL | Dimensioni (`mm`) | Volume Solido | Peso (Solido / Profilo A1) |
+| :--- | :--- | :--- | :--- |
+| `stl_v6/04a_Component_Bay_v6_Base.stl` | `86.0 x 82.0 x 13.4` | `22.95 cm3` | `28.5 g` / `~25.6 g` |
+| `stl_v6/04b_Component_Bay_v6_Lid.stl` | `86.0 x 82.0 x 9.6` | `12.98 cm3` | `16.1 g` / `~14.5 g` |
+| `stl_v6/04_Component_Bay_v6_Print_Both_A1.stl` | `180.0 x 82.0 x 13.4` | `35.93 cm3` | `44.6 g` / `~40.1 g` |
+| `stl_v6/05_QuickSlide_Bridge_Mount_v6.stl` | `73.8 x 80.3 x 42.0` | `20.89 cm3` | `25.9 g` / `~23.3 g` |
+| `stl_v6/06_QuickSlide_Sled_Plate_v6.stl` | `70.6 x 80.5 x 5.4` | `10.34 cm3` | `12.8 g` / `~11.5 g` |
+| `stl_v6/05b_QuickSlide_Mount_and_Sled_A1.stl` | `160.2 x 82.6 x 42.0` | `31.23 cm3` | `38.7 g` / `~34.8 g` |
+| `stl_v6/07_LiPo_Safety_Vault_v6.stl` | `69.2 x 67.2 x 12.2` | `12.52 cm3` | `15.5 g` / `~14.0 g` |
+| `stl_v6/08_Ergo_Ear_Clip_v6.stl` | `51.2 x 25.4 x 8.4` | `3.03 cm3` | `3.8 g` / `~3.4 g` |
+| `stl_v6/08b_Ear_Clips_Pair_A1_A2.stl` | `51.2 x 55.4 x 8.4` | `6.07 cm3` | `7.5 g` / `~6.8 g` |
+| `stl_v6/09a_Biometric_Watch_Saddle_Base.stl` | `53.6 x 68.0 x 7.4` | `6.08 cm3` | `7.5 g` / `~6.8 g` |
+| `stl_v6/09b_Biometric_Watch_Top_Bezel.stl` | `41.0 x 68.0 x 10.8` | `7.05 cm3` | `8.7 g` / `~7.9 g` |
+| `stl_v6/09_Biometric_Watch_Print_Both_A1.stl` | `97.3 x 68.0 x 10.8` | `13.14 cm3` | `16.3 g` / `~14.7 g` |
+
+---
+
+## 4. Parametri di Stampa 3D (Bambu Lab A1, Zero Supporti)
+
+- **Scocca Elettronica, Ponte Quick-Slide, LiPo Vault e Watch Bay**: altezza strato `0.20 mm`, generatore pareti `Arachne`, `3` pareti perimetrali, riempimento `20% Gyroid`, nessun supporto (`0 supports`).
+- **Clip Auricolari (`08_Ergo_Ear_Clip_v6` / `08b_Ear_Clips_Pair_A1_A2`)**: altezza strato `0.16 mm`, `Arachne`, `4` pareti perimetrali (molla ad Omega e cerniera a S piene e robuste), nessun supporto.
+
+---
+
+## 5. Cablaggio Porta `BIO 6P` (Watch Bay -> Component Bay)
+
+Tutti i conduttori verso il braccio passano in un unico connettore Dupont `6P` (`15.9 mm`) in cavo silicone flessibile `30 AWG`:
+
+1. `3V3`: alimentazione logica `MAX30102` e partitore termistore `10k`
+2. `GND`: massa comune schermata
+3. `SDA`: bus I2C dati `MAX30102` (condiviso con IMU)
+4. `SCL`: bus I2C clock `MAX30102` (condiviso con IMU)
+5. `GSR_A0`: uscita analogica conduttanza cutanea dal modulo rosso `Elegoo`
+6. `NTC_A1`: nodo partitore `10k NTC + 10k` temperatura cutanea

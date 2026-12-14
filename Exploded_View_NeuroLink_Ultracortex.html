@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuroLink BCI v4.2 Hex-Light - Full 3D CAD Workbench</title>
+<title>NeuroLink BCI v6.0 Structural Pro - Full 3D CAD Workbench</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -97,7 +97,6 @@
   .ch-val { font-family: Consolas, monospace; font-weight: 700; font-size: 10px; }
   #scopeCanvas { flex: 1; width: 100%; height: 100%; display: block; min-width: 120px; }
 
-  /* RIGHT 4-TAB SIDEBAR */
   aside {
     grid-column: 2; grid-row: 1 / span 2;
     background: #0a101d; border-left: 1px solid #1e293b;
@@ -157,24 +156,25 @@
 </head>
 <body>
 <div id="loading">
-  <div style="font-size:18px;font-weight:800;color:#10b981;">Loading NeuroLink BCI v4.2 Workbench...</div>
-  <div style="font-size:12px;color:#98a2b3;">Mesh stl_v4 (Pogo v6.1, Cap v4.1, Bay v4.2, Spider, LiPo Pod) &amp; Ultracortex M4</div>
+  <div style="font-size:18px;font-weight:800;color:#10b981;">Loading NeuroLink BCI v6.0 Workbench...</div>
+  <div style="font-size:12px;color:#98a2b3;">STL v6.0 (Bay Pro, Quick-Slide Bridge, LiPo Vault, Ear Clips, Biometric Watch) &amp; Ultracortex M4</div>
 </div>
 
 <div class="app">
   <header>
     <div class="brand">
       <a href="index.html" class="btn">Project Overview</a>
-      <span class="badge">NEUROLINK v4.2</span>
-      <h1>3D Workbench: Component Bay (20.8 g), Pogo v6.1, Cable Routing &amp; EEG Signals</h1>
+      <span class="badge">NEUROLINK v6.0</span>
+      <h1>3D Workbench: Quick-Slide Bridge, Bay Pro, Biometric Watch &amp; Ear Clips</h1>
     </div>
     <div class="toolbar">
       <div class="slider-pill">
         <label for="explodeRange">Esplosione: <span id="explodeVal">0%</span></label>
         <input id="explodeRange" type="range" min="0" max="100" value="0" style="width:118px;">
       </div>
+      <button class="btn" id="btnQuickSlide">Quick-Slide: Locked</button>
       <button class="btn" id="btnAnim">Auto Explode</button>
-      <button class="btn amber active" id="btnLipo">Modulo LiPo Futuro: ON</button>
+      <button class="btn amber active" id="btnLipo">LiPo Safety Vault: ON</button>
       <button class="btn active" id="btnPulses">Flusso Segnali</button>
       <button class="btn active" id="btnTags">Etichette 3D</button>
       <button class="btn" id="btnXray">X-Ray</button>
@@ -187,14 +187,14 @@
       <div class="cam-bar">
         <button class="btn active" onclick="setCam('full', this)">Casco Completo</button>
         <button class="btn" onclick="setCam('cables', this)">Cable Management</button>
-        <button class="btn" onclick="setCam('nape', this)">Zoom Component Bay v4.2</button>
-        <button class="btn" onclick="setCam('inside', this)">Interno 5 PCB</button>
-        <button class="btn" onclick="setCam('electrode', this)">Focus Elettrodo v4.1</button>
-        <button class="btn" onclick="setCam('bio', this)">Braccialetto &amp; Arduino</button>
+        <button class="btn" onclick="setCam('nape', this)">Quick-Slide Bridge</button>
+        <button class="btn" onclick="setCam('inside', this)">Interno Bay v6.0</button>
+        <button class="btn" onclick="setCam('electrode', this)">Focus Elettrodo</button>
+        <button class="btn" onclick="setCam('bio', this)">Biometric Watch &amp; Ear Clips</button>
       </div>
       <div id="labelsLayer"></div>
       <div class="legend-pill">
-        <b>3D:</b> SX Ruota / DX Sposta / Rotella Zoom / Click su qualsiasi STL o onda per pinout e origine segnale
+        <b>3D:</b> SX Ruota / DX Sposta / Rotella Zoom / Click su qualsiasi STL o traccia per pinout e origine segnale
       </div>
     </div>
 
@@ -203,7 +203,7 @@
       <div class="scope-hdr">
         <span class="scope-title">ONDE CEREBRALI &amp; SENSORI BIOMETRICI (SINCRONIZZATI CON HOTSPOT CORTICALI)</span>
         <div class="scenario-btns">
-          <button class="btn active" id="sc-alpha" onclick="setScenario('alpha', this)">Occhi Chiusi (Alpha POz)</button>
+          <button class="btn active" id="sc-alpha" onclick="setScenario('alpha', this)">Occhi Chiusi (Alpha Oz/POz)</button>
           <button class="btn" id="sc-focus" onclick="setScenario('focus', this)">Focus / Calcolo (Beta Fp1-2)</button>
           <button class="btn" id="sc-motor" onclick="setScenario('motor', this)">Moto Mano DX (Mu C3)</button>
           <button class="btn" id="sc-ssvep" onclick="setScenario('ssvep', this)">SSVEP 12Hz (Arduino)</button>
@@ -223,13 +223,13 @@
             <span style="color:#4ade80;font-weight:700;">CH3 C3  (Motoria SX)</span><span class="ch-val" id="val-ch3">22 µV</span>
           </div>
           <div class="ch-row" style="border-left-color:#facc15;" onclick="focusSignal('CH4')">
-            <span style="color:#facc15;font-weight:700;">CH4 POz (Visiva Alpha)</span><span class="ch-val" id="val-ch4">58 µV</span>
+            <span style="color:#facc15;font-weight:700;">CH4 Oz/POz (Alpha)</span><span class="ch-val" id="val-ch4">58 µV</span>
           </div>
           <div class="ch-row" style="border-left-color:#c084fc;" onclick="focusSignal('MPU9250')">
             <span style="color:#c084fc;font-weight:700;">IMU MPU-9250 (Nuca I2C)</span><span class="ch-val" id="val-imu">0.02 G</span>
           </div>
           <div class="ch-row" style="border-left-color:#10b981;" onclick="focusSignal('BIO')">
-            <span style="color:#10b981;font-weight:700;">BIO (GSR · NTC · PPG)</span><span class="ch-val" id="val-bio">68 BPM · 33.4°C</span>
+            <span style="color:#10b981;font-weight:700;">Watch (MAX30102/GSR/NTC)</span><span class="ch-val" id="val-bio">68 BPM · 33.4°C</span>
           </div>
         </div>
         <canvas id="scopeCanvas"></canvas>
@@ -240,7 +240,7 @@
     <aside>
       <div class="tabs">
         <button class="tab-btn active" onclick="openTab('tab-inspect', this)">Ispettore</button>
-        <button class="tab-btn" onclick="openTab('tab-pinout', this)">Pinout v4.2</button>
+        <button class="tab-btn" onclick="openTab('tab-pinout', this)">Pinout v6.0</button>
         <button class="tab-btn" onclick="openTab('tab-cables', this)">Cablaggio</button>
         <button class="tab-btn" onclick="openTab('tab-specs', this)">Pesi &amp; BOM</button>
       </div>
@@ -254,11 +254,11 @@
         <div class="card">
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('brain', this.checked)"><span class="sw" style="background:#f472b6"></span>Corteccia 3D &amp; Hotspot Onde</label></div>
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('helmet', this.checked)"><span class="sw" style="background:#cbd5e1"></span>Casco Ultracortex Mark IV (M)</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('electrodes', this.checked)"><span class="sw" style="background:#10b981"></span>4× Elettrodi v4.1 (Pogo v6.1 + Molla Inv + Lock)</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('electrodes', this.checked)"><span class="sw" style="background:#10b981"></span>Elettrodi Attivi + Ear Clips v6.0</label></div>
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('cables', this.checked)"><span class="sw" style="background:#f97316"></span>Cable Management + Clip Strut</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('shells', this.checked)"><span class="sw" style="background:#0284c7"></span>Spider Mount + LiPo Pod + Bay v4.2 Base/Lid</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('pcbs', this.checked)"><span class="sw" style="background:#22c55e"></span>5× PCB Reali + 100µF + 7× Dupont</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('peripherals', this.checked)"><span class="sw" style="background:#a855f7"></span>Braccialetto Bio + Arduino SSVEP</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('shells', this.checked)"><span class="sw" style="background:#0284c7"></span>Bridge + Sled + LiPo Vault + Bay v6.0</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('pcbs', this.checked)"><span class="sw" style="background:#22c55e"></span>5x PCB Reali + 100µF + 7x Dupont</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('peripherals', this.checked)"><span class="sw" style="background:#a855f7"></span>Biometric Watch Bay + Arduino SSVEP</label></div>
         </div>
 
         <div class="sec-h">Sezione Orizzontale 3D</div>
@@ -272,12 +272,12 @@
       <div id="tab-pinout" class="tab-pane">
         <div class="sec-h">Modulo / Sequenza Saldatura</div>
         <div class="pin-sel">
-          <button class="btn active" onclick="showPinout('patchbay', this)">Patch Bay 7×</button>
+          <button class="btn active" onclick="showPinout('patchbay', this)">Patch Bay 7x</button>
           <button class="btn" onclick="showPinout('esp32', this)">ESP32-S3</button>
           <button class="btn" onclick="showPinout('wcmcu', this)">WCMCU-333</button>
-          <button class="btn" onclick="showPinout('adc', this)">2× CJMCU-1220</button>
+          <button class="btn" onclick="showPinout('adc', this)">2x CJMCU-1220</button>
           <button class="btn" onclick="showPinout('power', this)">HC-5509 &amp; MPU</button>
-          <button class="btn" onclick="showPinout('solder', this)">Ordine Saldature 1-7</button>
+          <button class="btn" onclick="showPinout('solder', this)">Saldature 1-7</button>
         </div>
         <div id="pinoutContainer" class="card"></div>
       </div>
@@ -285,43 +285,42 @@
       <!-- TAB 3: CABLE MANAGEMENT -->
       <div id="tab-cables" class="tab-pane">
         <div class="sec-h">Percorsi Cavi 30AWG &amp; Tasche Drop-In</div>
-        <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Clicca una tratta per illuminare quel cavo sul casco 3D e verificare l'ingresso nella Component Bay v4.2.</p>
+        <p style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Clicca una tratta per illuminare quel cavo sul casco 3D e verificare l'ingresso nella Component Bay v6.0.</p>
         <div id="cableList"></div>
         <button class="btn" style="width:100%;margin-top:4px;" onclick="highlightRoute(null)">Ripristina Tutti i Cavi</button>
       </div>
 
       <!-- TAB 4: WEIGHTS, SPECIFICATIONS & BOM -->
       <div id="tab-specs" class="tab-pane">
-        <div class="sec-h">Architettura Elettrica v4.2</div>
+        <div class="sec-h">Architettura Meccanica &amp; Elettrica v6.0</div>
         <div class="card">
           <table class="pin-table">
-            <tr><th>Modulo / Parametro</th><th>Specifica Misurata</th></tr>
+            <tr><th>Modulo / Componente</th><th>Specifica Misurata v6.0</th></tr>
             <tr><td>Pre-Amp @ 0 cm</td><td>4x <b>WCMCU-333 (INA333)</b> @ <b>3.3V</b> / VIN- &harr; VREF</td></tr>
-            <tr><td>Molla Elettrodo</td><td><b>Molla conica</b>: Ø7 mm UP sotto Cap / Ø5 mm DOWN su Pogo v6.1</td></tr>
-            <tr><td>ADC 24-bit SPI</td><td>2x <b>CJMCU-1220</b> (20x22 mm, tol 2.0) / <b>CLK &rarr; GND</b></td></tr>
-            <tr><td>IMU Cancellazione Moto</td><td><b>MPU-9250/6500</b> bare (26x15 mm, dissaldata) / I2C 0x68</td></tr>
-            <tr><td>MCU Elaborazione</td><td><b>ESP32-S3 SuperMini</b> (18x23.5 mm) / USB-C @ X=-12.5</td></tr>
-            <tr><td>Charger + Alimentazione</td><td><b>HC-5509</b> (20x27 mm, USB +1.5mm) / <b>OUT+ &rarr; ESP 5V</b></td></tr>
-            <tr><td>Fissaggio PCB / Lid</td><td><b>Zero viti interne</b>: Biadesivo 3M in angoli L + 4x Snap Tabs</td></tr>
+            <tr><td>ADC 24-bit SPI</td><td>2x <b>CJMCU-1220</b> (20x22 mm, tol +2.0 mm) / <b>CLK &rarr; GND</b></td></tr>
+            <tr><td>IMU Nuca Bare</td><td><b>MPU-9250/6500</b> (26x15 mm, 2x pioli Ø2.25) / I2C 0x68</td></tr>
+            <tr><td>MCU &amp; Charger</td><td><b>ESP32-S3</b> (-15.0, -26.6) + <b>HC-5509</b> (+14.2, -24.8, USB +1.5)</td></tr>
+            <tr><td>Bridge Rear Mount</td><td>Portal <b>48.2 x 40 mm</b> @ w=42.0 mm (libera <b>Oz &amp; POz</b>!)</td></tr>
+            <tr><td>Biometric Watch</td><td>Curvo R=72mm: <b>MAX30102 + GSR + NTC</b> + lug 22mm semi-strap</td></tr>
+            <tr><td>Ear Clips A1/A2</td><td>Complianti reverse-pinch, gap <b>2.2 mm</b> + passaggi 30AWG Ag</td></tr>
           </table>
         </div>
-        <div class="sec-h">Pesi Reali STL v4.2 (PLA 1.24 g/cm³ / ~86% sliced)</div>
+        <div class="sec-h">Pesi Reali STL v6.0 (stl_v6/, PLA Bambu A1)</div>
         <div class="card">
           <table class="pin-table">
-            <tr><th>File STL (`stl_v4/`)</th><th>Volume</th><th>Peso Bambu A1</th></tr>
-            <tr><td><b>04a_Component_Bay_Base</b></td><td>11.73 cm³</td><td>~12.5 g (14.6 g sol.)</td></tr>
-            <tr><td><b>04b_Component_Bay_Lid</b></td><td>7.74 cm³</td><td>~8.3 g (9.6 g sol.)</td></tr>
-            <tr><td><b>TOTALE BAY (04a+04b)</b></td><td><b>19.47 cm³</b></td><td><b>~20.8 g</b> (budget 20-30g)</td></tr>
-            <tr><td><b>05_Helmet_Spider_Mount</b></td><td>4.89 cm³</td><td>~5.2 g (6.1 g sol.)</td></tr>
-            <tr><td><b>01_Pogo_Eholder_v6_1</b> (`stl/a.stl`)</td><td>1.21 cm³</td><td>~1.3 g (1.5 g sol.)</td></tr>
-            <tr><td><b>02a+02b_Cap_v4_1</b> (reale)</td><td>6.04 cm³</td><td>~6.5 g (7.5 g sol.)</td></tr>
-            <tr><td><b>03_Octabolt_Cap_Lock_v1</b> (opz.)</td><td>4.48 cm³</td><td>~4.8 g (opzionale)</td></tr>
-            <tr><td><b>06_Future_LiPo_Pod_Base</b></td><td>8.43 cm³</td><td>~9.0 g (10.5 g sol.)</td></tr>
+            <tr><th>File STL (stl_v6/)</th><th>Volume</th><th>Peso Solido / A1</th></tr>
+            <tr><td><b>04a_Component_Bay_v6_Base</b></td><td>22.95 cm3</td><td>28.5 g (~25.6 g A1)</td></tr>
+            <tr><td><b>04b_Component_Bay_v6_Lid</b></td><td>12.98 cm3</td><td>16.1 g (~14.5 g A1)</td></tr>
+            <tr><td><b>05_QuickSlide_Bridge_Mount_v6</b></td><td>20.89 cm3</td><td>25.9 g (~23.3 g A1)</td></tr>
+            <tr><td><b>06_QuickSlide_Sled_Plate_v6</b></td><td>10.34 cm3</td><td>12.8 g (~11.5 g A1)</td></tr>
+            <tr><td><b>07_LiPo_Safety_Vault_v6</b></td><td>12.52 cm3</td><td>15.5 g (~14.0 g A1)</td></tr>
+            <tr><td><b>08b_Ear_Clips_Pair_A1_A2</b> (2x)</td><td>6.07 cm3</td><td>7.5 g (~6.8 g A1)</td></tr>
+            <tr><td><b>09_Biometric_Watch_Both</b> (Base+Bezel)</td><td>13.14 cm3</td><td>16.3 g (~14.7 g A1)</td></tr>
           </table>
         </div>
-        <div class="sec-h">Viteria Esterna (Solo 4 Viti M3)</div>
+        <div class="sec-h">Viteria Standard M3</div>
         <div class="card">
-          Solo <b>4x viti M3</b> nei 4 fori liberi d'angolo <code>(±30.5, ±29.5)</code> per unire Component Bay + Spider (+ eventuale LiPo Pod) su Plane 8 del casco. Nessuna vite su PCB o coperchio.
+          4x viti M3 su Plane 8 (accesso cacciavite dritto nel Bridge) + 4x viti M3 negli angoli <code>(±30.5, ±29.5)</code> tra Sled (dadi incassati), LiPo Safety Vault e Base 04a. Zero viti su PCB o coperchio.
         </div>
       </div>
     </aside>
@@ -333,40 +332,40 @@
 <script src="stl_bundle.js"></script>
 <script>
 const PART_INFO = {
-  CH1: { title: "CH1 - Fp1 (Full Octa v4.1 + Pogo a.stl)", origin: "Corteccia Prefrontale Sinistra (Area 10/46). Onde Beta (13-30 Hz) di concentrazione ed EOG.", dims: "Pogo 6P -> Pogo_Eholder (a.stl, 4.5mm fuori sotto) -> Octabolt -> Molla interna -> Cap v4.1 a frizione", chain: "Cute -> 6x Pogo -> Foro Ø2mm -> WCMCU-333 (Pin1:3.3V, Pin2:1.65V, Pin3:GND, Pin4:OUT) -> Porta SX CH1 -> CJMCU-1220 #1", safety: "Molla conica Ø5->Ø7mm dentro l'Octabolt + Cap v4.1 a tenuta meccanica diretta" },
-  CH2: { title: "CH2 - Fp2 (Full Octa v4.1 + Pogo a.stl)", origin: "Corteccia Prefrontale Destra. Carico cognitivo e onde Gamma (>30 Hz).", dims: "Octabolt + Eholder (a.stl) + Molla interna + Cap v4.1 Base/Lid a frizione diretta", chain: "Cute -> 6x Pogo -> WCMCU-333 (3.3V, VIN- ponticellato VREF) -> Arco DX -> Porta SX CH2 -> CJMCU-1220 #1", safety: "Connettore femmina 4P a filo nella finestra +X del cappuccio" },
-  CH3: { title: "CH3 - C3 (Motoria Primaria SX / Full Octa)", origin: "Area Motoria Mano Destra: il Ritmo Mu (8-12 Hz) si attenua (ERD) durante movimento o immaginazione motoria.", dims: "Octabolt + Eholder (a.stl) + Molla interna + Cap v4.1 Base/Lid a frizione diretta", chain: "Cute -> 6x Pogo -> WCMCU-333 -> Ponte Parietale -> Porta SX CH3 -> CJMCU-1220 #2 AIN0", safety: "Tensione massima 3.3V DC / Isolamento a batteria" },
-  CH4: { title: "CH4 - POz / Oz (Visiva Occipitale / Alpha)", origin: "Lobo Occipitale Visivo (V1/V2). Onde Alpha (8-13 Hz, 40-100 µV) a occhi chiusi e picco SSVEP 12 Hz.", dims: "Octabolt + Eholder (a.stl) + Molla interna + Cap v4.1 Base/Lid (gioco -14mm sotto Spider Mount)", chain: "Cute -> 6x Pogo -> WCMCU-333 -> Cavo corto 11cm -> Porta SX CH4 -> CJMCU-1220 #2 AIN2", safety: "Lo Spider Mount abbassa la Component Bay di -14 mm evitando collisioni con POz" },
-  EAR: { title: "Clip Orecchie A1 (1.65V REF) & A2 (GND)", origin: "Lobi auricolari elettricamente neutri: riferimento virtuale a metà tensione 1.65V + stabilizzazione massa.", dims: "2x 07_Ear_Clip.stl (1.34 cm³)", chain: "Lobi A1/A2 -> Porta DX EAR (Z=9.5 drop-in) -> Nodo centrale 1.65V VREF [0.2,-25.5]", safety: "Operare solo a batteria durante test EEG" },
-  MPU9250: { title: "IMU MPU-9250/6500 (Bare, 26x15 mm / tol 1.6)", origin: "Accelerometro + Giroscopio + Magnetometro 9-Assi (I2C 0x68, WHO_AM_I 0x70/71/73) al centro della Bay [0.0, 1.5].", dims: "26.0 x 15.0 mm (header dissaldato, 2x pioli Ø2.1 @ ±10.16, -2.90 + biadesivo 3M)", chain: "Movimenti Testa -> MPU-9250 (I2C GPIO8/9) -> ESP32-S3 -> Cancellazione Adattiva Artefatti", safety: "Pioli meccanici + biadesivo in schiuma eliminano micro-vibrazioni senza viti" },
-  BIO: { title: "Sensore Biometrico Polso/Dito (BIO Drop-in)", origin: "MAX30102 + GSR Sudorazione + Termistore NTC cute: correla attivazione simpatica con le bande EEG.", dims: "Tasca drop-in DX @ Y=+1.0 (Z=9.5 mm) + Cavo 85 cm", chain: "Polso/Dito -> Porta DX BIO -> ESP32-S3 GPIO1/2 + I2C", safety: "3.3V protetti + fermo meccanico anti-push dal coperchio" },
-  SYNC: { title: "Stimolatore Visivo Arduino Uno + LED 8x8 (SYNC)", origin: "Genera flash hardware a 12 Hz (SSVEP) per modulare CH4 POz.", dims: "Tasca drop-in DX @ Y=-18.0 + Arduino Uno R3", chain: "ESP32-S3 GPIO5 -> Porta DX SYNC -> Arduino -> Matrice LED", safety: "Trigger basso voltaggio 3.3V" },
-  NAPE: { title: "Component Bay v4.2 Hex-Light + Spider + LiPo Pod", origin: "Scatola posteriore (82x80x13.8 mm, ~20.8 g sliced PLA) su Spider Mount (-14 mm su Plane 8). Zero viti interne, biadesivo in L aperte, 7 Dupont drop-in con battuta |X|=26.7 e Modulo LiPo Futuro (SR250 PPTC + SS12D00).", dims: "Bay 82x80x13.8 mm (19.47 cm³) / Spider 4.89 cm³ / LiPo Pod 8.43 cm³", chain: "Plane 8 Casco -> 4x M3 Spider -> (LiPo Pod) -> Base 04a -> 5 PCB su Biadesivo -> Lid 04b a scatto", safety: "Passaggio inferiore [-5.5, -10.5] per linee LiPo 3.7V protette SR250 + SS12D00" },
+  CH1: { title: "CH1 - Fp1 (Full Octa v4.1 + Pogo v6.1)", origin: "Corteccia Prefrontale Sinistra (Area 10/46). Onde Beta (13-30 Hz) e blink.", dims: "Pogo 6P -> Pogo_Eholder v6.1 -> Octabolt -> Molla conica -> Cap v4.1", chain: "Cute -> 6x Pogo -> WCMCU-333 (Pin1:3.3V, Pin2:1.65V, Pin3:GND, Pin4:OUT) -> SX CH1 -> CJMCU-1220 #1", safety: "Molla conica Ø5->Ø7mm dentro Octabolt + Cap v4.1 a frizione" },
+  CH2: { title: "CH2 - Fp2 (Full Octa v4.1 + Pogo v6.1)", origin: "Corteccia Prefrontale Destra. Carico cognitivo e bande Beta/Gamma.", dims: "Octabolt + Eholder v6.1 + Molla conica + Cap v4.1", chain: "Cute -> 6x Pogo -> WCMCU-333 -> Arco DX -> SX CH2 -> CJMCU-1220 #1", safety: "Connettore femmina 4P a filo finestra +X" },
+  CH3: { title: "CH3 - C3 (Motoria Primaria SX / Full Octa)", origin: "Area Sensomotoria Mano Destra: attenuazione Mu (8-12 Hz) durante motor imagery.", dims: "Octabolt + Eholder v6.1 + Cap v4.1", chain: "Cute -> 6x Pogo -> WCMCU-333 -> Ponte Parietale -> SX CH3 -> CJMCU-1220 #2 AIN0", safety: "Alimentazione isolata a 3.3V" },
+  CH4: { title: "CH4 - Oz / POz (Occipitale nel Portale Aperto)", origin: "Lobo Occipitale Visivo (V1/V2). Onde Alpha (8-13 Hz) ed SSVEP 12 Hz. Sia Oz che POz restano 100% liberi dietro il Quick-Slide Bridge v6.0.", dims: "Finestra Bridge 48.2x40 mm su Oz (gioco +7.5 mm) e cielo aperto sopra POz (+8.1 mm)", chain: "Cute -> Octabolt Oz/POz -> SX CH4 (Y=-20.1) -> CJMCU-1220 #2 AIN2", safety: "Sgangio Quick-Slide in 1 secondo senza cacciavite per regolare gli Octabolt posteriori" },
+  EAR: { title: "Ear Clips Complianti v6.0 A1 & A2 (2x)", origin: "Lobi auricolari (A1 = 1.65V REF, A2 = GND Bias). Molla posteriore ad Omega + cerniera S-flex per apertura a pinza rovesciata.", dims: "51.2 x 25.4 x 8.4 mm, gap riposo 2.20 mm, 4 micro-asole per filo Ag UL1423 30AWG", chain: "Lobi A1/A2 -> Filo argento PTFE -> Porta DX EAR 2P (5.8 mm) -> Nodo 1.65V / GND", safety: "Scarico trazione serpentino sul braccio inferiore" },
+  MPU9250: { title: "IMU MPU-9250/6500 (Bare, 26x15 mm / tol +1.6)", origin: "Accelerometro + Giroscopio 9-Assi (I2C 0x68, WHO_AM_I 0x70/71/73) al centro esatto [0.0, 0.6].", dims: "Header dissaldato, 2 pioli Ø2.25->1.75 mm @ ±10.16 mm + cuscinetto 0.5 mm per biadesivo 3M", chain: "Movimenti Testa -> MPU-9250 (I2C GPIO8/9) -> ESP32-S3 -> Filtro Adattivo Artefatti", safety: "Piattaforma solida senza vibrazioni" },
+  BIO: { title: "Biometric Watch Bay v6.0 (MAX30102 + GSR + NTC)", origin: "Orologio ergonomico da polso/avambraccio con passanti semi-strap da 22 mm: GSR a piste dorate superiori, MAX30102 ottico verso la pelle e termistore NTC isolato termicamente.", dims: "68.0 x 41.0 x 15.0 mm, sella anatomica R=72 mm, porta 6P BIO drop-in a filo (+Y)", chain: "Polso (MAX30102 I2C + NTC A1 + GSR A0) -> Cavo 6P (15.9 mm) -> Porta DX BIO -> ESP32", safety: "Dome ottico +0.8 mm anti-luce parassita; NTC a 16.5 mm dai LED" },
+  SYNC: { title: "Stimolatore Visivo Arduino Uno + LED 8x8 (SYNC)", origin: "Genera flash hardware a 12 Hz (SSVEP) per modulare CH4 Oz/POz.", dims: "Tasca DX SYNC 3P (8.30 mm) @ Y=-18.5 + Arduino Uno R3", chain: "ESP32-S3 GPIO5 -> Porta DX SYNC -> Arduino -> Matrice LED", safety: "Trigger 3.3V isolato" },
+  NAPE: { title: "Quick-Slide Bridge + LiPo Safety Vault + Bay Pro v6.0", origin: "Scatola corazzata 86x82x15.2 mm con pareti 2.2 mm e fondo 1.8 mm solido (pronto per nastro rame/alluminio a GND), montata su Bridge a slitta rapida che libera sia Oz sia POz.", dims: "Bay 86x82x15.2 mm | Bridge w=42.0 mm | Sled X-truss | LiPo Vault 12.2 mm", chain: "Plane 8 -> Bridge 05 -> Sled 06 (dadi M3) -> LiPo Vault 07 (SR250+SS12D00) -> Bay 04a/04b", safety: "Orecchie laterali proteggono interruttore SS12D00; backstop limita leva di sblocco a 2.0 mm" },
 };
 
 const PINOUT_HTML = {
-  patchbay: `<h3>Patch Bay Drop-In v4.2 (7x Tasche Z=9.5 + Anti-Push)</h3>
-    <p style="font-size:10.6px;color:#94a3b8;">I connettori scendono dall'alto (goccia B7000) e restano bloccati dalla nervatura interna del Lid a |X|=26.7 mm. Clicca una riga:</p>
+  patchbay: `<h3>Patch Bay Drop-In v6.0 (7x Tasche Z=10.0 + Stop Anti-Push)</h3>
+    <p style="font-size:10.6px;color:#94a3b8;">Ogni connettore 2.54 mm cala dall'alto con gusset a 45° ed e bloccato dalla parete interna del coperchio a |X|=29.5 mm:</p>
     <table class="pin-table">
-      <tr><th>Porta (Lato)</th><th>Pinout Fisico 1 &rarr; 4</th><th>Destinazione PCB</th></tr>
-      <tr class="clickable" onclick="highlightRoute('CH1')"><td><b>SX CH1 (Y=+19.8)</b></td><td>1:3.3V / 2:1.65V / 3:GND / 4:OUT</td><td>CJMCU-1220 #1 AIN0</td></tr>
-      <tr class="clickable" onclick="highlightRoute('CH2')"><td><b>SX CH2 (Y=+6.6)</b></td><td>1:3.3V / 2:1.65V / 3:GND / 4:OUT</td><td>CJMCU-1220 #1 AIN2</td></tr>
-      <tr class="clickable" onclick="highlightRoute('CH3')"><td><b>SX CH3 (Y=-6.6)</b></td><td>1:3.3V / 2:1.65V / 3:GND / 4:OUT</td><td>CJMCU-1220 #2 AIN0</td></tr>
-      <tr class="clickable" onclick="highlightRoute('CH4')"><td><b>SX CH4 (Y=-19.8)</b></td><td>1:3.3V / 2:1.65V / 3:GND / 4:OUT</td><td>CJMCU-1220 #2 AIN2</td></tr>
-      <tr class="clickable" onclick="highlightRoute('EAR_A1')"><td><b>DX EAR (Y=+19.0)</b></td><td>1:A1 REF (1.65V) / 2:A2 GND</td><td>Nodo 1.65V / GND</td></tr>
-      <tr class="clickable" onclick="highlightRoute('BIO')"><td><b>DX BIO (Y=+1.0)</b></td><td>3.3V / GND / GSR / NTC / I2C</td><td>ESP32 GPIO1/2 + I2C</td></tr>
-      <tr class="clickable" onclick="highlightRoute('SYNC')"><td><b>DX SYNC (Y=-18.0)</b></td><td>1:3.3V / 2:TRIG(GPIO5) / 3:GND</td><td>Arduino Uno SSVEP</td></tr>
+      <tr><th>Porta (Lato)</th><th>Larghezza &amp; Pinout Fisico</th><th>Destinazione PCB</th></tr>
+      <tr class="clickable" onclick="highlightRoute('CH1')"><td><b>SX CH1 (Y=+20.1)</b></td><td>10.8 mm · 1:3V3 2:1V65 3:GND 4:OUT</td><td>CJMCU-1220 #1 AIN0</td></tr>
+      <tr class="clickable" onclick="highlightRoute('CH2')"><td><b>SX CH2 (Y=+6.7)</b></td><td>10.8 mm · 1:3V3 2:1V65 3:GND 4:OUT</td><td>CJMCU-1220 #1 AIN2</td></tr>
+      <tr class="clickable" onclick="highlightRoute('CH3')"><td><b>SX CH3 (Y=-6.7)</b></td><td>10.8 mm · 1:3V3 2:1V65 3:GND 4:OUT</td><td>CJMCU-1220 #2 AIN0</td></tr>
+      <tr class="clickable" onclick="highlightRoute('CH4')"><td><b>SX CH4 (Y=-20.1)</b></td><td>10.8 mm · 1:3V3 2:1V65 3:GND 4:OUT</td><td>CJMCU-1220 #2 AIN2</td></tr>
+      <tr class="clickable" onclick="highlightRoute('EAR_A1')"><td><b>DX EAR (Y=+20.0)</b></td><td>5.8 mm · 1:A1 REF (1.65V) 2:A2 GND</td><td>Nodo 1.65V / GND</td></tr>
+      <tr class="clickable" onclick="highlightRoute('BIO')"><td><b>DX BIO (Y=+1.5)</b></td><td>15.9 mm · 3V3/GND/SDA/SCL/GSR/NTC</td><td>ESP32 GPIO1/2 + I2C</td></tr>
+      <tr class="clickable" onclick="highlightRoute('SYNC')"><td><b>DX SYNC (Y=-18.5)</b></td><td>8.3 mm · 1:3V3 2:TRIG(GPIO5) 3:GND</td><td>Arduino Uno SSVEP</td></tr>
     </table>`,
-  esp32: `<h3>ESP32-S3 SuperMini [-12.5, -26.85] (18.0 x 23.5 mm)</h3>
+  esp32: `<h3>ESP32-S3 SuperMini [-15.0, -26.6] (18.0 x 23.5 mm)</h3>
     <div class="warn-pill"><b>Regola Alimentazione:</b> <code>HC-5509 OUT+</code> va collegato al pin <b>5V (VBUS)</b> di ESP32-S3, mai al pin <code>3V3</code>.</div>
     <table class="pin-table">
       <tr><th>Pin ESP32-S3</th><th>Segnale</th><th>Collegato a</th></tr>
-      <tr><td><b>5V / GND</b></td><td>Ingresso Potenza</td><td>HC-5509 OUT+ / OUT- (passa dal regolatore LDO 3.3V interno)</td></tr>
-      <tr><td><b>GPIO8 / GPIO9</b></td><td>Bus I2C</td><td>MPU-9250 (0x68) SDA/SCL + opz. MAX30102</td></tr>
+      <tr><td><b>5V / GND</b></td><td>Ingresso Potenza</td><td>HC-5509 OUT+ / OUT- (LDO 3.3V interno)</td></tr>
+      <tr><td><b>GPIO8 / GPIO9</b></td><td>Bus I2C</td><td>MPU-9250 (0x68) + MAX30102 Watch</td></tr>
       <tr><td><b>GPIO11/12/13</b></td><td>SPI MOSI/SCK/MISO</td><td>2x CJMCU-1220 in parallelo</td></tr>
-      <tr><td><b>GPIO10 / GPIO6</b></td><td>SPI CS1 / CS2</td><td>CJMCU-1220 #1 (CS1) / CJMCU-1220 #2 (CS2)</td></tr>
-      <tr><td><b>GPIO4 / GPIO7</b></td><td>DRDY1 / DRDY2</td><td>Interrupt campioni pronti dai due ADC</td></tr>
-      <tr><td><b>GPIO1 / GPIO2</b></td><td>ADC BIO</td><td>BIO GSR (A0) / Termistore NTC (A1)</td></tr>
+      <tr><td><b>GPIO10 / GPIO6</b></td><td>SPI CS1 / CS2</td><td>CJMCU-1220 #1 (CS1) / #2 (CS2)</td></tr>
+      <tr><td><b>GPIO4 / GPIO7</b></td><td>DRDY1 / DRDY2</td><td>Interrupt campioni pronti 24-bit</td></tr>
+      <tr><td><b>GPIO1 / GPIO2</b></td><td>ADC Watch BIO</td><td>GSR Piste Oro (GPIO1) / NTC 10k (GPIO2)</td></tr>
       <tr><td><b>GPIO5</b></td><td>Trigger</td><td>SYNC Porta DX &rarr; Arduino 12 Hz</td></tr>
     </table>`,
   wcmcu: `<h3>WCMCU-333 (INA333 @ 0 cm) + Pogo v6.1 + Molla Interna</h3>
@@ -374,50 +373,48 @@ const PINOUT_HTML = {
     <b>Pin 1:</b> 3.3V / <b>Pin 2:</b> 1.65V REF / <b>Pin 3:</b> GND / <b>Pin 4:</b> OUT</div>
     <table class="pin-table">
       <tr><th>Pad WCMCU-333</th><th>Collegamento Esatto</th></tr>
-      <tr><td><b>VCC / GND</b></td><td>Dupont Pin 1 (3.3V) / Dupont Pin 3 (GND)</td></tr>
-      <tr><td><b>VIN+</b></td><td>Filo centrale Ø0.5mm dal ponte a U sui 6x Pogo Pin dorati</td></tr>
+      <tr><td><b>VCC / GND</b></td><td>Dupont Pin 1 (3.3V) / Pin 3 (GND)</td></tr>
+      <tr><td><b>VIN+</b></td><td>Filo singolo PTFE dal ponte a U sui 6x Pogo Pin</td></tr>
       <tr><td><b>VIN- &amp; VREF</b></td><td><b>Ponticellati insieme</b> al bus <b>1.65V REF</b> (Pin 2)</td></tr>
-      <tr><td><b>OUT</b></td><td>Dupont Pin 4 &rarr; ingresso positivo CJMCU-1220</td></tr>
-    </table>
-    <div class="warn-pill"><b>Molla Conica Interna:</b> Lavora dentro il foro cavo dell'Octabolt (Ø5 mm in basso su <code>stl/a.stl</code>, Ø7 mm in alto sotto Cap v4.1); <code>Cap v4.1</code> calza a frizione diretta sull'esagono.</div>`,
-  adc: `<h3>2x CJMCU-1220 (20.0 x 22.0 mm, tol 2.0) @ Y=+25.2</h3>
-    <div class="warn-pill"><b>Pin CLK Obbligatorio:</b> Su entrambi i moduli CJMCU-1220 ponticella il pad <b>CLK &rarr; GND</b> per usare l'oscillatore interno.</div>
+      <tr><td><b>OUT</b></td><td>Dupont Pin 4 &rarr; ingresso differenziale CJMCU-1220</td></tr>
+    </table>`,
+  adc: `<h3>2x CJMCU-1220 (20.0 x 22.0 mm, tol +2.0 mm) @ Y=+25.2</h3>
+    <div class="warn-pill"><b>Pin CLK Obbligatorio:</b> Ponticella <b>CLK &rarr; GND</b> su entrambi gli ADC per usare il clock interno.</div>
     <table class="pin-table">
       <tr><th>Canale EEG</th><th>Modulo ADC</th><th>Ingressi Differenziali</th></tr>
-      <tr><td><b>CH1 (Fp1)</b></td><td>CJMCU-1220 #1 [-12.6, 25.2]</td><td>AIN0 (+) = CH1 OUT / AIN1 (-) = 1.65V REF</td></tr>
-      <tr><td><b>CH2 (Fp2)</b></td><td>CJMCU-1220 #1 [-12.6, 25.2]</td><td>AIN2 (+) = CH2 OUT / AIN3 (-) = 1.65V REF</td></tr>
-      <tr><td><b>CH3 (C3)</b></td><td>CJMCU-1220 #2 [+12.6, 25.2]</td><td>AIN0 (+) = CH3 OUT / AIN1 (-) = 1.65V REF</td></tr>
-      <tr><td><b>CH4 (POz)</b></td><td>CJMCU-1220 #2 [+12.6, 25.2]</td><td>AIN2 (+) = CH4 OUT / AIN3 (-) = 1.65V REF</td></tr>
+      <tr><td><b>CH1 (Fp1)</b></td><td>CJMCU-1220 #1 [-12.6, 25.2]</td><td>AIN0 (+) = CH1 / AIN1 (-) = 1.65V REF</td></tr>
+      <tr><td><b>CH2 (Fp2)</b></td><td>CJMCU-1220 #1 [-12.6, 25.2]</td><td>AIN2 (+) = CH2 / AIN3 (-) = 1.65V REF</td></tr>
+      <tr><td><b>CH3 (C3)</b></td><td>CJMCU-1220 #2 [+12.6, 25.2]</td><td>AIN0 (+) = CH3 / AIN1 (-) = 1.65V REF</td></tr>
+      <tr><td><b>CH4 (Oz/POz)</b></td><td>CJMCU-1220 #2 [+12.6, 25.2]</td><td>AIN2 (+) = CH4 / AIN3 (-) = 1.65V REF</td></tr>
     </table>`,
-  power: `<h3>HC-5509 Charger + MPU-9250 + Modulo LiPo</h3>
+  power: `<h3>HC-5509 + MPU-9250 + LiPo Safety Vault v6.0</h3>
     <table class="pin-table">
-      <tr><th>Modulo</th><th>Coordinate &amp; Cablaggio v4.2</th></tr>
-      <tr><td><b>HC-5509</b> [13.2, -25.1]</td><td>USB-C sfalsata <b>+1.5 mm</b> (X=+14.7). <b>OUT+ &rarr; ESP32 5V</b>, B+/B- scendono dallo slot <b>[-5.5, -10.5]</b>.</td></tr>
-      <tr><td><b>MPU-9250</b> [0.0, +1.5]</td><td>Header dissaldato, <b>WHO_AM_I 0x70/71/73</b> (I2C 0x68). Appoggiata su 2 pioli <b>Ø2.1</b> (@ ±10.16, -2.90) con biadesivo 3M.</td></tr>
-      <tr><td><b>Bus 1.65V + 100µF</b></td><td>Culla dedicata <b>[0.2, -25.5]</b>: partitore 2x10kΩ da 3.3V + cond. 100µF tampone.</td></tr>
-      <tr><td><b>LiPo Pod Futuro</b></td><td>LiPo 3.7V &rarr; Fusibile <b>SR250 PPTC</b> &rarr; Interruttore <b>SS12D00</b> &rarr; B+/B- HC-5509.</td></tr>
+      <tr><th>Modulo</th><th>Coordinate &amp; Cablaggio v6.0</th></tr>
+      <tr><td><b>HC-5509</b> [+14.2, -24.8]</td><td>USB-C sfalsata <b>+1.5 mm</b> (X=+15.7) con sede guaina esterna. B+/B- da slot [-0.8, -12.2].</td></tr>
+      <tr><td><b>MPU-9250</b> [0.0, +0.6]</td><td>Bare senza pin, su 2 pioli Ø2.25 @ ±10.16 mm + pad biadesivo 0.5 mm.</td></tr>
+      <tr><td><b>LiPo Vault</b> 58x46x12.2</td><td>LiPo 3.7V + fascetta Velcro + fusibile <b>SR250 PPTC</b> + switch <b>SS12D00</b> con guardie anti-urto.</td></tr>
     </table>`,
-  solder: `<h3>Ordine di Saldatura a Banco (Step 1-7)</h3>
+  solder: `<h3>Ordine di Saldatura a Banco v6.0 (Step 1-7)</h3>
     <div style="font-size:11px;line-height:1.55;">
-      <b>1. Preparazione moduli:</b> Dissalda la barra dritta su MPU-9250; ponticella <b>CLK&rarr;GND</b> sui 2 CJMCU-1220; ponticella <b>VIN-&harr;VREF</b> sui 4 WCMCU-333.<br>
-      <b>2. Alimentazione sicura:</b> Salda <b>HC-5509 OUT+ &rarr; ESP32 5V</b> (mai su 3V3) e GND comune.<br>
-      <b>3. Nodo 1.65V + 100µF:</b> Assembla partitore 10k/10k su 3V3 + cond. 100µF nella culla <code>[0.2,-25.5]</code> e collega tutti i pin 2 Dupont.<br>
-      <b>4. Bus SPI &amp; I2C:</b> Stendi SCK/MOSI/MISO condivisi tra ESP32 e i 2 ADS1220, più CS1/CS2, DRDY1/DRDY2 e I2C verso MPU-9250.<br>
-      <b>5. Fissaggio Zero-Viti:</b> Applica quadrotti di biadesivo 3M sotto i 5 PCB e posizionali nelle L aperte (MPU centrata sui 2 pioli Ø2.1).<br>
-      <b>6. Tasche Drop-in Dupont:</b> Inserisci i 7 header femmina dall'alto sulle mensole <code>Z=9.5</code> con una micro-goccia di B7000.<br>
-      <b>7. Chiusura a Scatto &amp; Casco:</b> Chiudi <code>Lid v4.2</code> (la battuta a |X|=26.7 blocca i connettori) e avvita le 4x M3 sugli angoli verso <code>Spider Mount</code> (e Pod se montato).
+      <b>1. Moduli:</b> Dissalda i pin MPU-9250; ponte <b>CLK&rarr;GND</b> sui 2 ADC; ponte <b>VIN-&harr;VREF</b> sui 4 WCMCU-333.<br>
+      <b>2. Schermo Opzionale:</b> Rivesti il fondo solido di <code>04a_Bay</code> con nastro rame/alluminio collegato a GND.<br>
+      <b>3. Potenza &amp; 1.65V:</b> Collega <b>HC-5509 OUT+ &rarr; ESP32 5V</b>, partitore 10k/10k e 100µF nella culla <code>[-0.8,-26.5]</code>.<br>
+      <b>4. SPI/I2C &amp; Posatura:</b> Cabla SPI/I2C sopra le 3 arcate del divisore <code>Y=+11.4</code> e fissa su biadesivo 3M.<br>
+      <b>5. Biometric Watch 6P:</b> Incastra MAX30102 (LED su dome), NTC nel pozzetto Ø4.2, GSR (62x20) e 6P BIO.<br>
+      <b>6. Ear Clips A1/A2:</b> Avvolgi 2 spire di rame argentato 30AWG nelle micro-gole e passa dallo scarico inferiore.<br>
+      <b>7. Quick-Slide &amp; Chiusura:</b> Avvita Bridge su Plane 8, chiudi Lid v6.0 a scatto e aggancia Sled con clic inferiore.
     </div>`
 };
 
 const ROUTE_META = [
-  { key: "CH1", color: "#f472b6", len: "26 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "Fp1 (+X Dupont) -> Arco SX -> Tasca CH1 (Y=+19.8)" },
-  { key: "CH2", color: "#38bdf8", len: "24 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "Fp2 (+X Dupont) -> Arco DX -> Tasca CH2 (Y=+6.6)" },
-  { key: "CH3", color: "#4ade80", len: "19 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "C3 (+X Dupont) -> Ponte Parietale -> Tasca CH3 (Y=-6.6)" },
-  { key: "CH4", color: "#facc15", len: "12 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "POz (+X Dupont) -> Sotto Spider (-14mm) -> Tasca CH4 (Y=-19.8)" },
-  { key: "EAR_A1", color: "#ec4899", len: "22 cm", wires: "1x 30AWG + Anello Ag/PTFE", desc: "Lobo SX A1 (1.65V REF) -> Tasca DX EAR (Y=+19.0)" },
-  { key: "EAR_A2", color: "#f43f5e", len: "28 cm", wires: "1x 30AWG + Anello Ag/PTFE", desc: "Lobo DX A2 (GND Bias) -> Tasca DX EAR (Y=+19.0)" },
-  { key: "BIO",  color: "#10b981", len: "85 cm", wires: "4/6x 30AWG Intrecciati", desc: "Braccialetto (GSR+NTC+PPG) -> Tasca DX BIO (Y=+1.0)" },
-  { key: "SYNC", color: "#6366f1", len: "90 cm", wires: "3x 30AWG (3V3/TRIG/GND)", desc: "Arduino Uno + LED 8x8 -> Tasca DX SYNC (Y=-18.0)" },
+  { key: "CH1", color: "#f472b6", len: "26 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "Fp1 -> Arco SX -> Tasca SX CH1 (Y=+20.1)" },
+  { key: "CH2", color: "#38bdf8", len: "24 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "Fp2 -> Arco DX -> Tasca SX CH2 (Y=+6.7)" },
+  { key: "CH3", color: "#4ade80", len: "19 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "C3 -> Ponte Parietale -> Tasca SX CH3 (Y=-6.7)" },
+  { key: "CH4", color: "#facc15", len: "12 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "Oz / POz (portale Bridge) -> Tasca SX CH4 (Y=-20.1)" },
+  { key: "EAR_A1", color: "#ec4899", len: "22 cm", wires: "1x 30AWG Ag-PTFE UL1423", desc: "Ear Clip A1 (1.65V REF) -> Tasca DX EAR (Y=+20.0)" },
+  { key: "EAR_A2", color: "#f43f5e", len: "28 cm", wires: "1x 30AWG Ag-PTFE UL1423", desc: "Ear Clip A2 (GND Bias) -> Tasca DX EAR (Y=+20.0)" },
+  { key: "BIO",  color: "#10b981", len: "85 cm", wires: "6x 30AWG (15.9 mm Dupont)", desc: "Biometric Watch Bay -> Tasca DX BIO (Y=+1.5)" },
+  { key: "SYNC", color: "#6366f1", len: "90 cm", wires: "3x 30AWG (8.3 mm Dupont)", desc: "Arduino Uno + LED 8x8 -> Tasca DX SYNC (Y=-18.5)" },
 ];
 
 // ================= THREE.JS 3D ENGINE =================
@@ -425,9 +422,9 @@ let scene, camera, renderer, controls, clipPlane;
 let rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
 let layerGroups = { brain: new THREE.Group(), helmet: new THREE.Group(), electrodes: new THREE.Group(), cables: new THREE.Group(), shells: new THREE.Group(), pcbs: new THREE.Group(), peripherals: new THREE.Group() };
 let animParts = [], hotspots = {}, cableEntries = [], pulses = [], tagAnchors = [];
-let ssvepLedMesh = null, mpuMesh = null, helmetTiltGroup = new THREE.Group();
-let lipoGroupParts = [], bayMoveParts = [];
-let lipoOn = true;
+let ssvepLedMesh = null, helmetTiltGroup = new THREE.Group();
+let lipoGroupParts = [], bayMoveParts = [], quickSlideParts = [];
+let lipoOn = true, quickSlideOpen = false;
 let raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
 let explodeVal = 0.0, autoAnim = false, animPhase = 0, showPulses = true, showTags = true, xrayMode = false;
 let scenario = "alpha", icaOn = true, highlightedRoute = null, simT = 0;
@@ -472,25 +469,18 @@ function makeInvertedConicalSpringMesh() {
   const pts = [];
   const turns = 6.5, steps = 84, h = 11.0, rBot = 2.48, rTop = 3.50;
   for (let i = 0; i <= steps; i++) {
-    const u = i / steps;
-    const r = rBot + (rTop - rBot) * u;
-    const a = u * turns * Math.PI * 2;
+    const u = i / steps, r = rBot + (rTop - rBot) * u, a = u * turns * Math.PI * 2;
     pts.push(new THREE.Vector3(r * Math.cos(a), u * h, r * Math.sin(a)));
   }
-  const curve = new THREE.CatmullRomCurve3(pts);
-  return new THREE.Mesh(new THREE.TubeGeometry(curve, 84, 0.30, 8, false), mat(0xd97706, 0.85, 0.25));
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 84, 0.30, 8, false), mat(0xd97706, 0.85, 0.25));
 }
 function makePogo6Cluster() {
   const g = new THREE.Group();
-  const base = makeBox(6.0, 2.8, 4.0, 0x18181b, 0.2, 0.45);
-  base.position.y = 1.4;
-  g.add(base);
+  const base = makeBox(6.0, 2.8, 4.0, 0x18181b, 0.2, 0.45); base.position.y = 1.4; g.add(base);
   const pinMat = mat(0xfacc15, 0.9, 0.2);
   const pGeo = new THREE.CylinderGeometry(0.48, 0.48, 4.2, 10);
   [-2.0, 0, 2.0].forEach(px => [-1.0, 1.0].forEach(pz => {
-    const p = new THREE.Mesh(pGeo, pinMat);
-    p.position.set(px, -1.9, pz);
-    g.add(p);
+    const p = new THREE.Mesh(pGeo, pinMat); p.position.set(px, -1.9, pz); g.add(p);
   }));
   return g;
 }
@@ -539,7 +529,7 @@ function init3D() {
     ["CH1", [-22, -88, 42], 0xf472b6],
     ["CH2", [ 22, -88, 42], 0x38bdf8],
     ["CH3", [-66,  14, 78], 0x4ade80],
-    ["CH4", [  0,  82, 70], 0xfacc15],
+    ["CH4", [  0,  86, 40], 0xfacc15],
   ].forEach(([k, pos, col]) => {
     const m = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7, transparent: true, opacity: 0.85, clippingPlanes: [clipPlane] });
     const sp = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 20), m);
@@ -552,17 +542,18 @@ function init3D() {
   layerGroups.helmet.add(regPart(new THREE.Mesh(buildGeo("helmet_front"), mat(0xe2e8f0, 0.06, 0.52)), "NAPE", [0, -24, 0]).obj);
   layerGroups.helmet.add(regPart(new THREE.Mesh(buildGeo("helmet_back"),  mat(0xcbd5e1, 0.06, 0.52)), "NAPE", [0,  16, 0]).obj);
 
-  // 3. 4× REAL FULL OCTA ACTIVE ELECTRODES (Exact physical match: a.stl + bore spring + friction-fit Cap v4.1)
+  // 3. 5 FULL OCTA ELECTRODES (Fp1, Fp2, C3, Oz + POz showing BOTH back Octabolts clear of Bridge!)
   const geoOct     = buildGeo("octabolt");
-  const geoEh      = buildGeo("pogo_v61");       geoEh.rotateX(-Math.PI / 2);
-  const geoCapBase = buildGeo("cap_v41_base");   geoCapBase.rotateX(-Math.PI / 2);
-  const geoCapLid  = buildGeo("cap_v41_lid");    geoCapLid.rotateY(Math.PI); geoCapLid.rotateX(-Math.PI / 2);
+  const geoEh      = buildGeo("pogo_v61");     geoEh.rotateX(-Math.PI / 2);
+  const geoCapBase = buildGeo("cap_v41_base"); geoCapBase.rotateX(-Math.PI / 2);
+  const geoCapLid  = buildGeo("cap_v41_lid");  geoCapLid.rotateY(Math.PI); geoCapLid.rotateX(-Math.PI / 2);
 
   const sites = [
-    { key: "CH1", tag: "Fp1 (CH1 Beta · Full Octa)",  pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553], col: 0xf472b6 },
-    { key: "CH2", tag: "Fp2 (CH2 Gamma · Full Octa)", pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273], col: 0x38bdf8 },
-    { key: "CH3", tag: "C3 (CH3 Mu · Full Octa)",     pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592], col: 0x4ade80 },
-    { key: "CH4", tag: "POz (CH4 Alpha · Full Octa)", pos: [  0.24,  104.40, 78.96], nrm: [ 0.0010,  0.9771, 0.2127], col: 0xfacc15 },
+    { key: "CH1", tag: "Fp1 (CH1 Beta)",  pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553], col: 0xf472b6 },
+    { key: "CH2", tag: "Fp2 (CH2 Gamma)", pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273], col: 0x38bdf8 },
+    { key: "CH3", tag: "C3 (CH3 Mu)",     pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592], col: 0x4ade80 },
+    { key: "CH4", tag: "Oz (CH4 Portal)", pos: [ -0.40,  112.90, 36.10], nrm: [-0.0230,  0.9997, 0.0050], col: 0xfacc15 },
+    { key: "CH4", tag: "POz (Clear!)",    pos: [ -0.30,  101.00, 77.50], nrm: [-0.0060,  0.8770, 0.4810], col: 0xf59e0b },
   ];
   sites.forEach(s => {
     const sg = new THREE.Group();
@@ -574,103 +565,96 @@ function init3D() {
     const oct  = new THREE.Mesh(geoOct, mat(0x27303f, 0.14, 0.50)); oct.position.y = -5.5; sg.add(oct);
     const spr  = makeInvertedConicalSpringMesh(); spr.position.y = 11.2; sg.add(spr);
     const capB = new THREE.Mesh(geoCapBase, mat(0x1e2430, 0.10, 0.58)); capB.position.y = 16.8; sg.add(capB);
-
     const wcmcu = makePCB(15.0, 13.0, 1.5, 0x1d4ed8, null);
     wcmcu.rotation.x = -Math.PI / 2; wcmcu.position.y = 27.5; sg.add(wcmcu);
 
-    // Flush Black 4-Socket Female Dupont Header ([· · · ·]) dead flush at +X=13.55 mm
-    const plugGrp = new THREE.Group();
-    plugGrp.position.y = 27.5;
-    const plugBody = makeBox(10.10, 2.60, 10.10, 0x111827, 0.10, 0.48);
-    plugBody.position.set(8.50, 1.0, 0);
-    plugGrp.add(plugBody);
+    const plugGrp = new THREE.Group(); plugGrp.position.y = 27.5;
+    const plugBody = makeBox(10.10, 2.60, 10.10, 0x111827, 0.10, 0.48); plugBody.position.set(8.50, 1.0, 0); plugGrp.add(plugBody);
     const pinGold = mat(0xeab308, 0.9, 0.25);
     [-3.81, -1.27, 1.27, 3.81].forEach(pz => {
-      const pDot = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.95, 0.95), pinGold);
-      pDot.position.set(13.40, 1.0, pz);
-      plugGrp.add(pDot);
+      const pDot = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.95, 0.95), pinGold); pDot.position.set(13.40, 1.0, pz); plugGrp.add(pDot);
     });
     sg.add(plugGrp);
-
     const capL = new THREE.Mesh(geoCapLid, mat(0x2d3748, 0.10, 0.56)); capL.position.y = 37.3; sg.add(capL);
 
     sg._subLayers = [
-      { obj: pogo,    by: -10.3, dy: -34 },
-      { obj: eh,      by: -10.0, dy: -18 },
-      { obj: oct,     by:  -5.5, dy:  +6 },
-      { obj: spr,     by: +11.2, dy: +26 },
-      { obj: capB,    by: +16.8, dy: +40 },
-      { obj: wcmcu,   by: +27.5, dy: +54 },
-      { obj: plugGrp, by: +27.5, dy: +54 },
-      { obj: capL,    by: +37.3, dy: +70 },
+      { obj: pogo, by: -10.3, dy: -34 }, { obj: eh, by: -10.0, dy: -18 },
+      { obj: oct, by: -5.5, dy: +6 },    { obj: spr, by: +11.2, dy: +26 },
+      { obj: capB, by: +16.8, dy: +40 }, { obj: wcmcu, by: +27.5, dy: +54 },
+      { obj: plugGrp, by: +27.5, dy: +54 }, { obj: capL, by: +37.3, dy: +70 },
     ];
     regPart(sg, s.key, s.nrm.map(v => v * 26));
     layerGroups.electrodes.add(sg);
     tagAnchors.push({ obj: capB, text: s.tag, key: s.key, col: "#" + s.col.toString(16).padStart(6, "0") });
   });
 
-  // Ear Clips A1 & A2
-  const geoEar = buildGeo("ear_clip");
-  [[-86, 8, 2, "A1 REF 1.65V", 0.3], [86, 8, 2, "A2 GND/Bias", Math.PI - 0.3]].forEach(([x,y,z,txt,ry]) => {
+  // Compliant Ear Clips v6.0 A1 & A2
+  const geoEar = buildGeo("ear_clip_v6");
+  [[-88, 10, 4, "Ear Clip A1 (1.65V)", 0.3], [88, 10, 4, "Ear Clip A2 (GND)", Math.PI - 0.3]].forEach(([x,y,z,txt,ry]) => {
     const ec = new THREE.Mesh(geoEar, mat(0xec4899, 0.1, 0.48));
     ec.position.set(x, y, z); ec.rotation.set(Math.PI/2, ry, 0);
-    layerGroups.electrodes.add(regPart(ec, "EAR", [x < 0 ? -22 : 22, 0, -14]).obj);
+    layerGroups.electrodes.add(regPart(ec, "EAR", [x < 0 ? -24 : 24, 0, -14]).obj);
     tagAnchors.push({ obj: ec, text: txt, key: "EAR", col: "#ec4899" });
   });
 
-  // 4. REAR NAPE STACK v4.2 ON PLANE 8 (14.86°)
-  napeAnchor.position.set(-0.43, 114.20, 51.40);
+  // 4. REAR QUICK-SLIDE NAPE STACK v6.0 ON PLANE 8 (clears BOTH Oz & POz!)
+  napeAnchor.position.set(-0.428, 112.897, 51.901);
   const bx = new THREE.Vector3(-1, 0, 0);
-  const bz = new THREE.Vector3(-0.0144, 0.9665, 0.2564).normalize();
+  const bz = new THREE.Vector3(-0.014152, 0.966451, 0.256459).normalize();
   const by = new THREE.Vector3().crossVectors(bz, bx).normalize();
   napeAnchor.matrixAutoUpdate = false;
   napeAnchor.matrix.makeBasis(bx, by, bz).setPosition(napeAnchor.position);
   rootGroup.add(napeAnchor);
 
-  const bayCy = -14.0;
-  const addNape = (obj, grp, infoKey, lp, ev, category=null) => {
+  const addNape = (obj, grp, infoKey, lp, ev, category=null, slides=true) => {
     obj.position.set(...lp);
     napeAnchor.add(obj);
     const entry = regPart(obj, infoKey, ev, grp);
+    if (slides) { entry._baseY = lp[1]; quickSlideParts.push(entry); }
     if (category === "lipo") lipoGroupParts.push(entry);
-    if (category === "bay") { entry._zLipoOn = lp[2]; entry._zLipoOff = lp[2] - 11.4; bayMoveParts.push(entry); }
+    if (category === "bay") { entry._zLipoOn = lp[2]; entry._zLipoOff = lp[2] - 12.2; bayMoveParts.push(entry); }
     return entry;
   };
 
-  // A. 05_Helmet_Spider_Mount (plane 8 -> (±30.5, ±29.5) shifted -14 mm)
-  addNape(new THREE.Mesh(buildGeo("spider_mount"), mat(0xf59e0b, 0.12, 0.46)), "shells", "NAPE", [0, 0, 0], [0, 0, 16]);
+  // A. 05_QuickSlide_Bridge_Mount_v6 (permanent on Plane 8, w=0..42.0, DOES NOT SLIDE)
+  const geoBridge = buildGeo("bridge_v6"); geoBridge.rotateY(Math.PI);
+  addNape(new THREE.Mesh(geoBridge, mat(0xf59e0b, 0.14, 0.44)), "shells", "NAPE", [0, 0, 42.0], [0, 0, 14], null, false);
 
-  // B. 06_Future_LiPo_Pod_Base (toggled via #btnLipo)
-  addNape(new THREE.Mesh(buildGeo("lipo_pod"), mat(0x0ea5e9, 0.1, 0.44, true, 0.90)), "shells", "NAPE", [0, bayCy, 6.1], [0, 0, 38], "lipo");
-  addNape(makeBox(48, 34, 8.2, 0x94a3b8, 0.2, 0.4),  "pcbs", "NAPE", [0, bayCy, 11.6], [0, 0, 44], "lipo");
-  addNape(makeBox(6, 8, 2.5, 0xeab308, 0.25, 0.35),  "pcbs", "NAPE", [-19, bayCy+14, 9.5], [-8, 8, 48], "lipo");
-  addNape(makeBox(4.2, 8, 5.0, 0x18181b, 0.2, 0.45), "pcbs", "NAPE", [28.9, bayCy, 11.6], [10, 0, 46], "lipo");
+  // B. 06_QuickSlide_Sled_Plate_v6 (w=42.0..45.2, slides off vertically!)
+  const geoSled = buildGeo("sled_v6"); geoSled.rotateY(Math.PI);
+  addNape(new THREE.Mesh(geoSled, mat(0x10b981, 0.12, 0.46)), "shells", "NAPE", [0, 0, 45.2], [0, 0, 34], null, true);
 
-  // C. Component Bay v4.2 Base (04a) + 5 Real PCBs + 100uF + 7 Drop-in Duponts + Lid (04b)
-  const zBay = 17.5;
-  addNape(new THREE.Mesh(buildGeo("bay_v42_base"), mat(0x334155, 0.12, 0.48)), "shells", "NAPE", [0, bayCy, zBay], [0, 0, 68], "bay");
+  // C. 07_LiPo_Safety_Vault_v6 (w=45.2..57.4, slides with Sled!)
+  addNape(new THREE.Mesh(buildGeo("lipo_vault_v6"), mat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "shells", "NAPE", [0, 0, 45.2], [0, 0, 50], "lipo", true);
+  addNape(makeBox(48, 34, 8.4, 0x94a3b8, 0.2, 0.4), "pcbs", "NAPE", [0, 0, 51.2], [0, 0, 56], "lipo", true);
+  addNape(makeBox(6, 8, 2.5, 0xeab308, 0.25, 0.35), "pcbs", "NAPE", [-19, 14, 49.0], [-8, 8, 60], "lipo", true);
+  addNape(makeBox(4.2, 8, 5.0, 0x18181b, 0.2, 0.45), "pcbs", "NAPE", [29.6, 0, 51.2], [10, 0, 58], "lipo", true);
 
-  const zPcb = zBay + 1.8;
-  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH1",     [-12.6, bayCy + 25.2, zPcb], [-10, +10, 102], "bay");
-  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH3",     [ 12.6, bayCy + 25.2, zPcb], [+10, +10, 102], "bay");
-  mpuMesh = addNape(makePCB(26.0, 15.0, 1.6, 0x1d4ed8, null), "pcbs", "MPU9250", [0.0, bayCy + 1.5, zPcb], [0, 0, 106], "bay").obj;
-  addNape(makePCB(18.0, 23.5, 1.6, 0x0f172a, 0.0),  "pcbs", "NAPE",    [-12.5, bayCy - 26.85, zPcb], [-10, -10, 104], "bay");
-  addNape(makePCB(20.0, 27.0, 1.6, 0x9a3412, 1.5),  "pcbs", "NAPE",    [ 13.2, bayCy - 25.10, zPcb], [+10, -10, 104], "bay");
-  const capC = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 6.5, 14), mat(0x3b82f6, 0.2, 0.35));
-  addNape(capC, "pcbs", "NAPE", [0.2, bayCy - 25.5, zPcb + 2.4], [0, -6, 108], "bay");
+  // D. Component Bay v6.0 Pro Base (w=57.4..70.8) + 5 PCBs + 100uF + 7 Duponts + Armored Lid
+  const zBay = 57.4;
+  addNape(new THREE.Mesh(buildGeo("bay_v6_base"), mat(0x334155, 0.12, 0.48)), "shells", "NAPE", [0, 0, zBay], [0, 0, 74], "bay", true);
 
-  // 7 Drop-in Dupont Connectors
-  [[19.8, 0xf472b6, "CH1"], [6.6, 0x38bdf8, "CH2"], [-6.6, 0x4ade80, "CH3"], [-19.8, 0xfacc15, "CH4"]].forEach(([py, col, k]) => {
-    addNape(makeBox(13.5, 10.0, 2.7, col, 0.12, 0.45), "cables", k, [-34.6, bayCy + py, zBay + 10.8], [-28, 0, 78], "bay");
+  const zPcb = zBay + 2.3;
+  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH1",     [-12.6,  25.2, zPcb], [-10, +10, 108], "bay", true);
+  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH3",     [ 12.6,  25.2, zPcb], [+10, +10, 108], "bay", true);
+  addNape(makePCB(26.0, 15.0, 1.6, 0x1d4ed8, null), "pcbs", "MPU9250", [  0.0,   0.6, zPcb], [  0,   0, 112], "bay", true);
+  addNape(makePCB(18.0, 23.5, 1.6, 0x0f172a, 0.0),  "pcbs", "NAPE",    [-15.0, -26.6, zPcb], [-10, -10, 110], "bay", true);
+  addNape(makePCB(20.0, 27.0, 1.6, 0x9a3412, 1.5),  "pcbs", "NAPE",    [ 14.2, -24.8, zPcb], [+10, -10, 110], "bay", true);
+  const capC = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.15, 11.0, 16), mat(0x3b82f6, 0.2, 0.35));
+  addNape(capC, "pcbs", "NAPE", [-0.8, -26.5, zPcb + 3.2], [0, -6, 114], "bay", true);
+
+  // 7 Drop-in Dupont Connectors @ Z = zBay + 11.3
+  [[20.1, 0xf472b6, "CH1"], [6.7, 0x38bdf8, "CH2"], [-6.7, 0x4ade80, "CH3"], [-20.1, 0xfacc15, "CH4"]].forEach(([py, col, k]) => {
+    addNape(makeBox(13.5, 10.0, 2.7, col, 0.12, 0.45), "cables", k, [-36.2, py, zBay + 11.3], [-28, 0, 84], "bay", true);
   });
-  addNape(makeBox(13.5, 5.6, 2.7, 0xec4899, 0.12, 0.45),  "cables", "EAR",  [34.6, bayCy + 19.0, zBay + 10.8], [28, 0, 78], "bay");
-  addNape(makeBox(13.5, 10.0, 2.7, 0x10b981, 0.12, 0.45), "cables", "BIO",  [34.6, bayCy +  1.0, zBay + 10.8], [28, 0, 78], "bay");
-  addNape(makeBox(13.5, 10.0, 2.7, 0x6366f1, 0.12, 0.45), "cables", "SYNC", [34.6, bayCy - 18.0, zBay + 10.8], [28, 0, 78], "bay");
+  addNape(makeBox(13.5,  5.6, 2.7, 0xec4899, 0.12, 0.45), "cables", "EAR",  [36.2,  20.0, zBay + 11.3], [28, 0, 84], "bay", true);
+  addNape(makeBox(13.5, 15.6, 2.7, 0x10b981, 0.12, 0.45), "cables", "BIO",  [36.2,   1.5, zBay + 11.3], [28, 0, 84], "bay", true);
+  addNape(makeBox(13.5,  8.1, 2.7, 0x6366f1, 0.12, 0.45), "cables", "SYNC", [36.2, -18.5, zBay + 11.3], [28, 0, 84], "bay", true);
 
-  // Component Bay Lid 04b (flipped rotY=PI so engraved labels face outward!)
-  const geoLid = buildGeo("bay_v42_lid"); geoLid.rotateY(Math.PI);
-  const lidEntry = addNape(new THREE.Mesh(geoLid, mat(0x0284c7, 0.1, 0.42, true, 0.85)), "shells", "NAPE", [0, bayCy, zBay + 13.8], [0, 0, 128], "bay");
-  tagAnchors.push({ obj: lidEntry.obj, text: "Component Bay v4.2 Hex-Light (~20.8 g)", key: "NAPE", col: "#38bdf8" });
+  // Armored Lid 04b (flipped rotY=PI)
+  const geoLid = buildGeo("bay_v6_lid"); geoLid.rotateY(Math.PI);
+  const lidEntry = addNape(new THREE.Mesh(geoLid, mat(0x0284c7, 0.1, 0.42, true, 0.85)), "shells", "NAPE", [0, 0, zBay + 15.2], [0, 0, 136], "bay", true);
+  tagAnchors.push({ obj: lidEntry.obj, text: "Component Bay v6.0 + Quick-Slide", key: "NAPE", col: "#38bdf8" });
 
   // 5. 3D CABLE MANAGEMENT + PULSES + STRUT CLIPS
   const rData = window.NEUROLINK_CABLES;
@@ -704,16 +688,38 @@ function init3D() {
     layerGroups.cables.add(cm);
   });
 
-  // 6. PERIPHERALS: WRISTBAND + ARDUINO SSVEP
-  const bioG = new THREE.Group(); bioG.position.set(-172, 52, 2);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(32, 32, 24, 32, 1, true), mat(0x1e293b, 0.1, 0.6));
-  band.rotation.x = Math.PI/2; bioG.add(band);
-  const maxBox = makeBox(20, 8, 16, 0x10b981); maxBox.position.set(0, 32, 0); bioG.add(maxBox);
-  const gsrBox = makeBox(20, 4, 26, 0xdc2626); gsrBox.position.set(0, -35, 0); bioG.add(gsrBox);
-  const ntcDot = new THREE.Mesh(new THREE.SphereGeometry(3.4, 14, 14), mat(0x0f172a, 0.4, 0.3)); ntcDot.position.set(15, -30, 0); bioG.add(ntcDot);
-  regPart(bioG, "BIO", [-20, 0, 0]);
+  // 6. PERIPHERALS: CURVED BIOMETRIC WATCH BAY v6.0 + ARDUINO SSVEP
+  const bioG = new THREE.Group();
+  bioG.position.set(-168, 42, 12);
+  bioG.rotation.z = 0.22;
+
+  const watchBaseMesh = new THREE.Mesh(buildGeo("watch_base_v6"), mat(0x1e293b, 0.12, 0.50));
+  watchBaseMesh.rotation.y = Math.PI;
+  bioG.add(watchBaseMesh);
+
+  const watchBezelMesh = new THREE.Mesh(buildGeo("watch_bezel_v6"), mat(0x0284c7, 0.12, 0.42, true, 0.88));
+  watchBezelMesh.position.set(0, 0, 8.4);
+  watchBezelMesh.rotation.y = Math.PI;
+  bioG.add(watchBezelMesh);
+
+  // Inside sensors: MAX30102 + NTC + GSR Gold PCB + 6P Dupont + 22 mm Semi-Strap Loop
+  const max30 = makeBox(15.0, 20.5, 1.4, 0xdc2626); max30.position.set(0, -6.0, -1.8); bioG.add(max30);
+  const gsrPcb = makeBox(19.8, 61.6, 1.5, 0xb91c1c); gsrPcb.position.set(0, -0.2, 6.2); bioG.add(gsrPcb);
+  for (let gx = -6; gx <= 6; gx += 2) {
+    const trace = makeBox(0.9, 38.0, 0.3, 0xeab308, 0.85, 0.2);
+    trace.position.set(gx, 9.8, 7.1); bioG.add(trace);
+  }
+  const strapMat = mat(0x334155, 0.08, 0.72, true, 0.65);
+  const strapGeo = new THREE.TorusGeometry(28, 1.4, 8, 36, Math.PI * 1.15);
+  const strap = new THREE.Mesh(strapGeo, strapMat);
+  strap.rotation.y = Math.PI; strap.rotation.z = -Math.PI * 0.075; strap.position.set(0, 0, -24); strap.scale.set(1.0, 1.0, 0.78);
+  const semiStrap = new THREE.Mesh(new THREE.CylinderGeometry(28.5, 28.5, 21.0, 32, 1, true, Math.PI*0.35, Math.PI*1.3), strapMat);
+  semiStrap.rotation.x = Math.PI / 2; semiStrap.position.set(0, 0, -22);
+  bioG.add(semiStrap);
+
+  regPart(bioG, "BIO", [-22, 0, 0]);
   layerGroups.peripherals.add(bioG);
-  tagAnchors.push({ obj: maxBox, text: "Braccialetto (MAX30102+GSR+NTC)", key: "BIO", col: "#10b981" });
+  tagAnchors.push({ obj: watchBezelMesh, text: "Biometric Watch v6.0 (PPG+GSR+NTC)", key: "BIO", col: "#10b981" });
 
   const ardG = new THREE.Group(); ardG.position.set(-142, -84, 0);
   ardG.add(makeBox(68, 53, 3.0, 0x0284c7, 0.12, 0.45));
@@ -724,7 +730,7 @@ function init3D() {
   layerGroups.peripherals.add(ardG);
   tagAnchors.push({ obj: ledBase, text: "Arduino Uno R3 + LED SSVEP 12Hz", key: "SYNC", col: "#6366f1" });
 
-  // Build floating 3D HTML tags
+  // Floating 3D labels & Cable list
   const lblLayer = document.getElementById("labelsLayer");
   tagAnchors.forEach(ta => {
     const el = document.createElement("div");
@@ -745,6 +751,12 @@ function init3D() {
 
   // Wire UI Events
   document.getElementById("explodeRange").addEventListener("input", e => setExplode(Number(e.target.value) / 100));
+  document.getElementById("btnQuickSlide").onclick = function() {
+    quickSlideOpen = !quickSlideOpen;
+    this.classList.toggle("active", quickSlideOpen);
+    this.textContent = quickSlideOpen ? "Quick-Slide: Slid Open (Oz Free)" : "Quick-Slide: Locked";
+    setExplode(explodeVal);
+  };
   document.getElementById("btnAnim").onclick = function() {
     autoAnim = !autoAnim; this.classList.toggle("active", autoAnim);
     this.textContent = autoAnim ? "Pause Explode" : "Auto Explode";
@@ -752,7 +764,7 @@ function init3D() {
   document.getElementById("btnLipo").onclick = function() {
     lipoOn = !lipoOn;
     this.classList.toggle("active", lipoOn);
-    this.textContent = lipoOn ? "Modulo LiPo Futuro: ON" : "Modulo LiPo Futuro: OFF";
+    this.textContent = lipoOn ? "LiPo Safety Vault: ON" : "LiPo Safety Vault: OFF";
     lipoGroupParts.forEach(e => { e.obj.visible = lipoOn; });
     bayMoveParts.forEach(e => { e.basePos.z = lipoOn ? e._zLipoOn : e._zLipoOff; });
     setExplode(explodeVal);
@@ -787,17 +799,19 @@ function handleResize() {
   const w = Math.max(320, vp.clientWidth), h = Math.max(260, vp.clientHeight);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   renderer.setSize(w, h);
+  renderer.render(scene, camera);
 }
 
 function setExplode(t) {
   explodeVal = t;
   document.getElementById("explodeVal").textContent = Math.round(t * 100) + "%";
+  const dySlide = quickSlideOpen ? 56.0 : 0.0;
   animParts.forEach(p => {
     p.obj.position.copy(p.basePos).addScaledVector(p.vec, t);
+    if (p._baseY !== undefined) p.obj.position.y = p._baseY + dySlide + p.vec.y * t;
     if (p.obj._subLayers) {
       p.obj._subLayers.forEach(sl => {
         sl.obj.position.y = sl.by + sl.dy * t;
-        if (sl.bx !== undefined) sl.obj.position.x = sl.bx + sl.dx * t;
       });
     }
   });
@@ -826,10 +840,10 @@ function setCam(preset, btn) {
   const P = {
     full:      { pos: [250, 155, -245], tgt: [-15, 58, -5] },
     cables:    { pos: [220, 175, -175], tgt: [10, 68, -25] },
-    nape:      { pos: [115, 100, -305], tgt: [0, 38, -142] },
-    inside:    { pos: [15, 115, -280],  tgt: [0, 38, -142] },
+    nape:      { pos: [145, 115, -340], tgt: [0, 56, -155] },
+    inside:    { pos: [25, 115, -320],  tgt: [0, 56, -168] },
     electrode: { pos: [-72, 92, 225],   tgt: [-30, 46, 128] },
-    bio:       { pos: [-260, 130, 150], tgt: [-135, 25, 15] },
+    bio:       { pos: [-265, 115, 105], tgt: [-150, 18, -28] },
   }[preset];
   if (!P) return;
   camera.position.set(...P.pos); controls.target.set(...P.tgt); controls.update();

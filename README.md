@@ -1,69 +1,76 @@
-# NeuroLink BCI (v4.2 Hex-Light)
+# NeuroLink BCI v6.0 Structural Pro
 
-An open-hardware 4-channel active dry-electrode EEG and multimodal biometric system mounted on the OpenBCI Ultracortex Mark IV (Medium) frame. Designed, printed, wired, and documented by **Gioele Rolando** (`@Gioele-Rolando`).
+Multimodal 4-channel EEG and forearm biometric headset built on the OpenBCI Ultracortex Mark IV (Medium) frame. Designed, wired, modeled in OpenSCAD, and validated in hardware by Gioele Rolando.
 
-- **Project Site & Interactive Workbench:** https://gioele-rolando.github.io/NeuroLink-BCI/ (runs `index.html` with embedded WebGL 3D CAD Studio and live EEG/IMU artifact simulator)
-- **Full Workbench:** [`NeuroLink_Complete_BCI_Studio.html`](NeuroLink_Complete_BCI_Studio.html)
-- **Italian Hardware Manual (`v4.2`):** [`PROGETTO_SCATOLA_NUCA_NEUROLINK.md`](PROGETTO_SCATOLA_NUCA_NEUROLINK.md)
+- **Interactive Showcase & Signal Lab**: [gioele-rolando.github.io/NeuroLink-BCI](https://gioele-rolando.github.io/NeuroLink-BCI/)
+- **3D Studio Workbench**: [NeuroLink_Complete_BCI_Studio.html](NeuroLink_Complete_BCI_Studio.html)
+- **Hardware License**: [CC BY-NC-SA 4.0](LICENSE-HARDWARE.md)
 
-<p align="center">
-  <img src="renders_v4/04_Casco_Completo_v4_2_Assemblato_Cablato.png" alt="NeuroLink BCI assembled on Ultracortex Mark IV" width="49%" />
-  <img src="renders_v4/05_Casco_Completo_v4_2_Esploso_Totale.png" alt="NeuroLink BCI full exploded assembly" width="49%" />
-</p>
+---
 
-## Hardware Build Photos (EXIF-Free)
+## Architecture Overview (v6.0 Structural Pro)
 
-<p align="center">
-  <img src="docs/photos/01_full_octa_active_electrode.jpg" alt="Full Octa active dry electrode in hand" width="29%" />
-  <img src="docs/photos/02_full_octa_mounted_on_helmet.jpg" alt="Full Octa electrode mounted on Ultracortex node" width="32%" />
-  <img src="docs/photos/03_ultracortex_helmet_prototype.jpg" alt="Ultracortex Mark IV frame with active electrode" width="34%" />
-</p>
+1. **NeuroLink Component Bay v6.0 Pro (`04a_Base` + `04b_Lid`)**
+   Armored `86.0 x 82.0 x 15.2 mm` rear enclosure (`2.2 mm` perimeter walls, `1.8 mm` solid Faraday-ready floor, `1.8 mm` louver-vented snap lid). Houses `ESP32-S3 SuperMini`, dual `CJMCU-1220` (`ADS1220`) 24-bit ADCs, bare `MPU-9250/6500` IMU on tapered `Ø2.25->1.75 mm` registration pips, and `HC-5509` charger. Open L-corner retention (`+2.0 mm` ADCs, `+1.6 mm` IMU/ESP/charger) and 7 gusseted 45-degree Dupont tunnels including `BIO 6P (15.9 mm)` and `SYNC 3P (8.3 mm)`.
+2. **Quick-Slide Bridge Mount, X-Truss Sled & LiPo Safety Vault (`05`, `06`, `07`)**
+   Heavy-duty `42.0 mm` standoff arch bolted directly to Ultracortex Mark IV `Plane 8` (`(±24.25, +24.55)` and `(±17.63, -24.55)` M3 bosses, `bore_d = 3.50 mm`). Features a `48.2 x 40.0 mm` open portal around `Oz` and open top clearance above `POz` so both rear Octabolt shafts and locking caps screw in unobstructed. Thumb latch with `2.0 mm` travel backstop detaches the X-truss `06_QuickSlide_Sled_Plate` (4 captive M3 hex-nut traps at `(±30.5, ±29.5)`) and enclosed `07_LiPo_Safety_Vault` (`2.0 mm` walls, `1.8 mm` floor, Velcro strap slots, `SR250` PPTC bay, switch guard ears) in 1 second.
+3. **Compliant Reverse-Pinch Ear Clips (`08_Ergo_Ear_Clip_v6`)**
+   Single-piece compliant `51.2 x 25.4 x 8.4 mm` seesaw clip (`A1` / `A2`) with S-flexure hinge, `1.8 mm` rear Omega bow-spring, and `2.20 mm` resting jaw gap. Four `Ø1.35 mm` wire eyelets and `0.9 mm` lacing grooves anchor bare `30 AWG UL1423` silver-plated PTFE wire without soldering onto PLA, plus a rear strain-relief hole.
+4. **Biometric Watch Bay v6.0 (`09a_Saddle_Base` + `09b_Top_Bezel`)**
+   Curved forearm watchpod (`R = 72 mm` anatomical saddle, `22.6 x 3.4 mm` strap slots for a `22 mm` semi-strap) uniting all three biometric sensors along the forearm axis: `MAX30102` PPG/SpO2 optical dome (`+0.8 mm` protrusion), thermally isolated `10k NTC` skin thermistor well (`Ø4.2 mm`, `16.5 mm` center spacing), top `Elegoo Water Level Detection Sensor` (`62.0 x 20.0 x 1.6 mm` red GSR module behind a `39.0 x 16.4 mm` finger-touch gold window), and a flush `6P BIO` Dupont socket.
 
-## Architecture Overview (`v4.2 Hex-Light`)
+---
 
-1. **Full Octa Active Dry Electrodes (`0 cm` pre-amplification):** Each scalp site (`Fp1`, `Fp2`, `C3`, `POz`) pairs a 6-pin (`3x2`) gold spring-loaded Pogo header inside [`01_Pogo_Eholder_v6_1.stl`](stl_v4/01_Pogo_Eholder_v6_1.stl) (`1.21 cm3`), an internal conical copper spring (`Ø5 mm` bottom on the Eholder post, `Ø7 mm` top under the cap inside the Octabolt bore), and a friction-fit [`02a_WCMCU333_Cap_v4_1_Base.stl`](stl_v4/02a_WCMCU333_Cap_v4_1_Base.stl) + [`02b_WCMCU333_Cap_v4_1_Lid.stl`](stl_v4/02b_WCMCU333_Cap_v4_1_Lid.stl) carrying a `WCMCU-333` (`INA333`) pre-amplifier and flush 4-pin female Dupont header.
-2. **Rear Component Bay v4.2 (`82.0 x 80.0 x 13.8 mm`, `~20.8 g` sliced PLA):** Houses 5 measured PCBs on 3M foam tape inside open L-cradles (zero internal PCB screws, zero lid screws): `2x CJMCU-1220` (`20.0 x 22.0 mm`, `tol 2.0`), bare `MPU-9250/6500` (`26.0 x 15.0 mm`, `tol 1.6`, aligned on two `2.1 mm` floor pips), `ESP32-S3 SuperMini` (`18.0 x 23.5 mm`), and `HC-5509` charger (`20.0 x 27.0 mm`, USB-C cutout offset `+1.5 mm`). Seven drop-in Dupont pockets sit at `Z = 9.5 mm` and are locked by `26.7 mm` lid anti-push ribs and 4 diagonal snap tabs.
-3. **Spider Mount (`-14.0 mm` Offset) & Optional Future LiPo Pod:** [`05_Helmet_Spider_Mount.stl`](stl_v4/05_Helmet_Spider_Mount.stl) (`4.89 cm3`) adapts OpenBCI `Plane 8` (`14.86 deg`) to the bay's four `(±30.5, ±29.5)` M3 corner holes while shifting the enclosure `-14.0 mm` downward to clear `POz`. An optional [`06_Future_LiPo_Pod_Base.stl`](stl_v4/06_Future_LiPo_Pod_Base.stl) sandwiches underneath for a `3.7 V LiPo + SR250 PPTC + SS12D00` power module.
+## Verified Occipital Clearance Audit (3D Surface Sampled)
 
-<p align="center">
-  <img src="renders_v4/01_Gruppo_Elettrodo_Attivo_v4_1_Esploso_e_Chiuso.png" alt="Full Octa closed and exploded CAD" width="49%" />
-  <img src="renders_v4/02_Component_Bay_v4_2_HexLight_Interno_5PCB.png" alt="Component Bay v4.2 internal 5-PCB layout" width="49%" />
-</p>
+| Socket | Shaft Radius Margin | Cap Radius Margin | Rear Standoff Clearance | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| `Oz` | `14.40 mm` (`> 10.5 mm`) | `20.16 mm` (`> 15.0 mm`) | `44.86 mm` (Cap `37.3`, Lock `39.5`) | PASS |
+| `POz` | `20.10 mm` (`> 10.5 mm`) | `27.37 mm` (`> 15.0 mm`) | `45.40 mm` | PASS |
+| `O1` | `18.60 mm` (`> 10.5 mm`) | `22.39 mm` (`> 15.0 mm`) | `999.00 mm` (unobstructed) | PASS |
+| `O2` | `18.71 mm` (`> 10.5 mm`) | `23.25 mm` (`> 15.0 mm`) | `999.00 mm` (unobstructed) | PASS |
 
-## Critical Electrical Wiring Rules
+---
 
-- **Power (`HC-5509 OUT+` to `ESP32-S3 5V`):** Connect `HC-5509 OUT+` strictly to the `5V` (VBUS) pin on ESP32-S3 so the onboard regulator provides `3.3 V`. Never wire directly to `3V3`.
-- **ADC Clock (`CJMCU-1220`):** Bridge `CLK` to `GND` on both `CJMCU-1220` boards to use the internal oscillator.
-- **Virtual Ground (`WCMCU-333`):** Power at `3.3 V` (`Pin 1`), bridge `VIN-` to `VREF` (`Pin 2`, `1.65 V`), wire `GND` to `Pin 3`, and `OUT` to `Pin 4`.
-- **Bench Verification Assets:** See [`Tavola_Component_Bay_v4_2_Saldature.png`](renders_v4/Tavola_Component_Bay_v4_2_Saldature.png) and the printable **1:1 A4 PCB Check Sheet** ([`Sagoma_1a1_Component_Bay_v4_2_A4.pdf`](renders_v4/Sagoma_1a1_Component_Bay_v4_2_A4.pdf)).
+## v6.0 Printable STL Catalog (`stl_v6/`)
 
-## 3D Printing Summary (`stl_v4/`, Bambu Lab A1 PLA, 0 Supports)
+Every STL is compiled with OpenSCAD and audited manifold-clean (`0` warnings, `0` non-manifold edges).
 
-| STL File (`stl_v4/`) | Qty | Volume | Solid PLA | Est. Sliced (A1) | Notes |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| [`04a_Component_Bay_Base.stl`](stl_v4/04a_Component_Bay_Base.stl) | 1 | 11.73 cm3 | 14.55 g | ~12.5 g | Zero-screw PCB base with L-cradles |
-| [`04b_Component_Bay_Lid.stl`](stl_v4/04b_Component_Bay_Lid.stl) | 1 | 7.74 cm3 | 9.59 g | ~8.3 g | Snap-fit lid with anti-push stop ribs |
-| [`04_Component_Bay_Print_Both_A1.stl`](stl_v4/04_Component_Bay_Print_Both_A1.stl) | 1 | 19.47 cm3 | 24.15 g | ~20.8 g | Combined A1 build plate |
-| [`05_Helmet_Spider_Mount.stl`](stl_v4/05_Helmet_Spider_Mount.stl) | 1 | 4.89 cm3 | 6.06 g | ~5.2 g | Plane 8 to M3 adapter (`-14.0 mm` drop) |
-| [`01_Pogo_Eholder_v6_1.stl`](stl_v4/01_Pogo_Eholder_v6_1.stl) | 4 | 1.21 cm3 | 1.50 g | ~1.3 g | Matches `stl/a.stl` Pogo holder |
-| [`02a_WCMCU333_Cap_v4_1_Base.stl`](stl_v4/02a_WCMCU333_Cap_v4_1_Base.stl) + [`02b_Lid`](stl_v4/02b_WCMCU333_Cap_v4_1_Lid.stl) | 4 | 6.04 cm3 | 7.49 g | ~6.5 g | Friction-fit active electrode cap |
-| [`06_Future_LiPo_Pod_Base.stl`](stl_v4/06_Future_LiPo_Pod_Base.stl) | 1 (opt.) | 8.43 cm3 | 10.45 g | ~9.0 g | Optional LiPo + SR250 + SS12D00 sled |
-| [`07_Ear_Clip.stl`](stl_v4/07_Ear_Clip.stl) & [`08_Strut_Cable_Clip.stl`](stl_v4/08_Strut_Cable_Clip.stl) | 2 + 10 | 1.34 / 0.30 cm3 | 1.66 / 0.37 g | ~1.4 / ~0.3 g | Ear reference clips and strut clips |
+| File | Footprint (`mm`) | Solid Volume | Weight (Solid / A1 Profile) |
+| :--- | :--- | :--- | :--- |
+| `stl_v6/04a_Component_Bay_v6_Base.stl` | `86.0 x 82.0 x 13.4` | `22.95 cm3` | `28.5 g` / `~25.6 g` |
+| `stl_v6/04b_Component_Bay_v6_Lid.stl` | `86.0 x 82.0 x 9.6` | `12.98 cm3` | `16.1 g` / `~14.5 g` |
+| `stl_v6/04_Component_Bay_v6_Print_Both_A1.stl` | `180.0 x 82.0 x 13.4` | `35.93 cm3` | `44.6 g` / `~40.1 g` |
+| `stl_v6/05_QuickSlide_Bridge_Mount_v6.stl` | `73.8 x 80.3 x 42.0` | `20.89 cm3` | `25.9 g` / `~23.3 g` |
+| `stl_v6/06_QuickSlide_Sled_Plate_v6.stl` | `70.6 x 80.5 x 5.4` | `10.34 cm3` | `12.8 g` / `~11.5 g` |
+| `stl_v6/05b_QuickSlide_Mount_and_Sled_A1.stl` | `160.2 x 82.6 x 42.0` | `31.23 cm3` | `38.7 g` / `~34.8 g` |
+| `stl_v6/07_LiPo_Safety_Vault_v6.stl` | `69.2 x 67.2 x 12.2` | `12.52 cm3` | `15.5 g` / `~14.0 g` |
+| `stl_v6/08_Ergo_Ear_Clip_v6.stl` | `51.2 x 25.4 x 8.4` | `3.03 cm3` | `3.8 g` / `~3.4 g` |
+| `stl_v6/08b_Ear_Clips_Pair_A1_A2.stl` | `51.2 x 55.4 x 8.4` | `6.07 cm3` | `7.5 g` / `~6.8 g` |
+| `stl_v6/09a_Biometric_Watch_Saddle_Base.stl` | `53.6 x 68.0 x 7.4` | `6.08 cm3` | `7.5 g` / `~6.8 g` |
+| `stl_v6/09b_Biometric_Watch_Top_Bezel.stl` | `41.0 x 68.0 x 10.8` | `7.05 cm3` | `8.7 g` / `~7.9 g` |
+| `stl_v6/09_Biometric_Watch_Print_Both_A1.stl` | `97.3 x 68.0 x 10.8` | `13.14 cm3` | `16.3 g` / `~14.7 g` |
 
-## Desktop Calibration Software (`software/`)
+### Bambu Lab A1 Print Profile (0 Supports)
 
-<p align="center">
-  <img src="docs/photos/04_live_eeg_imu_neuro_simulator.jpg" alt="Python Tkinter EEG and IMU live monitor" width="84%" />
-</p>
+- **Structural parts (`04` to `07`, `09`)**: `0.20 mm` layer height, Arachne wall generator, 3 wall loops, 20% Gyroid infill, PLA+ / PETG, `0` supports.
+- **Compliant ear clips (`08_Ergo_Ear_Clip_v6`, `08b_Ear_Clips_Pair_A1_A2`)**: `0.16 mm` layer height, Arachne, 4 wall loops (solid Omega spring & S-flexure), `0` supports.
 
-```bash
-pip install -r software/requirements.txt
-python software/neurolink_live_lab.py
-```
+---
 
-## Licensing and Citation
+## Repository Structure
 
-- **Author:** Gioele Rolando (`@Gioele-Rolando`), cite via [`CITATION.cff`](CITATION.cff).
-- **Hardware & Documentation (`cad_v4/`, `stl_v4/`, `renders_v4/`, `docs/`):** [`CC BY-NC-SA 4.0`](LICENSE-HARDWARE.md) (attribution required, share-alike, non-commercial without written permission).
-- **Software & WebGL Studio (`software/`, `index.html`, `NeuroLink_Complete_BCI_Studio.html`):** [`GPL-3.0-or-later`](LICENSE).
-- **Upstream Frame:** Designed for the [OpenBCI Ultracortex Mark IV](https://github.com/OpenBCI/Ultracortex); third-party attributions in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- `cad_v6/`: Parametric OpenSCAD sources (`00_Master_Full_Helmet_v6_0.scad`, `04_Component_Bay_v6_0_Pro.scad`, `05_QuickSlide_Arch_and_LiPo_Vault_v6_0.scad`, `08_Ergo_Ear_Clip_v6_0.scad`, `09_Biometric_Watch_Bay_v6_0.scad`)
+- `stl_v6/`: All 12 production STLs for v6.0 Structural Pro
+- `renders_v6/`: Orthographic & assembly verification renders (`01` to `06`)
+- `cad/` & `stl/`: Previous v4.x mechanical archive and Ultracortex M4 reference meshes
+- `index.html`: Public showcase, interactive Three.js 3D viewport, and live hybrid EEG + ICA artifact cancellation simulator
+- `NeuroLink_Complete_BCI_Studio.html` & `Exploded_View_NeuroLink_Ultracortex.html`: Standalone interactive 3D workbench with `Quick-Slide` detach preview and per-part exploded inspection
+- `stl_bundle.js`: Embedded Three.js mesh bundle (`5.38 MB`, 15 pre-welded STL geometries)
+- `PROGETTO_SCATOLA_NUCA_NEUROLINK.md`: Full Italian hardware specification & assembly guide
+
+---
+
+## Attribution & License
+
+Mechanical CAD, electronics layout, firmware architecture, and documentation in this repository are original hardware work by Gioele Rolando and released under [CC BY-NC-SA 4.0](LICENSE-HARDWARE.md). Third-party OpenBCI Ultracortex Mark IV reference meshes are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

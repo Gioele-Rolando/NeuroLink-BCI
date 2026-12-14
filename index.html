@@ -334,14 +334,14 @@
       <div>
         <div class="eyebrow">OPEN HARDWARE BCI BY GIOELE ROLANDO</div>
         <h1>Active dry-electrode EEG for Ultracortex Mark IV.</h1>
-        <p class="hero-sub">Four local INA333 pre-amplifiers, dual 24-bit ADCs, and an IMU motion filter inside a 20.8 g snap-fit rear bay.</p>
+        <p class="hero-sub">Four local INA333 pre-amplifiers, dual 24-bit ADCs, and an IMU motion filter inside a tool-free Quick-Slide nape bay with biometric watch &amp; compliant ear clips.</p>
         <div class="hero-actions">
           <a href="#studio" class="btn btn-primary">Open 3D Studio</a>
           <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener" class="btn">Repository</a>
         </div>
       </div>
       <div class="hero-media">
-        <img src="renders_v4/04_Casco_Completo_v4_2_Assemblato_Cablato.png" width="1920" height="1440" alt="Assembled NeuroLink BCI headset on Ultracortex Mark IV frame">
+        <img src="renders_v6/03_Helmet_v6_Side_Oz_POz_Clearance.png" width="1400" height="980" alt="Assembled NeuroLink BCI v6.0 headset clearing both Oz and POz back Octabolts">
       </div>
     </div>
   </section>
@@ -350,8 +350,8 @@
   <section id="hardware" class="section">
     <div class="container">
       <div class="sec-head">
-        <h2>Built and tested on printed hardware.</h2>
-        <p>Every enclosure tolerance was measured against real PCBs and Bambu Lab A1 PLA prints, keeping all electronics screwless.</p>
+        <h2>Engineered for rigid prints and full rear access.</h2>
+        <p>Revised in v6.0 Structural Pro with armored 2.2 mm walls, a Quick-Slide dovetail bridge clearing Oz and POz, compliant reverse-pinch ear clips, and a curved forearm biometric watch pod.</p>
       </div>
 
       <div class="bento-grid">
@@ -361,43 +361,44 @@
             <img src="docs/photos/01_full_octa_active_electrode.jpg" width="472" height="645" alt="Assembled Full Octa active dry electrode in hand">
           </div>
           <div>
-            <h3>Full Octa Active Dry Electrode (0 cm Pre-Amp)</h3>
-            <p>Each scalp node stacks a 6-pin gold Pogo header, custom Pogo Eholder (1.21 cm3), an internal copper conical spring inside the Octabolt slot, and a friction-fit WCMCU-333 cap with a flush 4-pin Dupont socket.</p>
+            <h3>Full Octa Active Electrodes &amp; Compliant Ear Clips v6.0</h3>
+            <p>Each scalp site pairs a 6-pin gold Pogo header in 01_Pogo_Eholder_v6_1 with an internal conical spring and friction-fit WCMCU-333 cap. Paired A1/A2 earlobe clips (2.20 mm resting gap) use an Omega bow-spring and 30 AWG Ag-PTFE lacing grooves.</p>
           </div>
         </div>
 
         <div class="bento-card span-5">
           <div>
-            <div class="metric-big">20.8 g</div>
-            <div class="mono-meta">19.47 cm3 PLA (Base 11.73 cm3 + Lid 7.74 cm3)</div>
+            <div class="metric-big">86 x 82 mm</div>
+            <div class="mono-meta">v6.0 Armored Bay (~40.1 g A1) + Open-Portal Quick-Slide Bridge (~23.3 g)</div>
           </div>
           <div>
-            <h3>Hex-Light Rear Component Bay</h3>
-            <p>Measures 82 x 80 x 13.8 mm with zero internal PCB screws and zero lid screws. Uses 3M foam tape inside open L-cradles, 7 drop-in Dupont pockets blocked by 26.7 mm lid stop ribs, and a -14 mm Spider Mount offset to clear POz.</p>
+            <h3>Quick-Slide Bridge &amp; Armored Rear Bay</h3>
+            <p>Bolts to Plane 8 with a 48.2 x 40 mm open window around Oz and unobstructed top access above POz. Slide the box + armored LiPo Vault up in 1 second via the bottom latch; solid 1.8 mm floor supports grounded copper-foil shielding and 7 guided 45-deg Dupont pockets.</p>
           </div>
-          <img class="cad-shot" src="renders_v4/03_Stack_Nuca_Spider_LiPo_ComponentBay.png" width="1920" height="1440" alt="Spider Mount, optional LiPo Pod, and Component Bay stack">
+          <img class="cad-shot" src="renders_v6/04_Helmet_v6_Rear_Assembled_and_Portal.png" width="1400" height="980" alt="Quick-Slide Bridge slid open showing clear Oz and POz portal">
         </div>
 
         <div class="bento-card span-5">
-          <img class="cad-shot" src="renders_v4/02_Component_Bay_v4_2_HexLight_Interno_5PCB.png" width="1920" height="1440" alt="Internal 5-PCB bay layout">
+          <img class="cad-shot" src="renders_v6/06_Biometric_Watch_Bay_v6_Assembly.png" width="1400" height="980" alt="Curved Biometric Watch Bay v6.0 with MAX30102, GSR, NTC, and semi-strap lugs">
           <div>
-            <h3>Five-Board Internal Layout</h3>
-            <p>Holds 2x CJMCU-1220 ADCs (tol 2.0 mm), a bare desoldered MPU-9250 aligned on two 2.1 mm floor pips, an ESP32-S3 SuperMini, and an HC-5509 charger with a +1.5 mm offset USB-C cutout.</p>
+            <h3>Wrist Biometric Watch Bay v6.0</h3>
+            <p>A 68 x 41 x 15 mm forearm pod with R=72 mm wrist saddle and 22 mm semi-strap lugs. Houses a MAX30102 PPG optical dome, a thermally isolated 10k NTC skin well, a flush 39 x 16.4 mm Elegoo GSR gold-trace touch window, and a 6-pin BIO Dupont port.</p>
           </div>
         </div>
 
         <div class="bento-card span-7 tinted">
           <div>
-            <h3>Wiring Rules and 1:1 Fabrication Files</h3>
+            <h3>Critical Wiring &amp; Internal 5-PCB Architecture</h3>
             <ul class="rules-list">
-              <li><strong>HC-5509 OUT+ to ESP32 5V:</strong> Always power ESP32-S3 through its 5V VBUS pin, never directly onto 3V3.</li>
-              <li><strong>CJMCU-1220 CLK to GND:</strong> Bridge the CLK pad to ground on both ADC boards to enable the internal oscillator.</li>
-              <li><strong>WCMCU-333 1.65 V VREF:</strong> Power at 3.3 V and bridge VIN- to VREF across Pin 2 of all 4 active electrodes.</li>
+              <li><strong>HC-5509 OUT+ to ESP32 5V:</strong> Always feed ESP32-S3 through 5V (VBUS), never directly to 3V3; HC-5509 USB-C slot is offset +1.5 mm at X=+15.7.</li>
+              <li><strong>CJMCU-1220 CLK &amp; Tolerances:</strong> Bridge CLK to GND on both ADC boards (+2.0 mm open L-corners fit up to 22 x 24 mm PCBs; bare MPU-9250 locks onto two 2.25 mm floor pips).</li>
+              <li><strong>WCMCU-333 1.65 V VREF:</strong> Bridge VIN- to VREF across Pin 2 of all 4 active caps, plus optional grounded copper tape across the solid 1.8 mm bay floor.</li>
             </ul>
           </div>
           <div class="doc-links">
-            <a href="renders_v4/Sagoma_1a1_Component_Bay_v4_2_A4.pdf" target="_blank" rel="noopener" class="btn btn-sm">Download 1:1 A4 Check PDF</a>
-            <a href="renders_v4/Tavola_Component_Bay_v4_2_Saldature.png" target="_blank" rel="noopener" class="btn btn-sm">Wiring Blueprint PNG</a>
+            <a href="renders_v6/01_Component_Bay_v6_Pro_Internal.png" target="_blank" rel="noopener" class="btn btn-sm">Bay v6.0 Layout PNG</a>
+            <a href="renders_v6/02_QuickSlide_Bridge_Sled_LiPoVault_v6.png" target="_blank" rel="noopener" class="btn btn-sm">Bridge &amp; LiPo Vault PNG</a>
+            <a href="renders_v6/05_Ergo_Ear_Clip_v6_Pair.png" target="_blank" rel="noopener" class="btn btn-sm">Ear Clips A1/A2 PNG</a>
             <a href="PROGETTO_SCATOLA_NUCA_NEUROLINK.md" target="_blank" rel="noopener" class="btn btn-sm">Italian Build Manual</a>
           </div>
         </div>
@@ -411,7 +412,7 @@
       <div class="studio-header-row">
         <div class="sec-head">
           <h2>Interactive 3D assembly</h2>
-          <p>Inspect all 13 pre-welded STL parts directly in WebGL. Click any electrode, board, or cable to trace its signal chain.</p>
+          <p>Inspect all 15 pre-welded STL meshes directly in WebGL. Slide off the Quick-Slide mount, zoom into the Biometric Watch, or click any component to trace its wiring.</p>
         </div>
         <a href="NeuroLink_Complete_BCI_Studio.html" class="btn">Open Fullscreen Workbench</a>
       </div>
@@ -426,9 +427,10 @@
             <div class="ctrl-label">Camera Views</div>
             <div class="btn-group" id="camGroup">
               <button type="button" class="btn btn-sm is-active" onclick="setStudioCam('full', this)">Full Headset</button>
-              <button type="button" class="btn btn-sm" onclick="setStudioCam('nape', this)">Rear Bay</button>
+              <button type="button" class="btn btn-sm" onclick="setStudioCam('nape', this)">Quick-Slide Bridge</button>
               <button type="button" class="btn btn-sm" onclick="setStudioCam('inside', this)">Internal PCBs</button>
               <button type="button" class="btn btn-sm" onclick="setStudioCam('electrode', this)">Active Electrode</button>
+              <button type="button" class="btn btn-sm" onclick="setStudioCam('bio', this)">Biometric Watch</button>
               <button type="button" class="btn btn-sm" onclick="setStudioCam('cables', this)">Cables</button>
             </div>
           </div>
@@ -444,17 +446,18 @@
           <div>
             <div class="ctrl-label">Hardware Layers</div>
             <div class="btn-group">
+              <button type="button" class="btn btn-sm" id="btnQuickSlide">Quick-Slide: Locked</button>
               <button type="button" class="btn btn-sm" id="btnAuto">Auto Explode</button>
-              <button type="button" class="btn btn-sm is-active" id="btnLipo">LiPo Pod: ON</button>
+              <button type="button" class="btn btn-sm is-active" id="btnLipo">LiPo Vault: ON</button>
               <button type="button" class="btn btn-sm" id="btnXray">X-Ray Shell</button>
               <button type="button" class="btn btn-sm is-active" id="btnPulses">Signal Pulses</button>
             </div>
           </div>
 
           <div class="inspector-box" id="inspectorBox">
-            <h4>Component Bay and Spider Stack</h4>
-            <p>Rear plane 8 mount drops the 82 x 80 mm bay by -14 mm beneath POz and supports an optional LiPo power sled underneath.</p>
-            <code>4x M3 (30.5, 29.5) | Bay PLA: 20.8 g</code>
+            <h4>Quick-Slide Bridge and Armored Bay v6.0</h4>
+            <p>Plane 8 dovetail bridge projects to w=42.0 mm with a 48.2 x 40 mm open Oz portal and clear POz top access, plus a guarded LiPo Safety Vault and 86 x 82 mm Faraday-ready Bay.</p>
+            <code>4x M3 (30.5, 29.5) | Bay PLA: ~40.1 g | Bridge: ~23.3 g</code>
           </div>
         </aside>
       </div>
@@ -538,9 +541,9 @@
         </div>
 
         <div class="spec-card">
-          <h3>Printed Mass (Bambu Lab A1)</h3>
-          <div class="spec-val">32.6 g Total Custom PLA</div>
-          <p>Component Bay Base + Lid: 20.8 g (19.47 cm3). Spider Mount: 5.2 g. Four Full Octa caps + Pogo Eholders: 6.6 g combined per headset set.</p>
+          <h3>Printed Mass (v6.0 Structural Pro)</h3>
+          <div class="spec-val">~113 g Full Modular PLA Set</div>
+          <p>Component Bay Pro (Base+Lid): ~40.1 g. Quick-Slide Bridge + Sled: ~34.8 g. LiPo Safety Vault: ~14.0 g. Compliant Ear Clips A1/A2 pair: ~6.8 g. Biometric Watch Bay: ~14.7 g.</p>
         </div>
 
         <div class="spec-card">
@@ -596,17 +599,17 @@ const PART_INFO = {
   CH1: { title: "CH1 - Fp1 Active Full Octa", text: "Prefrontal left site with 6-pin gold Pogo needles, copper bore spring, and friction-fit WCMCU-333 cap.", code: "Pin1: 3.3V | Pin2: 1.65V REF | Pin3: GND | Pin4: OUT -> ADS1220 #1" },
   CH2: { title: "CH2 - Fp2 Active Full Octa", text: "Prefrontal right site mounted on Octabolt thread sleeve with flush 4-pin female Dupont header.", code: "WCMCU-333 G=1001x -> CJMCU-1220 #1 AIN2" },
   CH3: { title: "CH3 - C3 Motor Cortex", text: "Left primary motor site tracking 8-12 Hz Mu desynchronization during right-hand movement.", code: "C3 -> CJMCU-1220 #2 AIN0 (CLK bridged to GND)" },
-  CH4: { title: "CH4 - POz Occipital", text: "Occipital visual cortex site positioned cleanly above the -14 mm dropped Spider Mount.", code: "POz -> 11 cm lead -> Left Pocket CH4" },
-  EAR: { title: "Ear Clips A1 / A2", text: "Neutral earlobe reference (1.65 V virtual ground) and common bias stabilization.", code: "Right Pocket EAR (Z=9.5 mm) -> Star 1.65V Node" },
-  MPU9250: { title: "MPU-9250 Bare IMU", text: "Desoldered 9-axis sensor aligned on two 2.1 mm floor pips with 3M foam tape for motion artifact sensing.", code: "I2C 0x68 (GPIO8/9) -> Adaptive Artifact Cancellation" },
-  BIO: { title: "Biometric Wristband", text: "MAX30102 pulse oximetry paired with finger GSR conductance and NTC skin temperature.", code: "Right Pocket BIO -> ESP32 GPIO1/GPIO2 + I2C" },
-  SYNC: { title: "Arduino 12 Hz SSVEP", text: "External Arduino Uno R3 visual stimulus trigger synced over GPIO5.", code: "ESP32 GPIO5 -> Right Pocket SYNC" },
-  NAPE: { title: "Component Bay v4.2 and Spider Stack", text: "82 x 80 x 13.8 mm Hex-Light bay (20.8 g PLA), zero PCB/lid screws, optional LiPo + SR250 PPTC pod below.", code: "4x M3 (30.5, 29.5) | Spider drop: -14.0 mm" },
+  CH4: { title: "CH4 - Oz / POz Back Portal", text: "Both Oz and POz sit completely free behind the 48.2 x 40 mm Quick-Slide Bridge window (+7.5 mm / +8.1 mm axial clearance).", code: "Oz/POz -> SX Pocket CH4 (10.8 mm @ Y=-20.1)" },
+  EAR: { title: "Compliant Ear Clips v6.0 A1 / A2", text: "Reverse-pinch S-flexure clips with Omega bow-spring, 2.20 mm resting jaw gap, and 30 AWG Ag-PTFE lacing grooves.", code: "Right Pocket EAR (5.8 mm @ Y=+20.0) -> 1.65V REF / GND" },
+  MPU9250: { title: "MPU-9250 Bare IMU", text: "Desoldered 9-axis sensor aligned on two 2.25->1.75 mm floor pips with 3M foam tape for motion artifact sensing.", code: "I2C 0x68 (GPIO8/9) -> Adaptive Artifact Cancellation" },
+  BIO: { title: "Biometric Watch Bay v6.0", text: "Curved R=72 mm forearm watch pod w/ 22 mm semi-strap lugs, MAX30102 optical dome, 10k NTC skin well & 39x16.4 mm GSR gold pad.", code: "6P BIO (15.9 mm @ Y=+1.5) -> ESP32 GPIO1/2 + I2C" },
+  SYNC: { title: "Arduino 12 Hz SSVEP", text: "External Arduino Uno R3 visual stimulus trigger synced over GPIO5.", code: "ESP32 GPIO5 -> Right Pocket SYNC (8.3 mm @ Y=-18.5)" },
+  NAPE: { title: "Component Bay v6.0 and Quick-Slide Bridge", text: "86 x 82 x 15.2 mm armored Bay (2.2 mm walls, solid Faraday floor) + Open-Portal Quick-Slide Bridge + LiPo Safety Vault.", code: "4x M3 (30.5, 29.5) | Bridge w=42.0 mm | 0 support overhangs" },
 };
 
 let scene, camera, renderer, controls, helmetTilt = new THREE.Group(), rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
-let animParts = [], cables = [], pulses = [], lipoParts = [], bayParts = [];
-let lipoOn = true, xrayOn = false, pulsesOn = true, autoExplode = false, explodeVal = 0, animPhase = 0;
+let animParts = [], cables = [], pulses = [], lipoParts = [], bayParts = [], quickSlideParts = [];
+let lipoOn = true, quickSlideOpen = false, xrayOn = false, pulsesOn = true, autoExplode = false, explodeVal = 0, animPhase = 0;
 let simState = "alpha", filterOn = true, motionLevel = 0.0, simT = 0;
 const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
 const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -712,7 +715,8 @@ function initStudio3D() {
     { k: "CH1", pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553] },
     { k: "CH2", pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273] },
     { k: "CH3", pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592] },
-    { k: "CH4", pos: [  0.24,  104.40, 78.96], nrm: [ 0.0010,  0.9771, 0.2127] },
+    { k: "CH4", pos: [ -0.40,  112.90, 36.10], nrm: [-0.0230,  0.9997, 0.0050] },
+    { k: "CH4", pos: [ -0.30,  101.00, 77.50], nrm: [-0.0060,  0.8770, 0.4810] },
   ].forEach(s => {
     const sg = new THREE.Group();
     sg.position.set(...s.pos);
@@ -745,47 +749,69 @@ function initStudio3D() {
     rootGroup.add(sg);
   });
 
-  // Ear Clips
-  const gEar = stlGeo("ear_clip");
-  [[-86, 8, 2, 0.3], [86, 8, 2, Math.PI - 0.3]].forEach(([x, y, z, ry]) => {
-    const ec = new THREE.Mesh(gEar, stdMat(0x94a3b8, 0.12, 0.48));
+  // Compliant Ear Clips v6.0
+  const gEar = stlGeo("ear_clip_v6");
+  [[-88, 10, 4, 0.3], [88, 10, 4, Math.PI - 0.3]].forEach(([x, y, z, ry]) => {
+    const ec = new THREE.Mesh(gEar, stdMat(0xec4899, 0.12, 0.48));
     ec.position.set(x, y, z); ec.rotation.set(Math.PI / 2, ry, 0);
-    rootGroup.add(reg(ec, "EAR", [x < 0 ? -22 : 22, 0, -14]).obj);
+    rootGroup.add(reg(ec, "EAR", [x < 0 ? -24 : 24, 0, -14]).obj);
   });
 
-  // Plane 8 Nape Stack
-  napeAnchor.position.set(-0.43, 114.2, 51.4);
+  // Curved Biometric Watch Bay v6.0 + Semi-Strap
+  const bioG = new THREE.Group();
+  bioG.position.set(-168, 42, 12);
+  bioG.rotation.z = 0.22;
+  const wBase = new THREE.Mesh(stlGeo("watch_base_v6"), stdMat(0x1e293b, 0.12, 0.50));
+  wBase.rotation.y = Math.PI; bioG.add(wBase);
+  const wBez = new THREE.Mesh(stlGeo("watch_bezel_v6"), stdMat(0x0284c7, 0.12, 0.44, true, 0.88));
+  wBez.position.set(0, 0, 8.4); wBez.rotation.y = Math.PI; bioG.add(wBez);
+  const wGsr = boxMesh(19.8, 61.6, 1.5, 0xb91c1c); wGsr.position.set(0, -0.2, 6.2); bioG.add(wGsr);
+  for (let gx = -6; gx <= 6; gx += 2) {
+    const tr = boxMesh(0.9, 38.0, 0.3, 0xeab308); tr.position.set(gx, 9.8, 7.1); bioG.add(tr);
+  }
+  const sStrap = new THREE.Mesh(
+    new THREE.CylinderGeometry(28.5, 28.5, 21.0, 28, 1, true, Math.PI * 0.35, Math.PI * 1.3),
+    stdMat(0x334155, 0.08, 0.72, true, 0.65)
+  );
+  sStrap.rotation.x = Math.PI / 2; sStrap.position.set(0, 0, -22); bioG.add(sStrap);
+  rootGroup.add(reg(bioG, "BIO", [-22, 0, 0]).obj);
+
+  // Plane 8 Quick-Slide Nape Stack v6.0
+  napeAnchor.position.set(-0.428, 112.897, 51.901);
   const bx = new THREE.Vector3(-1, 0, 0);
-  const bz = new THREE.Vector3(-0.0144, 0.9665, 0.2564).normalize();
+  const bz = new THREE.Vector3(-0.014152, 0.966451, 0.256459).normalize();
   const by = new THREE.Vector3().crossVectors(bz, bx).normalize();
   napeAnchor.matrixAutoUpdate = false;
   napeAnchor.matrix.makeBasis(bx, by, bz).setPosition(napeAnchor.position);
   rootGroup.add(napeAnchor);
 
-  const bayCy = -14.0;
-  function addNape(obj, infoKey, lp, ev, role = null, isShell = false) {
+  function addNape(obj, infoKey, lp, ev, role = null, isShell = false, slides = true) {
     obj.position.set(...lp);
     napeAnchor.add(obj);
     const rec = reg(obj, infoKey, ev, isShell);
+    if (slides) { rec.baseY = lp[1]; quickSlideParts.push(rec); }
     if (role === "lipo") lipoParts.push(rec);
-    if (role === "bay") { rec.zOn = lp[2]; rec.zOff = lp[2] - 11.4; bayParts.push(rec); }
+    if (role === "bay") { rec.zOn = lp[2]; rec.zOff = lp[2] - 12.2; bayParts.push(rec); }
     return rec;
   }
 
-  addNape(new THREE.Mesh(stlGeo("spider_mount"), stdMat(0xf59e0b, 0.12, 0.46)), "NAPE", [0, 0, 0], [0, 0, 16], null, true);
-  addNape(new THREE.Mesh(stlGeo("lipo_pod"), stdMat(0x0ea5e9, 0.1, 0.45, true, 0.9)), "NAPE", [0, bayCy, 6.1], [0, 0, 38], "lipo", true);
-  addNape(boxMesh(48, 34, 8.2, 0x94a3b8), "NAPE", [0, bayCy, 11.6], [0, 0, 44], "lipo");
+  const gBridge = stlGeo("bridge_v6"); gBridge.rotateY(Math.PI);
+  addNape(new THREE.Mesh(gBridge, stdMat(0xf59e0b, 0.14, 0.44)), "NAPE", [0, 0, 42.0], [0, 0, 14], null, true, false);
+  const gSled = stlGeo("sled_v6"); gSled.rotateY(Math.PI);
+  addNape(new THREE.Mesh(gSled, stdMat(0x10b981, 0.12, 0.46)), "NAPE", [0, 0, 45.2], [0, 0, 34], null, true, true);
+  addNape(new THREE.Mesh(stlGeo("lipo_vault_v6"), stdMat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "NAPE", [0, 0, 45.2], [0, 0, 50], "lipo", true, true);
+  addNape(boxMesh(48, 34, 8.4, 0x94a3b8), "NAPE", [0, 0, 51.2], [0, 0, 56], "lipo", false, true);
 
-  const zBay = 17.5, zPcb = zBay + 1.8;
-  addNape(new THREE.Mesh(stlGeo("bay_v42_base"), stdMat(0x334155, 0.12, 0.48)), "NAPE", [0, bayCy, zBay], [0, 0, 68], "bay", true);
-  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH1", [-12.6, bayCy + 25.2, zPcb], [-10, 10, 102], "bay");
-  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH3", [ 12.6, bayCy + 25.2, zPcb], [ 10, 10, 102], "bay");
-  addNape(pcbGroup(26, 15, 1.6, 0x1d4ed8, null), "MPU9250", [0, bayCy + 1.5, zPcb], [0, 0, 106], "bay");
-  addNape(pcbGroup(18, 23.5, 1.6, 0x0f172a, 0.0), "NAPE", [-12.5, bayCy - 26.85, zPcb], [-10, -10, 104], "bay");
-  addNape(pcbGroup(20, 27, 1.6, 0x9a3412, 1.5),   "NAPE", [ 13.2, bayCy - 25.10, zPcb], [ 10, -10, 104], "bay");
+  const zBay = 57.4, zPcb = zBay + 2.3;
+  addNape(new THREE.Mesh(stlGeo("bay_v6_base"), stdMat(0x334155, 0.12, 0.48)), "NAPE", [0, 0, zBay], [0, 0, 74], "bay", true, true);
+  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH1", [-12.6, 25.2, zPcb], [-10, 10, 108], "bay", false, true);
+  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH3", [ 12.6, 25.2, zPcb], [ 10, 10, 108], "bay", false, true);
+  addNape(pcbGroup(26, 15, 1.6, 0x1d4ed8, null), "MPU9250", [0, 0.6, zPcb], [0, 0, 112], "bay", false, true);
+  addNape(pcbGroup(18, 23.5, 1.6, 0x0f172a, 0.0), "NAPE", [-15.0, -26.6, zPcb], [-10, -10, 110], "bay", false, true);
+  addNape(pcbGroup(20, 27, 1.6, 0x9a3412, 1.5),   "NAPE", [ 14.2, -24.8, zPcb], [ 10, -10, 110], "bay", false, true);
 
-  const gBayLid = stlGeo("bay_v42_lid"); gBayLid.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gBayLid, stdMat(0x0284c7, 0.1, 0.44, true, 0.78)), "NAPE", [0, bayCy, zBay + 13.8], [0, 0, 128], "bay", true);
+  const gBayLid = stlGeo("bay_v6_lid"); gBayLid.rotateY(Math.PI);
+  addNape(new THREE.Mesh(gBayLid, stdMat(0x0284c7, 0.1, 0.44, true, 0.80)), "NAPE", [0, 0, zBay + 15.2], [0, 0, 136], "bay", true, true);
 
   // Cables and Pulses
   const rCols = { CH1: 0xec4899, CH2: 0x0ea5e9, CH3: 0x10b981, CH4: 0xf59e0b, EAR_A1: 0x94a3b8, EAR_A2: 0x64748b, BIO: 0x14b8a6, SYNC: 0x6366f1 };
@@ -814,6 +840,12 @@ function initStudio3D() {
 
   // Wire controls
   document.getElementById("explodeInput").addEventListener("input", e => setExplode(Number(e.target.value) / 100));
+  document.getElementById("btnQuickSlide").onclick = function () {
+    quickSlideOpen = !quickSlideOpen;
+    this.classList.toggle("is-active", quickSlideOpen);
+    this.textContent = quickSlideOpen ? "Quick-Slide: Slid Open" : "Quick-Slide: Locked";
+    setExplode(explodeVal);
+  };
   document.getElementById("btnAuto").onclick = function () {
     autoExplode = !autoExplode;
     this.classList.toggle("is-active", autoExplode);
@@ -822,7 +854,7 @@ function initStudio3D() {
   document.getElementById("btnLipo").onclick = function () {
     lipoOn = !lipoOn;
     this.classList.toggle("is-active", lipoOn);
-    this.textContent = lipoOn ? "LiPo Pod: ON" : "LiPo Pod: OFF";
+    this.textContent = lipoOn ? "LiPo Vault: ON" : "LiPo Vault: OFF";
     lipoParts.forEach(r => { r.obj.visible = lipoOn; });
     bayParts.forEach(r => { r.basePos.z = lipoOn ? r.zOn : r.zOff; });
     setExplode(explodeVal);
@@ -872,8 +904,10 @@ function initStudio3D() {
 function setExplode(t) {
   explodeVal = t;
   document.getElementById("explodeReadout").textContent = Math.round(t * 100) + "%";
+  const dySlide = quickSlideOpen ? 56.0 : 0.0;
   animParts.forEach(r => {
     r.obj.position.copy(r.basePos).addScaledVector(r.vec, t);
+    if (r.baseY !== undefined) r.obj.position.y = r.baseY + dySlide + r.vec.y * t;
     if (r.obj._subs) r.obj._subs.forEach(s => { s.o.position.y = s.by + s.dy * t; });
   });
   const op = Math.max(0.2, 1 - t * 0.8);
@@ -888,9 +922,10 @@ function setStudioCam(preset, btn) {
   const map = {
     full:      { pos: [235, 145, -235], tgt: [-10, 56, 0],     key: "NAPE" },
     cables:    { pos: [215, 175, -170], tgt: [10, 68, -25],    key: "CH1" },
-    nape:      { pos: [115, 100, -305], tgt: [0, 38, -142],    key: "NAPE" },
-    inside:    { pos: [15, 115, -280],  tgt: [0, 38, -142],    key: "MPU9250" },
+    nape:      { pos: [145, 115, -340], tgt: [0, 56, -155],    key: "NAPE" },
+    inside:    { pos: [25, 115, -320],  tgt: [0, 56, -168],    key: "MPU9250" },
     electrode: { pos: [-72, 92, 225],   tgt: [-30, 46, 128],   key: "CH1" },
+    bio:       { pos: [-265, 115, 105], tgt: [-150, 18, -28],  key: "BIO" },
   }[preset];
   if (!map || !camera) return;
   camera.position.set(...map.pos);
