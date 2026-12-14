@@ -1,76 +1,57 @@
-# NeuroLink BCI v6.0 Structural Pro
+# NeuroLink BCI v7.0 - Snap-Interlock Hardware & Scientific AI/DSP Suite
 
-Multimodal 4-channel EEG and forearm biometric headset built on the OpenBCI Ultracortex Mark IV (Medium) frame. Designed, wired, modeled in OpenSCAD, and validated in hardware by Gioele Rolando.
+Multimodal 4-channel EEG and forearm biometric headset built on the OpenBCI Ultracortex Mark IV (Medium) frame, paired with the GPU-accelerated NeuroLink Pro v7.0 Python/Web workbench. Designed, wired, modeled in OpenSCAD, and validated by Gioele Rolando.
 
 - **Interactive Showcase & Signal Lab**: [gioele-rolando.github.io/NeuroLink-BCI](https://gioele-rolando.github.io/NeuroLink-BCI/)
 - **3D Studio Workbench**: [NeuroLink_Complete_BCI_Studio.html](NeuroLink_Complete_BCI_Studio.html)
+- **Travel Print & Assembly Checklist**: [LISTA_STAMPA_VIAGGIO_E_ASSEMBLAGGIO.md](LISTA_STAMPA_VIAGGIO_E_ASSEMBLAGGIO.md)
 - **Hardware License**: [CC BY-NC-SA 4.0](LICENSE-HARDWARE.md)
 
 ---
 
-## Architecture Overview (v6.0 Structural Pro)
+## Architecture Overview (v7.0 Snap-Interlock Pro)
 
-1. **NeuroLink Component Bay v6.0 Pro (`04a_Base` + `04b_Lid`)**
-   Armored `86.0 x 82.0 x 15.2 mm` rear enclosure (`2.2 mm` perimeter walls, `1.8 mm` solid Faraday-ready floor, `1.8 mm` louver-vented snap lid). Houses `ESP32-S3 SuperMini`, dual `CJMCU-1220` (`ADS1220`) 24-bit ADCs, bare `MPU-9250/6500` IMU on tapered `Ø2.25->1.75 mm` registration pips, and `HC-5509` charger. Open L-corner retention (`+2.0 mm` ADCs, `+1.6 mm` IMU/ESP/charger) and 7 gusseted 45-degree Dupont tunnels including `BIO 6P (15.9 mm)` and `SYNC 3P (8.3 mm)`.
-2. **Quick-Slide Bridge Mount, X-Truss Sled & LiPo Safety Vault (`05`, `06`, `07`)**
-   Heavy-duty `42.0 mm` standoff arch bolted directly to Ultracortex Mark IV `Plane 8` (`(±24.25, +24.55)` and `(±17.63, -24.55)` M3 bosses, `bore_d = 3.50 mm`). Features a `48.2 x 40.0 mm` open portal around `Oz` and open top clearance above `POz` so both rear Octabolt shafts and locking caps screw in unobstructed. Thumb latch with `2.0 mm` travel backstop detaches the X-truss `06_QuickSlide_Sled_Plate` (4 captive M3 hex-nut traps at `(±30.5, ±29.5)`) and enclosed `07_LiPo_Safety_Vault` (`2.0 mm` walls, `1.8 mm` floor, Velcro strap slots, `SR250` PPTC bay, switch guard ears) in 1 second.
-3. **Compliant Reverse-Pinch Ear Clips (`08_Ergo_Ear_Clip_v6`)**
-   Single-piece compliant `51.2 x 25.4 x 8.4 mm` seesaw clip (`A1` / `A2`) with S-flexure hinge, `1.8 mm` rear Omega bow-spring, and `2.20 mm` resting jaw gap. Four `Ø1.35 mm` wire eyelets and `0.9 mm` lacing grooves anchor bare `30 AWG UL1423` silver-plated PTFE wire without soldering onto PLA, plus a rear strain-relief hole.
-4. **Biometric Watch Bay v6.0 (`09a_Saddle_Base` + `09b_Top_Bezel`)**
-   Curved forearm watchpod (`R = 72 mm` anatomical saddle, `22.6 x 3.4 mm` strap slots for a `22 mm` semi-strap) uniting all three biometric sensors along the forearm axis: `MAX30102` PPG/SpO2 optical dome (`+0.8 mm` protrusion), thermally isolated `10k NTC` skin thermistor well (`Ø4.2 mm`, `16.5 mm` center spacing), top `Elegoo Water Level Detection Sensor` (`62.0 x 20.0 x 1.6 mm` red GSR module behind a `39.0 x 16.4 mm` finger-touch gold window), and a flush `6P BIO` Dupont socket.
-
----
-
-## Verified Occipital Clearance Audit (3D Surface Sampled)
-
-| Socket | Shaft Radius Margin | Cap Radius Margin | Rear Standoff Clearance | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| `Oz` | `14.40 mm` (`> 10.5 mm`) | `20.16 mm` (`> 15.0 mm`) | `44.86 mm` (Cap `37.3`, Lock `39.5`) | PASS |
-| `POz` | `20.10 mm` (`> 10.5 mm`) | `27.37 mm` (`> 15.0 mm`) | `45.40 mm` | PASS |
-| `O1` | `18.60 mm` (`> 10.5 mm`) | `22.39 mm` (`> 15.0 mm`) | `999.00 mm` (unobstructed) | PASS |
-| `O2` | `18.71 mm` (`> 10.5 mm`) | `23.25 mm` (`> 15.0 mm`) | `999.00 mm` (unobstructed) | PASS |
+1. **Wire-Channeled Component Bay v7.0 (`04a_Base` + `04b_Lid`)**
+   Armored `88.0 x 84.0 x 16.6 mm` rear enclosure (`2.2 mm` upper / `3.6 mm` lower snap walls, `2.0 mm` completely smooth flat floor). Designed explicitly for 3-layer stacking: Aluminum Faraday Foil (`~0.10 mm` tied to dedicated `ALU GND` corner clamp post `[-34.5, -24.5]`), Plastic Insulating Tape (`~0.18 mm`), and Double-Sided PCB Tape (`~1.0 mm`), with `-Y` USB-C portals (`DATA`, `CHG`) raised to `Z_center = 5.8 mm`. Features **6 walled 4.6 mm wire-routing channels** with 45-deg self-supporting wire-retention nubs, a `24.0 x 6.8 mm` Central Star `3.3V/GND` Power Bus channel (`2x8` header comb or Star splice), dual-compatible IMU pocket (`MPU-9250` or `GY-521`), and 7 gusseted Dupont tunnels.
+2. **Minimum-Height Tool-Free Snap Stack (`05`, `06`, `07`)**
+   Bridge height minimized to **`37.5 mm`** (`-4.5 mm` lower than v6.0 for better neck balance while keeping `Oz` at `40.61 mm` and `POz` at `40.92 mm` behind-clearance vs `37.3 mm` cap). Only 4 M3 screws on Ultracortex `Plane 8` are used; `06_Universal_Snap_Sled_v7` (`2.8 mm`), `07_LiPo_Snap_Vault_v7` (`11.0 mm`), and `04a_Component_Bay_v7_Base` interlock tool-free via four outer cantilever snap-claws at `(±44.0, ±23.5)` and slide off together via the thumb latch in 1 second.
+3. **Ultracortex Strut Cable Clips, Stabilizer Comfort Tips & Ear Clips (`08`, `09`, `10`)**
+   - `10a_Ultracortex_Strut_Cable_Clip_v7`: Matched to real OpenBCI `M4_Wire_Clip` strut geometry (`6.80 x 5.95 mm` C-jaw) with top 4-wire `30 AWG` lock-comb.
+   - `10b_Stabilizer_Comfort_Tip_v7`: Snaps onto Gioele's 4 extra threaded Octabolt head stabilizers (`Ø11.15 / Ø13.10 mm` lock barrel + `16.0 mm` anti-rotation keys + `Ø16.4 mm` smooth breathable scalp pad).
+   - `08b_Ear_Clips_Pair_A1_A2_v7` & `09_Biometric_Watch_Print_Both_A1`: Reverse-pinch `A1/A2` ear clips (`30 AWG UL1423` wire lacing) and curved `R = 72 mm` wrist watch pod (`MAX30102 + 10k NTC + Elegoo GSR + 22 mm` semi-strap).
 
 ---
 
-## v6.0 Printable STL Catalog (`stl_v6/`)
+## NeuroLink Pro v7.0 Scientific Software Suite (`software/neurolink_pro/`)
 
-Every STL is compiled with OpenSCAD and audited manifold-clean (`0` warnings, `0` non-manifold edges).
+Launch locally with `software/LAUNCH_NEUROLINK_PRO.bat` (`http://127.0.0.1:8765/`):
 
-| File | Footprint (`mm`) | Solid Volume | Weight (Solid / A1 Profile) |
+- **SciPy 250 Hz DSP Engine (`dsp_engine.py`)**: 4th-order Butterworth bandpass, `68.8 dB` 50 Hz IIR Notch + 100 Hz harmonic filter, **96-weight 6-axis MPU-9250 NLMS Adaptive Motion Canceller (`25.6 dB` attenuation)**, Welch PSD, Frontal Alpha Asymmetry (`FAA`), Engagement/Arousal, and **`0.997` CCA SSVEP Decoder** (`8.57, 10, 12, 15 Hz`).
+- **RTX 3050 CUDA AI Engine (`ai_engine.py`)**: `EEGNetLite` PyTorch CNN (`cuda:0`) + `scikit-learn` LDA hybrid classifier with **sub-second online baseline fine-tuning (`90.8 ms`)** and bilingual (`EN` / `IT`) offline biophysical or optional Groq Llama-3.3-70B scientific report generation.
+- **Calibration & 6 Test Protocols (`protocols.py`)**: Guided `30s` / `60s` Screen-Fixation Baseline with head-stillness guard, plus Berger Alpha Blocking, interactive Stroop Cognitive Stress, 12 Hz SSVEP Flicker, C3 Motor Mu ERD, IMU NLMS Motion Benchmark, and Dry-Saline Electrode Audit.
+- **Hardware Safety & Thermal Watchdog (`telemetry_safety.py`)**: Live monitoring of `i7-12650H` CPU/RAM, `RTX 3050` GPU temp/VRAM, forearm NTC temp (`>= 39.5 C`), Component Bay temp, LiPo voltage, and mandatory **AC Mains + USB Galvanic Isolation Alert**.
+
+---
+
+## v7.0 Printable STL Catalog (`stl_v7/`)
+
+All 15 STLs are compiled with OpenSCAD (`0` warnings, `zmin = 0.00`, `0` supports):
+
+| File | Dimensions (`mm`) | Volume | Est. Bambu A1 Mass |
 | :--- | :--- | :--- | :--- |
-| `stl_v6/04a_Component_Bay_v6_Base.stl` | `86.0 x 82.0 x 13.4` | `22.95 cm3` | `28.5 g` / `~25.6 g` |
-| `stl_v6/04b_Component_Bay_v6_Lid.stl` | `86.0 x 82.0 x 9.6` | `12.98 cm3` | `16.1 g` / `~14.5 g` |
-| `stl_v6/04_Component_Bay_v6_Print_Both_A1.stl` | `180.0 x 82.0 x 13.4` | `35.93 cm3` | `44.6 g` / `~40.1 g` |
-| `stl_v6/05_QuickSlide_Bridge_Mount_v6.stl` | `73.8 x 80.3 x 42.0` | `20.89 cm3` | `25.9 g` / `~23.3 g` |
-| `stl_v6/06_QuickSlide_Sled_Plate_v6.stl` | `70.6 x 80.5 x 5.4` | `10.34 cm3` | `12.8 g` / `~11.5 g` |
-| `stl_v6/05b_QuickSlide_Mount_and_Sled_A1.stl` | `160.2 x 82.6 x 42.0` | `31.23 cm3` | `38.7 g` / `~34.8 g` |
-| `stl_v6/07_LiPo_Safety_Vault_v6.stl` | `69.2 x 67.2 x 12.2` | `12.52 cm3` | `15.5 g` / `~14.0 g` |
-| `stl_v6/08_Ergo_Ear_Clip_v6.stl` | `51.2 x 25.4 x 8.4` | `3.03 cm3` | `3.8 g` / `~3.4 g` |
-| `stl_v6/08b_Ear_Clips_Pair_A1_A2.stl` | `51.2 x 55.4 x 8.4` | `6.07 cm3` | `7.5 g` / `~6.8 g` |
-| `stl_v6/09a_Biometric_Watch_Saddle_Base.stl` | `53.6 x 68.0 x 7.4` | `6.08 cm3` | `7.5 g` / `~6.8 g` |
-| `stl_v6/09b_Biometric_Watch_Top_Bezel.stl` | `41.0 x 68.0 x 10.8` | `7.05 cm3` | `8.7 g` / `~7.9 g` |
-| `stl_v6/09_Biometric_Watch_Print_Both_A1.stl` | `97.3 x 68.0 x 10.8` | `13.14 cm3` | `16.3 g` / `~14.7 g` |
-
-### Bambu Lab A1 Print Profile (0 Supports)
-
-- **Structural parts (`04` to `07`, `09`)**: `0.20 mm` layer height, Arachne wall generator, 3 wall loops, 20% Gyroid infill, PLA+ / PETG, `0` supports.
-- **Compliant ear clips (`08_Ergo_Ear_Clip_v6`, `08b_Ear_Clips_Pair_A1_A2`)**: `0.16 mm` layer height, Arachne, 4 wall loops (solid Omega spring & S-flexure), `0` supports.
-
----
-
-## Repository Structure
-
-- `cad_v6/`: Parametric OpenSCAD sources (`00_Master_Full_Helmet_v6_0.scad`, `04_Component_Bay_v6_0_Pro.scad`, `05_QuickSlide_Arch_and_LiPo_Vault_v6_0.scad`, `08_Ergo_Ear_Clip_v6_0.scad`, `09_Biometric_Watch_Bay_v6_0.scad`)
-- `stl_v6/`: All 12 production STLs for v6.0 Structural Pro
-- `renders_v6/`: Orthographic & assembly verification renders (`01` to `06`)
-- `cad/` & `stl/`: Previous v4.x mechanical archive and Ultracortex M4 reference meshes
-- `index.html`: Public showcase, interactive Three.js 3D viewport, and live hybrid EEG + ICA artifact cancellation simulator
-- `NeuroLink_Complete_BCI_Studio.html` & `Exploded_View_NeuroLink_Ultracortex.html`: Standalone interactive 3D workbench with `Quick-Slide` detach preview and per-part exploded inspection
-- `stl_bundle.js`: Embedded Three.js mesh bundle (`5.38 MB`, 15 pre-welded STL geometries)
-- `PROGETTO_SCATOLA_NUCA_NEUROLINK.md`: Full Italian hardware specification & assembly guide
+| `stl_v7/04a_Component_Bay_v7_Base.stl` | `88.0 x 84.0 x 14.8` | `28.29 cm3` | `~31.6 g` |
+| `stl_v7/04b_Component_Bay_v7_Lid.stl` | `88.0 x 84.0 x 10.0` | `13.61 cm3` | `~15.2 g` |
+| `stl_v7/04_Component_Bay_v7_Print_Both_A1.stl` | `184.0 x 84.0 x 14.8` | `41.90 cm3` | `~46.8 g` |
+| `stl_v7/05_QuickSlide_Bridge_LowProfile_v7.stl` | `73.8 x 79.8 x 37.5` | `19.80 cm3` | `~22.1 g` |
+| `stl_v7/06_Universal_Snap_Sled_v7.stl` | `70.6 x 81.0 x 5.0` | `9.26 cm3` | `~10.3 g` |
+| `stl_v7/05b_QuickSlide_Bridge_Sled_Pins_A1.stl` | `160.2 x 91.4 x 37.5` | `29.35 cm3` | `~32.8 g` |
+| `stl_v7/07_LiPo_Snap_Vault_v7.stl` | `95.0 x 66.8 x 16.7` | `14.15 cm3` | `~15.8 g` |
+| `stl_v7/08b_Ear_Clips_Pair_A1_A2_v7.stl` | `51.2 x 55.4 x 8.4` | `6.24 cm3` | `~7.0 g` |
+| `stl_v7/09_Biometric_Watch_Print_Both_A1.stl` | `97.3 x 68.0 x 10.8` | `13.14 cm3` | `~14.7 g` |
+| `stl_v7/10_Travel_Pack_12xClips_6xTips_A1.stl` | `111.4 x 60.2 x 16.1` | `16.52 cm3` | `~18.4 g` |
 
 ---
 
 ## Attribution & License
 
-Mechanical CAD, electronics layout, firmware architecture, and documentation in this repository are original hardware work by Gioele Rolando and released under [CC BY-NC-SA 4.0](LICENSE-HARDWARE.md). Third-party OpenBCI Ultracortex Mark IV reference meshes are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original hardware designs (`cad_v7/`, `cad_v6/`, `cad_v4/`) are released under [CC BY-NC-SA 4.0](LICENSE-HARDWARE.md). Software (`software/`) is licensed under GPL-3.0 ([LICENSE](LICENSE)). Third-party Ultracortex Mark IV meshes are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -341,7 +341,7 @@
         </div>
       </div>
       <div class="hero-media">
-        <img src="renders_v6/03_Helmet_v6_Side_Oz_POz_Clearance.png" width="1400" height="980" alt="Assembled NeuroLink BCI v6.0 headset clearing both Oz and POz back Octabolts">
+        <img src="renders_v7/03_Helmet_v7_Side_MinimumBridge.png" width="1400" height="980" alt="Assembled NeuroLink BCI v7.0 headset clearing both Oz and POz back Octabolts">
       </div>
     </div>
   </section>
@@ -350,8 +350,8 @@
   <section id="hardware" class="section">
     <div class="container">
       <div class="sec-head">
-        <h2>Engineered for rigid prints and full rear access.</h2>
-        <p>Revised in v6.0 Structural Pro with armored 2.2 mm walls, a Quick-Slide dovetail bridge clearing Oz and POz, compliant reverse-pinch ear clips, and a curved forearm biometric watch pod.</p>
+        <h2>Engineered for snap-interlock prints and organized wiring.</h2>
+        <p>Revised in v7.0 Snap-Interlock Pro with six walled internal 30 AWG wire channels, flat Faraday aluminum + plastic + double-sided tape floor, a lowered 37.5 mm Quick-Slide bridge, and 12x strut clips + 6x stabilizer tips.</p>
       </div>
 
       <div class="bento-grid">
@@ -361,45 +361,45 @@
             <img src="docs/photos/01_full_octa_active_electrode.jpg" width="472" height="645" alt="Assembled Full Octa active dry electrode in hand">
           </div>
           <div>
-            <h3>Full Octa Active Electrodes &amp; Compliant Ear Clips v6.0</h3>
-            <p>Each scalp site pairs a 6-pin gold Pogo header in 01_Pogo_Eholder_v6_1 with an internal conical spring and friction-fit WCMCU-333 cap. Paired A1/A2 earlobe clips (2.20 mm resting gap) use an Omega bow-spring and 30 AWG Ag-PTFE lacing grooves.</p>
+            <h3>Full Octa Active Electrodes, Stabilizer Tips &amp; Ear Clips v7.0</h3>
+            <p>Active sites pair a 6-pin gold Pogo header with a conical bore spring and WCMCU-333 cap. Four extra Octabolt frame stabilizers mount smooth 10b comfort domes, paired with A1/A2 earlobe clips (2.20 mm resting gap).</p>
           </div>
         </div>
 
         <div class="bento-card span-5">
           <div>
-            <div class="metric-big">86 x 82 mm</div>
-            <div class="mono-meta">v6.0 Armored Bay (~40.1 g A1) + Open-Portal Quick-Slide Bridge (~23.3 g)</div>
+            <div class="metric-big">88 x 84 mm</div>
+            <div class="mono-meta">v7.0 Wire-Channeled Bay (~46.8 g) + Low-Profile 37.5 mm Bridge (~22.1 g)</div>
           </div>
           <div>
-            <h3>Quick-Slide Bridge &amp; Armored Rear Bay</h3>
-            <p>Bolts to Plane 8 with a 48.2 x 40 mm open window around Oz and unobstructed top access above POz. Slide the box + armored LiPo Vault up in 1 second via the bottom latch; solid 1.8 mm floor supports grounded copper-foil shielding and 7 guided 45-deg Dupont pockets.</p>
+            <h3>Tool-Free Snap Nape Stack &amp; Low Bridge</h3>
+            <p>Bolts only at Plane 8 (4x M3) while Sled, LiPo Vault (11.0 mm), and Bay lock together with side cantilever snap-claws and zero hardware screws. Smooth 2.0 mm floor accepts Aluminum Faraday foil toward the ALU GND post.</p>
           </div>
-          <img class="cad-shot" src="renders_v6/04_Helmet_v6_Rear_Assembled_and_Portal.png" width="1400" height="980" alt="Quick-Slide Bridge slid open showing clear Oz and POz portal">
+          <img class="cad-shot" src="renders_v7/04_Helmet_v7_Rear_QuickSlide_Portal.png" width="1400" height="980" alt="Quick-Slide Bridge slid open showing clear Oz and POz portal">
         </div>
 
         <div class="bento-card span-5">
-          <img class="cad-shot" src="renders_v6/06_Biometric_Watch_Bay_v6_Assembly.png" width="1400" height="980" alt="Curved Biometric Watch Bay v6.0 with MAX30102, GSR, NTC, and semi-strap lugs">
+          <img class="cad-shot" src="renders_v7/06_Biometric_Watch_and_Accessories_v7.png" width="1400" height="980" alt="Biometric Watch Bay, Comfort Stabilizer Tip, Strut Clip, and Ear Clips">
           <div>
-            <h3>Wrist Biometric Watch Bay v6.0</h3>
-            <p>A 68 x 41 x 15 mm forearm pod with R=72 mm wrist saddle and 22 mm semi-strap lugs. Houses a MAX30102 PPG optical dome, a thermally isolated 10k NTC skin well, a flush 39 x 16.4 mm Elegoo GSR gold-trace touch window, and a 6-pin BIO Dupont port.</p>
+            <h3>Watch Bay, Strut Clips &amp; Comfort Stabilizers</h3>
+            <p>Curved 68 x 41 mm forearm pod (MAX30102 + 10k NTC + Elegoo GSR gold window + 22 mm lugs) alongside snap-on 4-wire Ultracortex frame clips and Octabolt stabilizer comfort tips.</p>
           </div>
         </div>
 
         <div class="bento-card span-7 tinted">
           <div>
-            <h3>Critical Wiring &amp; Internal 5-PCB Architecture</h3>
+            <h3>3-Layer Shielding, Star Power &amp; Scientific Suite</h3>
             <ul class="rules-list">
-              <li><strong>HC-5509 OUT+ to ESP32 5V:</strong> Always feed ESP32-S3 through 5V (VBUS), never directly to 3V3; HC-5509 USB-C slot is offset +1.5 mm at X=+15.7.</li>
-              <li><strong>CJMCU-1220 CLK &amp; Tolerances:</strong> Bridge CLK to GND on both ADC boards (+2.0 mm open L-corners fit up to 22 x 24 mm PCBs; bare MPU-9250 locks onto two 2.25 mm floor pips).</li>
-              <li><strong>WCMCU-333 1.65 V VREF:</strong> Bridge VIN- to VREF across Pin 2 of all 4 active caps, plus optional grounded copper tape across the solid 1.8 mm bay floor.</li>
+              <li><strong>Aluminum + Plastic + Double-Sided Tape:</strong> Ground Aluminum foil to the dedicated ALU GND corner post, insulate completely with PVC tape, then mount PCBs inside the walled 4.6 mm channels and Central Star Power Bus.</li>
+              <li><strong>Travel Ready &amp; Wet/Saline Pogo Safety:</strong> Lightly touch only the outer 1 mm gold pogo tips on a well-wrung saline cloth; never wear electrodes while connected via non-isolated USB to an AC wall-powered laptop.</li>
+              <li><strong>NeuroLink Pro v7.0 Workstation:</strong> Full Python + WebSockets DSP (68.8 dB 50 Hz notch, 25.6 dB 6-axis IMU NLMS), RTX 3050 CUDA EEGNet, 30s/60s Fixation Calibration, 6 protocols, and EN/IT AI reporting.</li>
             </ul>
           </div>
           <div class="doc-links">
-            <a href="renders_v6/01_Component_Bay_v6_Pro_Internal.png" target="_blank" rel="noopener" class="btn btn-sm">Bay v6.0 Layout PNG</a>
-            <a href="renders_v6/02_QuickSlide_Bridge_Sled_LiPoVault_v6.png" target="_blank" rel="noopener" class="btn btn-sm">Bridge &amp; LiPo Vault PNG</a>
-            <a href="renders_v6/05_Ergo_Ear_Clip_v6_Pair.png" target="_blank" rel="noopener" class="btn btn-sm">Ear Clips A1/A2 PNG</a>
-            <a href="PROGETTO_SCATOLA_NUCA_NEUROLINK.md" target="_blank" rel="noopener" class="btn btn-sm">Italian Build Manual</a>
+            <a href="renders_v7/01_Component_Bay_v7_WireChannels.png" target="_blank" rel="noopener" class="btn btn-sm">Bay v7.0 Wire Channels PNG</a>
+            <a href="renders_v7/02_SnapStack_LowProfile_v7.png" target="_blank" rel="noopener" class="btn btn-sm">Snap Stack v7.0 PNG</a>
+            <a href="renders_v7/05_Travel_Clips_Stabilizers_EarClips.png" target="_blank" rel="noopener" class="btn btn-sm">Travel Print Plate PNG</a>
+            <a href="LISTA_STAMPA_VIAGGIO_E_ASSEMBLAGGIO.md" target="_blank" rel="noopener" class="btn btn-sm">Travel Print Checklist</a>
           </div>
         </div>
       </div>
@@ -541,15 +541,15 @@
         </div>
 
         <div class="spec-card">
-          <h3>Printed Mass (v6.0 Structural Pro)</h3>
-          <div class="spec-val">~113 g Full Modular PLA Set</div>
-          <p>Component Bay Pro (Base+Lid): ~40.1 g. Quick-Slide Bridge + Sled: ~34.8 g. LiPo Safety Vault: ~14.0 g. Compliant Ear Clips A1/A2 pair: ~6.8 g. Biometric Watch Bay: ~14.7 g.</p>
+          <h3>Printed Mass (v7.0 Snap-Interlock)</h3>
+          <div class="spec-val">~151 g Complete Travel Kit</div>
+          <p>Bay Wire Pro: ~46.8 g. Low Bridge + Snap Sled + Pins: ~32.8 g. LiPo Snap Vault: ~15.8 g. Ear Clips A1/A2: ~7.0 g. Biometric Watch: ~14.7 g. Travel Pack (12x Clips + 6x Comfort Tips): ~18.4 g.</p>
         </div>
 
         <div class="spec-card">
-          <h3>Desktop Python Serial Lab</h3>
+          <h3>NeuroLink Pro v7.0 Scientific Suite</h3>
           <img class="lab-shot" src="docs/photos/04_live_eeg_imu_neuro_simulator.jpg" width="1024" height="575" alt="Python Tkinter live EEG and IMU calibration desktop monitor">
-          <p>Run <code>python software/neurolink_live_lab.py</code> for USB serial yaw-drift zeroing, live 10-20 band bars, GSR conductance, and real-time ICA gating.</p>
+          <p>Launch <code>software/LAUNCH_NEUROLINK_PRO.bat</code> for 250 Hz SciPy DSP, RTX 3050 CUDA EEGNet classification, 30s/60s Fixation Baseline Calibration, 6 test protocols, and AC/Thermal safety telemetry.</p>
         </div>
       </div>
     </div>
@@ -604,7 +604,7 @@ const PART_INFO = {
   MPU9250: { title: "MPU-9250 Bare IMU", text: "Desoldered 9-axis sensor aligned on two 2.25->1.75 mm floor pips with 3M foam tape for motion artifact sensing.", code: "I2C 0x68 (GPIO8/9) -> Adaptive Artifact Cancellation" },
   BIO: { title: "Biometric Watch Bay v6.0", text: "Curved R=72 mm forearm watch pod w/ 22 mm semi-strap lugs, MAX30102 optical dome, 10k NTC skin well & 39x16.4 mm GSR gold pad.", code: "6P BIO (15.9 mm @ Y=+1.5) -> ESP32 GPIO1/2 + I2C" },
   SYNC: { title: "Arduino 12 Hz SSVEP", text: "External Arduino Uno R3 visual stimulus trigger synced over GPIO5.", code: "ESP32 GPIO5 -> Right Pocket SYNC (8.3 mm @ Y=-18.5)" },
-  NAPE: { title: "Component Bay v6.0 and Quick-Slide Bridge", text: "86 x 82 x 15.2 mm armored Bay (2.2 mm walls, solid Faraday floor) + Open-Portal Quick-Slide Bridge + LiPo Safety Vault.", code: "4x M3 (30.5, 29.5) | Bridge w=42.0 mm | 0 support overhangs" },
+  NAPE: { title: "Component Bay v7.0 and Snap-Interlock Bridge", text: "88 x 84 x 16.6 mm Wire-Channeled Bay (2.0 mm flat floor for Alu+Plastic+Tape, ALU GND post, 6 internal wire channels) + 37.5 mm Low Bridge + Tool-Free LiPo Snap Vault.", code: "4x M3 on Plane 8 only | Snap-Claws @ +-X=44.0 | Oz/POz Clear" },
 };
 
 let scene, camera, renderer, controls, helmetTilt = new THREE.Group(), rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
@@ -791,27 +791,27 @@ function initStudio3D() {
     const rec = reg(obj, infoKey, ev, isShell);
     if (slides) { rec.baseY = lp[1]; quickSlideParts.push(rec); }
     if (role === "lipo") lipoParts.push(rec);
-    if (role === "bay") { rec.zOn = lp[2]; rec.zOff = lp[2] - 12.2; bayParts.push(rec); }
+    if (role === "bay") { rec.zOn = lp[2]; rec.zOff = lp[2] - 11.0; bayParts.push(rec); }
     return rec;
   }
 
   const gBridge = stlGeo("bridge_v6"); gBridge.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gBridge, stdMat(0xf59e0b, 0.14, 0.44)), "NAPE", [0, 0, 42.0], [0, 0, 14], null, true, false);
+  addNape(new THREE.Mesh(gBridge, stdMat(0xf59e0b, 0.14, 0.44)), "NAPE", [0, 0, 37.5], [0, 0, 12], null, true, false);
   const gSled = stlGeo("sled_v6"); gSled.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gSled, stdMat(0x10b981, 0.12, 0.46)), "NAPE", [0, 0, 45.2], [0, 0, 34], null, true, true);
-  addNape(new THREE.Mesh(stlGeo("lipo_vault_v6"), stdMat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "NAPE", [0, 0, 45.2], [0, 0, 50], "lipo", true, true);
-  addNape(boxMesh(48, 34, 8.4, 0x94a3b8), "NAPE", [0, 0, 51.2], [0, 0, 56], "lipo", false, true);
+  addNape(new THREE.Mesh(gSled, stdMat(0x10b981, 0.12, 0.46)), "NAPE", [0, 0, 40.3], [0, 0, 32], null, true, true);
+  addNape(new THREE.Mesh(stlGeo("lipo_vault_v6"), stdMat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "NAPE", [0, 0, 40.3], [0, 0, 48], "lipo", true, true);
+  addNape(boxMesh(48, 34, 7.2, 0x94a3b8), "NAPE", [0, 0, 45.7], [0, 0, 54], "lipo", false, true);
 
-  const zBay = 57.4, zPcb = zBay + 2.3;
+  const zBay = 51.3, zPcb = zBay + 3.2;
   addNape(new THREE.Mesh(stlGeo("bay_v6_base"), stdMat(0x334155, 0.12, 0.48)), "NAPE", [0, 0, zBay], [0, 0, 74], "bay", true, true);
-  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH1", [-12.6, 25.2, zPcb], [-10, 10, 108], "bay", false, true);
-  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH3", [ 12.6, 25.2, zPcb], [ 10, 10, 108], "bay", false, true);
-  addNape(pcbGroup(26, 15, 1.6, 0x1d4ed8, null), "MPU9250", [0, 0.6, zPcb], [0, 0, 112], "bay", false, true);
-  addNape(pcbGroup(18, 23.5, 1.6, 0x0f172a, 0.0), "NAPE", [-15.0, -26.6, zPcb], [-10, -10, 110], "bay", false, true);
-  addNape(pcbGroup(20, 27, 1.6, 0x9a3412, 1.5),   "NAPE", [ 14.2, -24.8, zPcb], [ 10, -10, 110], "bay", false, true);
+  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH1", [-14.2, 26.8, zPcb], [-10, 10, 108], "bay", false, true);
+  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH3", [ 14.2, 26.8, zPcb], [ 10, 10, 108], "bay", false, true);
+  addNape(pcbGroup(26, 15, 1.6, 0x1d4ed8, null), "MPU9250", [0, 3.0, zPcb], [0, 0, 112], "bay", false, true);
+  addNape(pcbGroup(18, 23.5, 1.6, 0x0f172a, 0.0), "NAPE", [-18.0, -26.8, zPcb], [-10, -10, 110], "bay", false, true);
+  addNape(pcbGroup(20, 27, 1.6, 0x9a3412, 1.5),   "NAPE", [ 17.5, -25.5, zPcb], [ 10, -10, 110], "bay", false, true);
 
   const gBayLid = stlGeo("bay_v6_lid"); gBayLid.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gBayLid, stdMat(0x0284c7, 0.1, 0.44, true, 0.80)), "NAPE", [0, 0, zBay + 15.2], [0, 0, 136], "bay", true, true);
+  addNape(new THREE.Mesh(gBayLid, stdMat(0x0284c7, 0.1, 0.44, true, 0.80)), "NAPE", [0, 0, zBay + 16.6], [0, 0, 136], "bay", true, true);
 
   // Cables and Pulses
   const rCols = { CH1: 0xec4899, CH2: 0x0ea5e9, CH3: 0x10b981, CH4: 0xf59e0b, EAR_A1: 0x94a3b8, EAR_A2: 0x64748b, BIO: 0x14b8a6, SYNC: 0x6366f1 };

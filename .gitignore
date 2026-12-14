@@ -7,6 +7,10 @@ __pycache__/
 *.py[cod]
 *.log
 
+# Recorded BCI session data (local privacy)
+software/neurolink_pro/recordings/*.csv
+software/neurolink_pro/recordings/*.json
+
 # Legacy / unorganized root drafts & raw exports (kept locally on disk only)
 stl/
 stl_nape_box/

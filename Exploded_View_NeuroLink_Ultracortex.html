@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuroLink BCI v6.0 Structural Pro - Full 3D CAD Workbench</title>
+<title>NeuroLink BCI v7.0 Snap-Interlock Pro - Full 3D CAD Workbench</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -156,16 +156,16 @@
 </head>
 <body>
 <div id="loading">
-  <div style="font-size:18px;font-weight:800;color:#10b981;">Loading NeuroLink BCI v6.0 Workbench...</div>
-  <div style="font-size:12px;color:#98a2b3;">STL v6.0 (Bay Pro, Quick-Slide Bridge, LiPo Vault, Ear Clips, Biometric Watch) &amp; Ultracortex M4</div>
+  <div style="font-size:18px;font-weight:800;color:#10b981;">Loading NeuroLink BCI v7.0 Workbench...</div>
+  <div style="font-size:12px;color:#98a2b3;">STL v7.0 (Wire-Channeled Bay, Low-Profile Snap Stack, Comfort Stabilizers, Watch Bay) &amp; Ultracortex M4</div>
 </div>
 
 <div class="app">
   <header>
     <div class="brand">
       <a href="index.html" class="btn">Project Overview</a>
-      <span class="badge">NEUROLINK v6.0</span>
-      <h1>3D Workbench: Quick-Slide Bridge, Bay Pro, Biometric Watch &amp; Ear Clips</h1>
+      <span class="badge">NEUROLINK v7.0</span>
+      <h1>3D Workbench: Low-Profile Snap Bridge, Wire Bay, Stabilizers &amp; Watch</h1>
     </div>
     <div class="toolbar">
       <div class="slider-pill">
@@ -188,7 +188,7 @@
         <button class="btn active" onclick="setCam('full', this)">Casco Completo</button>
         <button class="btn" onclick="setCam('cables', this)">Cable Management</button>
         <button class="btn" onclick="setCam('nape', this)">Quick-Slide Bridge</button>
-        <button class="btn" onclick="setCam('inside', this)">Interno Bay v6.0</button>
+        <button class="btn" onclick="setCam('inside', this)">Interno Bay v7.0</button>
         <button class="btn" onclick="setCam('electrode', this)">Focus Elettrodo</button>
         <button class="btn" onclick="setCam('bio', this)">Biometric Watch &amp; Ear Clips</button>
       </div>
@@ -292,35 +292,36 @@
 
       <!-- TAB 4: WEIGHTS, SPECIFICATIONS & BOM -->
       <div id="tab-specs" class="tab-pane">
-        <div class="sec-h">Architettura Meccanica &amp; Elettrica v6.0</div>
+        <div class="sec-h">Architettura Meccanica &amp; Elettrica v7.0</div>
         <div class="card">
           <table class="pin-table">
-            <tr><th>Modulo / Componente</th><th>Specifica Misurata v6.0</th></tr>
+            <tr><th>Modulo / Componente</th><th>Specifica Misurata v7.0</th></tr>
             <tr><td>Pre-Amp @ 0 cm</td><td>4x <b>WCMCU-333 (INA333)</b> @ <b>3.3V</b> / VIN- &harr; VREF</td></tr>
-            <tr><td>ADC 24-bit SPI</td><td>2x <b>CJMCU-1220</b> (20x22 mm, tol +2.0 mm) / <b>CLK &rarr; GND</b></td></tr>
-            <tr><td>IMU Nuca Bare</td><td><b>MPU-9250/6500</b> (26x15 mm, 2x pioli Ø2.25) / I2C 0x68</td></tr>
-            <tr><td>MCU &amp; Charger</td><td><b>ESP32-S3</b> (-15.0, -26.6) + <b>HC-5509</b> (+14.2, -24.8, USB +1.5)</td></tr>
-            <tr><td>Bridge Rear Mount</td><td>Portal <b>48.2 x 40 mm</b> @ w=42.0 mm (libera <b>Oz &amp; POz</b>!)</td></tr>
-            <tr><td>Biometric Watch</td><td>Curvo R=72mm: <b>MAX30102 + GSR + NTC</b> + lug 22mm semi-strap</td></tr>
-            <tr><td>Ear Clips A1/A2</td><td>Complianti reverse-pinch, gap <b>2.2 mm</b> + passaggi 30AWG Ag</td></tr>
+            <tr><td>ADC 24-bit SPI</td><td>2x <b>CJMCU-1220</b> (-14.2 / +14.2, +26.8) / <b>CLK &rarr; GND</b></td></tr>
+            <tr><td>IMU Nuca Dual</td><td><b>MPU-9250</b> (26x15) o <b>GY-521</b> (21x16) @ [0.0, 3.0] I2C 0x68</td></tr>
+            <tr><td>MCU &amp; Charger</td><td><b>ESP32-S3</b> (-18.0, -26.8) + <b>HC-5509</b> (+17.5, -25.5, USB +1.5)</td></tr>
+            <tr><td>Bridge Low-Profile</td><td>Portal <b>48.2 x 40 mm</b> @ <b>bridge_h = 37.5 mm</b> (libera <b>Oz &amp; POz</b>!)</td></tr>
+            <tr><td>Incastro Nuca</td><td>Zero viti tra Sled/LiPo/Bay: 4 artigli a scatto su +-X=44.0</td></tr>
+            <tr><td>Clip &amp; Stabilizer</td><td><b>10a Strut Clip</b> + <b>10b Comfort Tip</b> x4 su Octabolt extra</td></tr>
           </table>
         </div>
-        <div class="sec-h">Pesi Reali STL v6.0 (stl_v6/, PLA Bambu A1)</div>
+        <div class="sec-h">Pesi Reali STL v7.0 (stl_v7/, PLA Bambu A1)</div>
         <div class="card">
           <table class="pin-table">
-            <tr><th>File STL (stl_v6/)</th><th>Volume</th><th>Peso Solido / A1</th></tr>
-            <tr><td><b>04a_Component_Bay_v6_Base</b></td><td>22.95 cm3</td><td>28.5 g (~25.6 g A1)</td></tr>
-            <tr><td><b>04b_Component_Bay_v6_Lid</b></td><td>12.98 cm3</td><td>16.1 g (~14.5 g A1)</td></tr>
-            <tr><td><b>05_QuickSlide_Bridge_Mount_v6</b></td><td>20.89 cm3</td><td>25.9 g (~23.3 g A1)</td></tr>
-            <tr><td><b>06_QuickSlide_Sled_Plate_v6</b></td><td>10.34 cm3</td><td>12.8 g (~11.5 g A1)</td></tr>
-            <tr><td><b>07_LiPo_Safety_Vault_v6</b></td><td>12.52 cm3</td><td>15.5 g (~14.0 g A1)</td></tr>
-            <tr><td><b>08b_Ear_Clips_Pair_A1_A2</b> (2x)</td><td>6.07 cm3</td><td>7.5 g (~6.8 g A1)</td></tr>
-            <tr><td><b>09_Biometric_Watch_Both</b> (Base+Bezel)</td><td>13.14 cm3</td><td>16.3 g (~14.7 g A1)</td></tr>
+            <tr><th>File STL (stl_v7/)</th><th>Volume</th><th>Peso A1 Stimato</th></tr>
+            <tr><td><b>04a_Component_Bay_v7_Base</b></td><td>28.29 cm3</td><td>~31.6 g A1</td></tr>
+            <tr><td><b>04b_Component_Bay_v7_Lid</b></td><td>13.61 cm3</td><td>~15.2 g A1</td></tr>
+            <tr><td><b>05_QuickSlide_Bridge_LowProfile</b></td><td>19.80 cm3</td><td>~22.1 g A1</td></tr>
+            <tr><td><b>06_Universal_Snap_Sled_v7</b></td><td>9.26 cm3</td><td>~10.3 g A1</td></tr>
+            <tr><td><b>07_LiPo_Snap_Vault_v7</b></td><td>14.15 cm3</td><td>~15.8 g A1</td></tr>
+            <tr><td><b>08b_Ear_Clips_Pair_A1_A2_v7</b></td><td>6.24 cm3</td><td>~7.0 g A1</td></tr>
+            <tr><td><b>09_Biometric_Watch_Both</b></td><td>13.14 cm3</td><td>~14.7 g A1</td></tr>
+            <tr><td><b>10_Travel_Pack_12xClips_6xTips</b></td><td>16.52 cm3</td><td>~18.4 g A1</td></tr>
           </table>
         </div>
-        <div class="sec-h">Viteria Standard M3</div>
+        <div class="sec-h">Fissaggio &amp; Schermatura</div>
         <div class="card">
-          4x viti M3 su Plane 8 (accesso cacciavite dritto nel Bridge) + 4x viti M3 negli angoli <code>(±30.5, ±29.5)</code> tra Sled (dadi incassati), LiPo Safety Vault e Base 04a. Zero viti su PCB o coperchio.
+          Solo 4x viti M3 su Plane 8 per il Bridge; Sled, LiPo Vault e Bay v7.0 scattano a pressione tool-free. Pavimento liscio 2.0 mm per Nastro Alluminio (verso ALU GND) + Nastro Plastica + Biadesivo PCB.
         </div>
       </div>
     </aside>
@@ -612,49 +613,49 @@ function init3D() {
     const entry = regPart(obj, infoKey, ev, grp);
     if (slides) { entry._baseY = lp[1]; quickSlideParts.push(entry); }
     if (category === "lipo") lipoGroupParts.push(entry);
-    if (category === "bay") { entry._zLipoOn = lp[2]; entry._zLipoOff = lp[2] - 12.2; bayMoveParts.push(entry); }
+    if (category === "bay") { entry._zLipoOn = lp[2]; entry._zLipoOff = lp[2] - 11.0; bayMoveParts.push(entry); }
     return entry;
   };
 
-  // A. 05_QuickSlide_Bridge_Mount_v6 (permanent on Plane 8, w=0..42.0, DOES NOT SLIDE)
+  // A. 05_QuickSlide_Bridge_LowProfile_v7 (permanent on Plane 8, w=0..37.5, DOES NOT SLIDE)
   const geoBridge = buildGeo("bridge_v6"); geoBridge.rotateY(Math.PI);
-  addNape(new THREE.Mesh(geoBridge, mat(0xf59e0b, 0.14, 0.44)), "shells", "NAPE", [0, 0, 42.0], [0, 0, 14], null, false);
+  addNape(new THREE.Mesh(geoBridge, mat(0xf59e0b, 0.14, 0.44)), "shells", "NAPE", [0, 0, 37.5], [0, 0, 12], null, false);
 
-  // B. 06_QuickSlide_Sled_Plate_v6 (w=42.0..45.2, slides off vertically!)
+  // B. 06_Universal_Snap_Sled_v7 (w=37.5..40.3, slides off vertically!)
   const geoSled = buildGeo("sled_v6"); geoSled.rotateY(Math.PI);
-  addNape(new THREE.Mesh(geoSled, mat(0x10b981, 0.12, 0.46)), "shells", "NAPE", [0, 0, 45.2], [0, 0, 34], null, true);
+  addNape(new THREE.Mesh(geoSled, mat(0x10b981, 0.12, 0.46)), "shells", "NAPE", [0, 0, 40.3], [0, 0, 32], null, true);
 
-  // C. 07_LiPo_Safety_Vault_v6 (w=45.2..57.4, slides with Sled!)
-  addNape(new THREE.Mesh(buildGeo("lipo_vault_v6"), mat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "shells", "NAPE", [0, 0, 45.2], [0, 0, 50], "lipo", true);
-  addNape(makeBox(48, 34, 8.4, 0x94a3b8, 0.2, 0.4), "pcbs", "NAPE", [0, 0, 51.2], [0, 0, 56], "lipo", true);
-  addNape(makeBox(6, 8, 2.5, 0xeab308, 0.25, 0.35), "pcbs", "NAPE", [-19, 14, 49.0], [-8, 8, 60], "lipo", true);
-  addNape(makeBox(4.2, 8, 5.0, 0x18181b, 0.2, 0.45), "pcbs", "NAPE", [29.6, 0, 51.2], [10, 0, 58], "lipo", true);
+  // C. 07_LiPo_Snap_Vault_v7 (w=40.3..51.3, clicks directly onto Bay!)
+  addNape(new THREE.Mesh(buildGeo("lipo_vault_v6"), mat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "shells", "NAPE", [0, 0, 40.3], [0, 0, 48], "lipo", true);
+  addNape(makeBox(48, 34, 7.2, 0x94a3b8, 0.2, 0.4), "pcbs", "NAPE", [0, 0, 45.7], [0, 0, 54], "lipo", true);
+  addNape(makeBox(6, 8, 2.5, 0xeab308, 0.25, 0.35), "pcbs", "NAPE", [-19, 14, 44.0], [-8, 8, 58], "lipo", true);
+  addNape(makeBox(4.2, 8, 5.0, 0x18181b, 0.2, 0.45), "pcbs", "NAPE", [29.6, 0, 46.0], [10, 0, 56], "lipo", true);
 
-  // D. Component Bay v6.0 Pro Base (w=57.4..70.8) + 5 PCBs + 100uF + 7 Duponts + Armored Lid
-  const zBay = 57.4;
+  // D. Component Bay v7.0 Wire-Pro Base (w=51.3..66.1) + 5 PCBs + 100uF + 7 Duponts + Armored Lid
+  const zBay = 51.3;
   addNape(new THREE.Mesh(buildGeo("bay_v6_base"), mat(0x334155, 0.12, 0.48)), "shells", "NAPE", [0, 0, zBay], [0, 0, 74], "bay", true);
 
-  const zPcb = zBay + 2.3;
-  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH1",     [-12.6,  25.2, zPcb], [-10, +10, 108], "bay", true);
-  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH3",     [ 12.6,  25.2, zPcb], [+10, +10, 108], "bay", true);
-  addNape(makePCB(26.0, 15.0, 1.6, 0x1d4ed8, null), "pcbs", "MPU9250", [  0.0,   0.6, zPcb], [  0,   0, 112], "bay", true);
-  addNape(makePCB(18.0, 23.5, 1.6, 0x0f172a, 0.0),  "pcbs", "NAPE",    [-15.0, -26.6, zPcb], [-10, -10, 110], "bay", true);
-  addNape(makePCB(20.0, 27.0, 1.6, 0x9a3412, 1.5),  "pcbs", "NAPE",    [ 14.2, -24.8, zPcb], [+10, -10, 110], "bay", true);
+  const zPcb = zBay + 3.2;
+  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH1",     [-14.2,  26.8, zPcb], [-10, +10, 108], "bay", true);
+  addNape(makePCB(20.0, 22.0, 1.6, 0x059669, null), "pcbs", "CH3",     [ 14.2,  26.8, zPcb], [+10, +10, 108], "bay", true);
+  addNape(makePCB(26.0, 15.0, 1.6, 0x1d4ed8, null), "pcbs", "MPU9250", [  0.0,   3.0, zPcb], [  0,   0, 112], "bay", true);
+  addNape(makePCB(18.0, 23.5, 1.6, 0x0f172a, 0.0),  "pcbs", "NAPE",    [-18.0, -26.8, zPcb], [-10, -10, 110], "bay", true);
+  addNape(makePCB(20.0, 27.0, 1.6, 0x9a3412, 1.5),  "pcbs", "NAPE",    [ 17.5, -25.5, zPcb], [+10, -10, 110], "bay", true);
   const capC = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.15, 11.0, 16), mat(0x3b82f6, 0.2, 0.35));
-  addNape(capC, "pcbs", "NAPE", [-0.8, -26.5, zPcb + 3.2], [0, -6, 114], "bay", true);
+  addNape(capC, "pcbs", "NAPE", [-0.8, -29.2, zPcb + 3.2], [0, -6, 114], "bay", true);
 
-  // 7 Drop-in Dupont Connectors @ Z = zBay + 11.3
+  // 7 Drop-in Dupont Connectors @ Z = zBay + 12.5
   [[20.1, 0xf472b6, "CH1"], [6.7, 0x38bdf8, "CH2"], [-6.7, 0x4ade80, "CH3"], [-20.1, 0xfacc15, "CH4"]].forEach(([py, col, k]) => {
-    addNape(makeBox(13.5, 10.0, 2.7, col, 0.12, 0.45), "cables", k, [-36.2, py, zBay + 11.3], [-28, 0, 84], "bay", true);
+    addNape(makeBox(13.5, 10.0, 2.7, col, 0.12, 0.45), "cables", k, [-37.2, py, zBay + 12.5], [-28, 0, 84], "bay", true);
   });
-  addNape(makeBox(13.5,  5.6, 2.7, 0xec4899, 0.12, 0.45), "cables", "EAR",  [36.2,  20.0, zBay + 11.3], [28, 0, 84], "bay", true);
-  addNape(makeBox(13.5, 15.6, 2.7, 0x10b981, 0.12, 0.45), "cables", "BIO",  [36.2,   1.5, zBay + 11.3], [28, 0, 84], "bay", true);
-  addNape(makeBox(13.5,  8.1, 2.7, 0x6366f1, 0.12, 0.45), "cables", "SYNC", [36.2, -18.5, zBay + 11.3], [28, 0, 84], "bay", true);
+  addNape(makeBox(13.5,  5.6, 2.7, 0xec4899, 0.12, 0.45), "cables", "EAR",  [37.2,  20.0, zBay + 12.5], [28, 0, 84], "bay", true);
+  addNape(makeBox(13.5, 15.6, 2.7, 0x10b981, 0.12, 0.45), "cables", "BIO",  [37.2,   1.5, zBay + 12.5], [28, 0, 84], "bay", true);
+  addNape(makeBox(13.5,  8.1, 2.7, 0x6366f1, 0.12, 0.45), "cables", "SYNC", [37.2, -18.5, zBay + 12.5], [28, 0, 84], "bay", true);
 
   // Armored Lid 04b (flipped rotY=PI)
   const geoLid = buildGeo("bay_v6_lid"); geoLid.rotateY(Math.PI);
-  const lidEntry = addNape(new THREE.Mesh(geoLid, mat(0x0284c7, 0.1, 0.42, true, 0.85)), "shells", "NAPE", [0, 0, zBay + 15.2], [0, 0, 136], "bay", true);
-  tagAnchors.push({ obj: lidEntry.obj, text: "Component Bay v6.0 + Quick-Slide", key: "NAPE", col: "#38bdf8" });
+  const lidEntry = addNape(new THREE.Mesh(geoLid, mat(0x0284c7, 0.1, 0.42, true, 0.85)), "shells", "NAPE", [0, 0, zBay + 16.6], [0, 0, 136], "bay", true);
+  tagAnchors.push({ obj: lidEntry.obj, text: "Component Bay v7.0 + Snap Stack", key: "NAPE", col: "#38bdf8" });
 
   // 5. 3D CABLE MANAGEMENT + PULSES + STRUT CLIPS
   const rData = window.NEUROLINK_CABLES;

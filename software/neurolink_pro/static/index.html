@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroLink Pro v7.0 - Scientific Multimodal BCI Workbench</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-title">NeuroLink Pro <span class="badge">v7.0</span></div>
+      <div id="connStatus" class="status-pill status-sim" data-i18n="statusSim">Simulator 250 Hz</div>
+      <div id="isolationPill" class="status-pill status-ok">Isolation OK</div>
+    </div>
+
+    <div class="toolbar-controls">
+      <div class="ctrl-group">
+        <select id="portSelect" title="COM Port"></select>
+        <button id="btnScan" class="btn btn-sec" data-i18n="scan">Scan</button>
+        <button id="btnConnect" class="btn btn-pri" data-i18n="connect">Connect</button>
+      </div>
+
+      <div class="ctrl-group">
+        <select id="mountSelect" title="IMU Orientation">
+          <option value="Nuca Bay v7 (Verticale)">IMU: Nape Bay v7</option>
+          <option value="In Cima (Cz Capovolto)">IMU: Cz Inverted</option>
+          <option value="In Cima (Cz Dritto)">IMU: Cz Upright</option>
+        </select>
+        <select id="presetSelect" title="Simulator State">
+          <option value="rest_open">Sim: Rest Eyes Open</option>
+          <option value="eyes_closed">Sim: Eyes Closed Alpha</option>
+          <option value="mental_stress">Sim: Cognitive Stress</option>
+          <option value="motor_right">Sim: Right-Hand Motor C3</option>
+          <option value="ssvep_12hz">Sim: SSVEP 12.0 Hz</option>
+          <option value="ssvep_10hz">Sim: SSVEP 10.0 Hz</option>
+          <option value="ssvep_15hz">Sim: SSVEP 15.0 Hz</option>
+          <option value="head_motion">Sim: Octabolt Motion Artifact</option>
+          <option value="eye_blink_emg">Sim: Eye Blink + Jaw EMG</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <button id="btnCal30" class="btn btn-acc" data-i18n="cal30">Baseline 30s</button>
+        <button id="btnCal60" class="btn btn-acc" data-i18n="cal60">Baseline 60s</button>
+        <button id="btnRecord" class="btn btn-sec" data-i18n="recStart">Record CSV</button>
+      </div>
+
+      <div class="ctrl-group">
+        <button id="btnLang" class="btn btn-sec">IT / EN</button>
+        <button id="btnTheme" class="btn btn-sec" data-i18n="themeBtn">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="safetyBanner" class="safety-banner hidden"></div>
+
+  <main class="dashboard">
+    <section class="col-main">
+      <!-- 1. 4-Channel Real-Time Oscilloscope -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="oscTitle">4-Channel EEG Stream (Fp1, Fp2, C3, Oz)</h2>
+            <p class="sub" id="filterSummary">BP 1.0 - 45 Hz | Notch 50 Hz | MPU-9250 NLMS ON</p>
+          </div>
+          <div class="head-actions">
+            <label class="toggle-inline">
+              <input type="checkbox" id="chkRawOverlay" checked />
+              <span data-i18n="rawOverlay">Raw Overlay</span>
+            </label>
+            <span id="baselineBadge" class="mini-badge" data-i18n="notCalibrated">Baseline: Uncalibrated</span>
+          </div>
+        </div>
+        <canvas id="eegCanvas" width="960" height="390"></canvas>
+        <div id="qualityGrid" class="quality-grid"></div>
+      </article>
+
+      <!-- 2. Spectral + Biometrics + Attitude Row -->
+      <div class="mid-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="psdTitle">Welch Power Spectrum (0.5 - 60 Hz)</h2>
+            <span id="nlmsBadge" class="mini-badge">NLMS: 0.0 dB</span>
+          </div>
+          <canvas id="psdCanvas" width="520" height="230"></canvas>
+          <div class="metric-strip" id="corticalMetrics"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="imuTopoTitle">Helmet IMU & 10-20 Map</h2>
+            <span id="motionBadge" class="mini-badge">0.02 g</span>
+          </div>
+          <div class="topo-imu-wrap">
+            <canvas id="imuCanvas" width="220" height="200"></canvas>
+            <canvas id="topoCanvas" width="220" height="200"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. Watch Bay Biometrics + PPG -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-i18n="bioTitle">Biometric Watch Bay (MAX30102 + GSR + 10k NTC)</h2>
+          <span class="sub" id="ssvepReadout">SSVEP CCA Target: -- Hz</span>
+        </div>
+        <div class="bio-wrap">
+          <canvas id="ppgCanvas" width="520" height="110"></canvas>
+          <div id="bioStats" class="bio-stats"></div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="col-side">
+      <!-- 4. RTX 3050 CUDA Neural Decoder -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-i18n="aiTitle">CUDA Neural State Classifier</h2>
+          <span id="cudaDeviceBadge" class="mini-badge">GPU: Checking...</span>
+        </div>
+        <div id="aiTopState" class="ai-top">--</div>
+        <div id="aiProbBars" class="prob-list"></div>
+      </article>
+
+      <!-- 5. DSP Filter Bank -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-i18n="dspTitle">DSP & NLMS Filter Bank</h2>
+        </div>
+        <div class="filter-grid">
+          <label><span data-i18n="hpLbl">High-Pass</span>
+            <select id="selHp">
+              <option value="0.5">0.5 Hz</option>
+              <option value="1.0" selected>1.0 Hz</option>
+              <option value="1.5">1.5 Hz</option>
+              <option value="4.0">4.0 Hz (Motion Safe)</option>
+            </select>
+          </label>
+          <label><span data-i18n="lpLbl">Low-Pass</span>
+            <select id="selLp">
+              <option value="40.0">40.0 Hz</option>
+              <option value="45.0" selected>45.0 Hz</option>
+              <option value="70.0">70.0 Hz</option>
+              <option value="100.0">100.0 Hz</option>
+            </select>
+          </label>
+          <label><span data-i18n="notchLbl">Notch</span>
+            <select id="selNotch">
+              <option value="50.0" selected>50 Hz (EU)</option>
+              <option value="60.0">60 Hz (US)</option>
+              <option value="0.0">OFF</option>
+            </select>
+          </label>
+          <label class="toggle-box">
+            <input type="checkbox" id="chkNlms" checked />
+            <span data-i18n="nlmsLbl">MPU-9250 NLMS Canceller</span>
+          </label>
+        </div>
+      </article>
+
+      <!-- 6. Automated Neuroscience Test Protocols -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-i18n="protoTitle">Scientific Test Protocols</h2>
+        </div>
+        <div id="protoList" class="proto-list"></div>
+        <div id="lastResultBox" class="result-box hidden"></div>
+      </article>
+
+      <!-- 7. AI Diagnostic Report -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-i18n="reportTitle">AI Scientific Session Analyst</h2>
+          <button id="btnGenReport" class="btn btn-pri btn-sm" data-i18n="genReport">Analyze Now</button>
+        </div>
+        <div class="groq-row">
+          <input type="password" id="groqKeyInput" placeholder="Optional Groq API Key (gsk_...)" />
+        </div>
+        <pre id="aiReportOut" class="report-out" data-i18n="reportPlaceholder">Click Analyze Now for offline biophysical or Groq Llama-3.3-70B interpretation.</pre>
+      </article>
+
+      <!-- 8. Hardware Safety & Compute Telemetry -->
+      <article class="card">
+        <div class="card-head">
+          <h2 data-i18n="sysTitle">System Telemetry & Thermal Safety</h2>
+        </div>
+        <div id="sysTelemetry" class="sys-grid"></div>
+      </article>
+    </aside>
+  </main>
+
+  <!-- Full-Attention Guided Calibration / Stimulus Overlay -->
+  <div id="stimulusModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div id="modalTitle" class="modal-title">Baseline Calibration</div>
+        <button id="btnCancelModal" class="btn btn-sec" data-i18n="cancel">Cancel</button>
+      </div>
+      <div id="modalInstruction" class="modal-instruction">Look at the fixation cross.</div>
+      <div id="stimulusStage" class="stimulus-stage">
+        <div id="fixationCross" class="fixation-cross">+</div>
+        <div id="stroopWord" class="stroop-word hidden">RED</div>
+        <div id="ssvepBox" class="ssvep-box hidden">12.0 Hz</div>
+      </div>
+      <div class="modal-foot">
+        <div class="prog-track"><div id="modalProgress" class="prog-fill"></div></div>
+        <div class="modal-meta">
+          <span id="modalTimer">30.0 s</span>
+          <span id="modalStillness">Head IMU: 0.02 g (OK)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
