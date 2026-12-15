@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuroLink BCI v7.0 Snap-Interlock Pro - Full 3D CAD Workbench</title>
+<title>NeuroLink BCI v8.0 NeuroBand &amp; Comfort Ear Clip - Full 3D CAD Workbench</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -156,22 +156,23 @@
 </head>
 <body>
 <div id="loading">
-  <div style="font-size:18px;font-weight:800;color:#10b981;">Loading NeuroLink BCI v7.0 Workbench...</div>
-  <div style="font-size:12px;color:#98a2b3;">STL v7.0 (Wire-Channeled Bay, Low-Profile Snap Stack, Comfort Stabilizers, Watch Bay) &amp; Ultracortex M4</div>
+  <div style="font-size:18px;font-weight:800;color:#10b981;">Loading NeuroLink BCI v8.0 Workbench...</div>
+  <div style="font-size:12px;color:#98a2b3;">STL v8.0 (NeuroBand PPG/NTC, Clinical Ear Clips, Wire-Pro Bay, 3D Head &amp; Wrist Mannequins)</div>
 </div>
 
 <div class="app">
   <header>
     <div class="brand">
       <a href="index.html" class="btn">Project Overview</a>
-      <span class="badge">NEUROLINK v7.0</span>
-      <h1>3D Workbench: Low-Profile Snap Bridge, Wire Bay, Stabilizers &amp; Watch</h1>
+      <span class="badge">NEUROLINK v8.0</span>
+      <h1>3D Workbench: Low-Profile Snap Bridge, NeuroBand v8 &amp; Comfort Ear Clips</h1>
     </div>
     <div class="toolbar">
       <div class="slider-pill">
         <label for="explodeRange">Esplosione: <span id="explodeVal">0%</span></label>
         <input id="explodeRange" type="range" min="0" max="100" value="0" style="width:118px;">
       </div>
+      <button class="btn active" id="btnHead">3D Head &amp; Wrist: ON</button>
       <button class="btn" id="btnQuickSlide">Quick-Slide: Locked</button>
       <button class="btn" id="btnAnim">Auto Explode</button>
       <button class="btn amber active" id="btnLipo">LiPo Safety Vault: ON</button>
@@ -188,9 +189,9 @@
         <button class="btn active" onclick="setCam('full', this)">Casco Completo</button>
         <button class="btn" onclick="setCam('cables', this)">Cable Management</button>
         <button class="btn" onclick="setCam('nape', this)">Quick-Slide Bridge</button>
-        <button class="btn" onclick="setCam('inside', this)">Interno Bay v7.0</button>
+        <button class="btn" onclick="setCam('inside', this)">Interno Bay v8.0</button>
         <button class="btn" onclick="setCam('electrode', this)">Focus Elettrodo</button>
-        <button class="btn" onclick="setCam('bio', this)">Biometric Watch &amp; Ear Clips</button>
+        <button class="btn" onclick="setCam('bio', this)">NeuroBand v8 &amp; Ear Clips</button>
       </div>
       <div id="labelsLayer"></div>
       <div class="legend-pill">
@@ -252,13 +253,14 @@
 
         <div class="sec-h">Visibilità Livelli 3D</div>
         <div class="card">
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('mannequin', this.checked)"><span class="sw" style="background:#64748b"></span>Manichino 3D Testa &amp; Polso</label></div>
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('brain', this.checked)"><span class="sw" style="background:#f472b6"></span>Corteccia 3D &amp; Hotspot Onde</label></div>
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('helmet', this.checked)"><span class="sw" style="background:#cbd5e1"></span>Casco Ultracortex Mark IV (M)</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('electrodes', this.checked)"><span class="sw" style="background:#10b981"></span>Elettrodi Attivi + Ear Clips v6.0</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('electrodes', this.checked)"><span class="sw" style="background:#10b981"></span>Elettrodi Attivi + Ear Clips v8.0</label></div>
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('cables', this.checked)"><span class="sw" style="background:#f97316"></span>Cable Management + Clip Strut</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('shells', this.checked)"><span class="sw" style="background:#0284c7"></span>Bridge + Sled + LiPo Vault + Bay v6.0</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('shells', this.checked)"><span class="sw" style="background:#0284c7"></span>Bridge + Sled + LiPo Vault + Bay v8.0</label></div>
           <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('pcbs', this.checked)"><span class="sw" style="background:#22c55e"></span>5x PCB Reali + 100µF + 7x Dupont</label></div>
-          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('peripherals', this.checked)"><span class="sw" style="background:#a855f7"></span>Biometric Watch Bay + Arduino SSVEP</label></div>
+          <div class="layer-row"><label><input type="checkbox" checked onchange="setVis('peripherals', this.checked)"><span class="sw" style="background:#a855f7"></span>NeuroBand v8.0 + Arduino SSVEP</label></div>
         </div>
 
         <div class="sec-h">Sezione Orizzontale 3D</div>
@@ -305,23 +307,23 @@
             <tr><td>Clip &amp; Stabilizer</td><td><b>10a Strut Clip</b> + <b>10b Comfort Tip</b> x4 su Octabolt extra</td></tr>
           </table>
         </div>
-        <div class="sec-h">Pesi Reali STL v7.0 (stl_v7/, PLA Bambu A1)</div>
+        <div class="sec-h">Pesi Reali STL v8.0 (stl_v8/, PLA Bambu A1)</div>
         <div class="card">
           <table class="pin-table">
-            <tr><th>File STL (stl_v7/)</th><th>Volume</th><th>Peso A1 Stimato</th></tr>
-            <tr><td><b>04a_Component_Bay_v7_Base</b></td><td>28.29 cm3</td><td>~31.6 g A1</td></tr>
-            <tr><td><b>04b_Component_Bay_v7_Lid</b></td><td>13.61 cm3</td><td>~15.2 g A1</td></tr>
-            <tr><td><b>05_QuickSlide_Bridge_LowProfile</b></td><td>19.80 cm3</td><td>~22.1 g A1</td></tr>
-            <tr><td><b>06_Universal_Snap_Sled_v7</b></td><td>9.26 cm3</td><td>~10.3 g A1</td></tr>
-            <tr><td><b>07_LiPo_Snap_Vault_v7</b></td><td>14.15 cm3</td><td>~15.8 g A1</td></tr>
-            <tr><td><b>08b_Ear_Clips_Pair_A1_A2_v7</b></td><td>6.24 cm3</td><td>~7.0 g A1</td></tr>
-            <tr><td><b>09_Biometric_Watch_Both</b></td><td>13.14 cm3</td><td>~14.7 g A1</td></tr>
-            <tr><td><b>10_Travel_Pack_12xClips_6xTips</b></td><td>16.52 cm3</td><td>~18.4 g A1</td></tr>
+            <tr><th>File STL (stl_v8/)</th><th>Volume</th><th>Peso A1 Stimato</th></tr>
+            <tr><td><b>04a_Component_Bay_v8_Base</b></td><td>28.29 cm3</td><td>~31.6 g A1</td></tr>
+            <tr><td><b>04b_Component_Bay_v8_Lid</b></td><td>13.61 cm3</td><td>~15.2 g A1</td></tr>
+            <tr><td><b>05_QuickSlide_Bridge_LowProfile_v8</b></td><td>19.80 cm3</td><td>~22.1 g A1</td></tr>
+            <tr><td><b>06_Universal_Snap_Sled_v8</b></td><td>9.26 cm3</td><td>~10.3 g A1</td></tr>
+            <tr><td><b>07_LiPo_Snap_Vault_v8</b></td><td>14.15 cm3</td><td>~15.8 g A1</td></tr>
+            <tr><td><b>08b_Comfort_Ear_Clips_Pair_A1_A2_v8</b></td><td>2.49 cm3</td><td>~2.8 g A1 (1.4 g/ea)</td></tr>
+            <tr><td><b>09_NeuroBand_Print_Set_A1</b></td><td>9.90 cm3</td><td>~11.0 g A1</td></tr>
+            <tr><td><b>10_Travel_Pack_12xClips_6xTips_A1</b></td><td>16.52 cm3</td><td>~18.4 g A1</td></tr>
           </table>
         </div>
         <div class="sec-h">Fissaggio &amp; Schermatura</div>
         <div class="card">
-          Solo 4x viti M3 su Plane 8 per il Bridge; Sled, LiPo Vault e Bay v7.0 scattano a pressione tool-free. Pavimento liscio 2.0 mm per Nastro Alluminio (verso ALU GND) + Nastro Plastica + Biadesivo PCB.
+          Solo 4x viti M3 su Plane 8 per il Bridge; Sled, LiPo Vault e Bay v8.0 scattano a pressione tool-free. Pavimento liscio 2.0 mm per Nastro Alluminio (verso ALU GND) + Nastro Plastica + Biadesivo PCB.
         </div>
       </div>
     </aside>
@@ -337,11 +339,11 @@ const PART_INFO = {
   CH2: { title: "CH2 - Fp2 (Full Octa v4.1 + Pogo v6.1)", origin: "Corteccia Prefrontale Destra. Carico cognitivo e bande Beta/Gamma.", dims: "Octabolt + Eholder v6.1 + Molla conica + Cap v4.1", chain: "Cute -> 6x Pogo -> WCMCU-333 -> Arco DX -> SX CH2 -> CJMCU-1220 #1", safety: "Connettore femmina 4P a filo finestra +X" },
   CH3: { title: "CH3 - C3 (Motoria Primaria SX / Full Octa)", origin: "Area Sensomotoria Mano Destra: attenuazione Mu (8-12 Hz) durante motor imagery.", dims: "Octabolt + Eholder v6.1 + Cap v4.1", chain: "Cute -> 6x Pogo -> WCMCU-333 -> Ponte Parietale -> SX CH3 -> CJMCU-1220 #2 AIN0", safety: "Alimentazione isolata a 3.3V" },
   CH4: { title: "CH4 - Oz / POz (Occipitale nel Portale Aperto)", origin: "Lobo Occipitale Visivo (V1/V2). Onde Alpha (8-13 Hz) ed SSVEP 12 Hz. Sia Oz che POz restano 100% liberi dietro il Quick-Slide Bridge v6.0.", dims: "Finestra Bridge 48.2x40 mm su Oz (gioco +7.5 mm) e cielo aperto sopra POz (+8.1 mm)", chain: "Cute -> Octabolt Oz/POz -> SX CH4 (Y=-20.1) -> CJMCU-1220 #2 AIN2", safety: "Sgangio Quick-Slide in 1 secondo senza cacciavite per regolare gli Octabolt posteriori" },
-  EAR: { title: "Ear Clips Complianti v6.0 A1 & A2 (2x)", origin: "Lobi auricolari (A1 = 1.65V REF, A2 = GND Bias). Molla posteriore ad Omega + cerniera S-flex per apertura a pinza rovesciata.", dims: "51.2 x 25.4 x 8.4 mm, gap riposo 2.20 mm, 4 micro-asole per filo Ag UL1423 30AWG", chain: "Lobi A1/A2 -> Filo argento PTFE -> Porta DX EAR 2P (5.8 mm) -> Nodo 1.65V / GND", safety: "Scarico trazione serpentino sul braccio inferiore" },
+  EAR: { title: "Clinical Comfort Ear Clips v8.0 A1 & A2 (2x, 1.4 g cad.)", origin: "Lobi auricolari (A1 SX = 1.65V REF, A2 DX = GND Bias). Design discreto medicale con cerniera C-flex posteriore e pad arrotondati.", dims: "33.7 x 12.7 x 9.6 mm, gap riposo 2.40 mm, asola scarico trazione per passaggio cavo sopra l'orecchio (over-ear helix)", chain: "Lobi A1/A2 -> Filo Ag-PTFE 30AWG sopra orecchio + Clip Strut 10a -> Porta DX EAR 2P -> Nodo 1.65V / GND", safety: "Saline/panno umido sui contatti + loop sopra l'elice per eliminare strattoni" },
   MPU9250: { title: "IMU MPU-9250/6500 (Bare, 26x15 mm / tol +1.6)", origin: "Accelerometro + Giroscopio 9-Assi (I2C 0x68, WHO_AM_I 0x70/71/73) al centro esatto [0.0, 0.6].", dims: "Header dissaldato, 2 pioli Ø2.25->1.75 mm @ ±10.16 mm + cuscinetto 0.5 mm per biadesivo 3M", chain: "Movimenti Testa -> MPU-9250 (I2C GPIO8/9) -> ESP32-S3 -> Filtro Adattivo Artefatti", safety: "Piattaforma solida senza vibrazioni" },
-  BIO: { title: "Biometric Watch Bay v6.0 (MAX30102 + GSR + NTC)", origin: "Orologio ergonomico da polso/avambraccio con passanti semi-strap da 22 mm: GSR a piste dorate superiori, MAX30102 ottico verso la pelle e termistore NTC isolato termicamente.", dims: "68.0 x 41.0 x 15.0 mm, sella anatomica R=72 mm, porta 6P BIO drop-in a filo (+Y)", chain: "Polso (MAX30102 I2C + NTC A1 + GSR A0) -> Cavo 6P (15.9 mm) -> Porta DX BIO -> ESP32", safety: "Dome ottico +0.8 mm anti-luce parassita; NTC a 16.5 mm dai LED" },
+  BIO: { title: "NeuroBand v8.0 Wrist Pod (MAX30102 + 10k NTC + 3P GSR Pass-Through)", origin: "Bracciale compatto da polso/avambraccio con cuff articolate 22 mm e sella anatomica: MAX30102 ottico verso la pelle, NTC 10k isolato a +10.5 mm e porta pass-through 3P verso sensore GSR Elegoo palmare/dita.", dims: "39.0 x 36.0 x 11.4 mm (~11.0 g totali), 6P BIO Dupont posteriore + 3P GSR frontale + cuff R=29 mm", chain: "Polso (MAX30102 I2C + NTC A1) + Mano (Elegoo GSR A0) -> Cavo 6P -> Porta DX BIO -> ESP32", safety: "Sotto-pelle liscia senza spigoli + ponte di isolamento termico NTC da 5.5 mm" },
   SYNC: { title: "Stimolatore Visivo Arduino Uno + LED 8x8 (SYNC)", origin: "Genera flash hardware a 12 Hz (SSVEP) per modulare CH4 Oz/POz.", dims: "Tasca DX SYNC 3P (8.30 mm) @ Y=-18.5 + Arduino Uno R3", chain: "ESP32-S3 GPIO5 -> Porta DX SYNC -> Arduino -> Matrice LED", safety: "Trigger 3.3V isolato" },
-  NAPE: { title: "Quick-Slide Bridge + LiPo Safety Vault + Bay Pro v6.0", origin: "Scatola corazzata 86x82x15.2 mm con pareti 2.2 mm e fondo 1.8 mm solido (pronto per nastro rame/alluminio a GND), montata su Bridge a slitta rapida che libera sia Oz sia POz.", dims: "Bay 86x82x15.2 mm | Bridge w=42.0 mm | Sled X-truss | LiPo Vault 12.2 mm", chain: "Plane 8 -> Bridge 05 -> Sled 06 (dadi M3) -> LiPo Vault 07 (SR250+SS12D00) -> Bay 04a/04b", safety: "Orecchie laterali proteggono interruttore SS12D00; backstop limita leva di sblocco a 2.0 mm" },
+  NAPE: { title: "Quick-Slide Bridge + LiPo Safety Vault + Wire-Pro Bay v8.0", origin: "Scatola corazzata 88x84x14.8 mm con canali cavi integrati e schermo Alluminio/Plastica a GND, montata su Bridge a slitta rapida che libera sia Oz sia POz.", dims: "Bay 88x84x14.8 mm | Bridge h=37.5 mm | Sled v8 | LiPo Vault v8 16.7 mm", chain: "Plane 8 -> Bridge 05 -> Sled 06 (dadi M3) -> LiPo Vault 07 (SR250+SS12D00) -> Bay 04a/04b", safety: "Orecchie laterali proteggono interruttore SS12D00; backstop limita leva di sblocco a 2.0 mm" },
 };
 
 const PINOUT_HTML = {
@@ -362,11 +364,11 @@ const PINOUT_HTML = {
     <table class="pin-table">
       <tr><th>Pin ESP32-S3</th><th>Segnale</th><th>Collegato a</th></tr>
       <tr><td><b>5V / GND</b></td><td>Ingresso Potenza</td><td>HC-5509 OUT+ / OUT- (LDO 3.3V interno)</td></tr>
-      <tr><td><b>GPIO8 / GPIO9</b></td><td>Bus I2C</td><td>MPU-9250 (0x68) + MAX30102 Watch</td></tr>
+      <tr><td><b>GPIO8 / GPIO9</b></td><td>Bus I2C</td><td>MPU-9250 (0x68) + MAX30102 NeuroBand</td></tr>
       <tr><td><b>GPIO11/12/13</b></td><td>SPI MOSI/SCK/MISO</td><td>2x CJMCU-1220 in parallelo</td></tr>
       <tr><td><b>GPIO10 / GPIO6</b></td><td>SPI CS1 / CS2</td><td>CJMCU-1220 #1 (CS1) / #2 (CS2)</td></tr>
       <tr><td><b>GPIO4 / GPIO7</b></td><td>DRDY1 / DRDY2</td><td>Interrupt campioni pronti 24-bit</td></tr>
-      <tr><td><b>GPIO1 / GPIO2</b></td><td>ADC Watch BIO</td><td>GSR Piste Oro (GPIO1) / NTC 10k (GPIO2)</td></tr>
+      <tr><td><b>GPIO1 / GPIO2</b></td><td>ADC Biometria</td><td>Elegoo GSR palmare (GPIO1) / NTC 10k NeuroBand (GPIO2)</td></tr>
       <tr><td><b>GPIO5</b></td><td>Trigger</td><td>SYNC Porta DX &rarr; Arduino 12 Hz</td></tr>
     </table>`,
   wcmcu: `<h3>WCMCU-333 (INA333 @ 0 cm) + Pogo v6.1 + Molla Interna</h3>
@@ -401,9 +403,9 @@ const PINOUT_HTML = {
       <b>2. Schermo Opzionale:</b> Rivesti il fondo solido di <code>04a_Bay</code> con nastro rame/alluminio collegato a GND.<br>
       <b>3. Potenza &amp; 1.65V:</b> Collega <b>HC-5509 OUT+ &rarr; ESP32 5V</b>, partitore 10k/10k e 100µF nella culla <code>[-0.8,-26.5]</code>.<br>
       <b>4. SPI/I2C &amp; Posatura:</b> Cabla SPI/I2C sopra le 3 arcate del divisore <code>Y=+11.4</code> e fissa su biadesivo 3M.<br>
-      <b>5. Biometric Watch 6P:</b> Incastra MAX30102 (LED su dome), NTC nel pozzetto Ø4.2, GSR (62x20) e 6P BIO.<br>
-      <b>6. Ear Clips A1/A2:</b> Avvolgi 2 spire di rame argentato 30AWG nelle micro-gole e passa dallo scarico inferiore.<br>
-      <b>7. Quick-Slide &amp; Chiusura:</b> Avvita Bridge su Plane 8, chiudi Lid v6.0 a scatto e aggancia Sled con clic inferiore.
+      <b>5. NeuroBand v8.0 (6P BIO):</b> Inserisci MAX30102 (LED nella finestra) + NTC 10k nel pozzetto, collega 3P GSR pass-through verso sensore Elegoo palmare e chiudi la corona 09b con 2x cuff 09c.<br>
+      <b>6. Ear Clips v8.0 A1/A2:</b> Passa 2 spire 30AWG nelle gole, blocca nella asola posteriore e fai girare il filo sopra l'orecchio verso la clip 10a.<br>
+      <b>7. Quick-Slide &amp; Chiusura:</b> Avvita Bridge su Plane 8, chiudi Lid v8.0 a scatto e aggancia Sled con clic inferiore.
     </div>`
 };
 
@@ -414,18 +416,18 @@ const ROUTE_META = [
   { key: "CH4", color: "#facc15", len: "12 cm", wires: "4x 30AWG (1:3V3 / 2:1V65 / 3:GND / 4:OUT)", desc: "Oz / POz (portale Bridge) -> Tasca SX CH4 (Y=-20.1)" },
   { key: "EAR_A1", color: "#ec4899", len: "22 cm", wires: "1x 30AWG Ag-PTFE UL1423", desc: "Ear Clip A1 (1.65V REF) -> Tasca DX EAR (Y=+20.0)" },
   { key: "EAR_A2", color: "#f43f5e", len: "28 cm", wires: "1x 30AWG Ag-PTFE UL1423", desc: "Ear Clip A2 (GND Bias) -> Tasca DX EAR (Y=+20.0)" },
-  { key: "BIO",  color: "#10b981", len: "85 cm", wires: "6x 30AWG (15.9 mm Dupont)", desc: "Biometric Watch Bay -> Tasca DX BIO (Y=+1.5)" },
+  { key: "BIO",  color: "#10b981", len: "85 cm", wires: "6x 30AWG (15.9 mm Dupont)", desc: "NeuroBand v8.0 (Polso + 3P GSR mano) -> Tasca DX BIO (Y=+1.5)" },
   { key: "SYNC", color: "#6366f1", len: "90 cm", wires: "3x 30AWG (8.3 mm Dupont)", desc: "Arduino Uno + LED 8x8 -> Tasca DX SYNC (Y=-18.5)" },
 ];
 
 // ================= THREE.JS 3D ENGINE =================
 let scene, camera, renderer, controls, clipPlane;
 let rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
-let layerGroups = { brain: new THREE.Group(), helmet: new THREE.Group(), electrodes: new THREE.Group(), cables: new THREE.Group(), shells: new THREE.Group(), pcbs: new THREE.Group(), peripherals: new THREE.Group() };
+let layerGroups = { mannequin: new THREE.Group(), brain: new THREE.Group(), helmet: new THREE.Group(), electrodes: new THREE.Group(), cables: new THREE.Group(), shells: new THREE.Group(), pcbs: new THREE.Group(), peripherals: new THREE.Group() };
 let animParts = [], hotspots = {}, cableEntries = [], pulses = [], tagAnchors = [];
 let ssvepLedMesh = null, helmetTiltGroup = new THREE.Group();
 let lipoGroupParts = [], bayMoveParts = [], quickSlideParts = [];
-let lipoOn = true, quickSlideOpen = false;
+let lipoOn = true, quickSlideOpen = false, manVisible = true;
 let raycaster = new THREE.Raycaster(), mouse = new THREE.Vector2();
 let explodeVal = 0.0, autoAnim = false, animPhase = 0, showPulses = true, showTags = true, xrayMode = false;
 let scenario = "alpha", icaOn = true, highlightedRoute = null, simT = 0;
@@ -518,6 +520,20 @@ function init3D() {
   helmetTiltGroup.add(rootGroup);
   Object.values(layerGroups).forEach(g => rootGroup.add(g));
 
+  // 0. 3D HUMAN HEAD & FOREARM MANNEQUINS (Blender decimated meshes aligned to Ultracortex M4)
+  if (window.NEUROLINK_MODELS.head_mannequin) {
+    const headMesh = new THREE.Mesh(buildGeo("head_mannequin"), mat(0x64748b, 0.05, 0.58, true, 0.44));
+    headMesh.userData.infoKey = "NAPE";
+    layerGroups.mannequin.add(headMesh);
+  }
+  if (window.NEUROLINK_MODELS.wrist_mannequin) {
+    const wristMesh = new THREE.Mesh(buildGeo("wrist_mannequin"), mat(0x64748b, 0.05, 0.58, true, 0.44));
+    wristMesh.position.set(-168, 42, 12);
+    wristMesh.rotation.z = 0.22;
+    wristMesh.userData.infoKey = "BIO";
+    layerGroups.mannequin.add(wristMesh);
+  }
+
   // 1. CORTEX + HOTSPOTS
   const brainMat = mat(0x94a3b8, 0.05, 0.6, true, 0.22);
   [-30, 30].forEach(sx => {
@@ -589,13 +605,13 @@ function init3D() {
     tagAnchors.push({ obj: capB, text: s.tag, key: s.key, col: "#" + s.col.toString(16).padStart(6, "0") });
   });
 
-  // Compliant Ear Clips v6.0 A1 & A2
+  // Clinical Comfort Ear Clips v8.0 mounted on aligned 3D human earlobes (L: [-64.4,-8.6,-20.2], R: [64.4,-7.8,-19.9])
   const geoEar = buildGeo("ear_clip_v6");
-  [[-88, 10, 4, "Ear Clip A1 (1.65V)", 0.3], [88, 10, 4, "Ear Clip A2 (GND)", Math.PI - 0.3]].forEach(([x,y,z,txt,ry]) => {
-    const ec = new THREE.Mesh(geoEar, mat(0xec4899, 0.1, 0.48));
-    ec.position.set(x, y, z); ec.rotation.set(Math.PI/2, ry, 0);
+  [[-75.9, -6.6, -25.0, "Ear Clip A1 (1.65V)", -15 * Math.PI / 180], [75.9, -5.8, -24.7, "Ear Clip A2 (GND)", 195 * Math.PI / 180]].forEach(([x,y,z,txt,rz]) => {
+    const ec = new THREE.Mesh(geoEar, mat(0x0284c7, 0.12, 0.42));
+    ec.position.set(x, y, z); ec.rotation.set(0, 0, rz);
     layerGroups.electrodes.add(regPart(ec, "EAR", [x < 0 ? -24 : 24, 0, -14]).obj);
-    tagAnchors.push({ obj: ec, text: txt, key: "EAR", col: "#ec4899" });
+    tagAnchors.push({ obj: ec, text: txt, key: "EAR", col: "#38bdf8" });
   });
 
   // 4. REAR QUICK-SLIDE NAPE STACK v6.0 ON PLANE 8 (clears BOTH Oz & POz!)
@@ -689,38 +705,45 @@ function init3D() {
     layerGroups.cables.add(cm);
   });
 
-  // 6. PERIPHERALS: CURVED BIOMETRIC WATCH BAY v6.0 + ARDUINO SSVEP
+  // 6. PERIPHERALS: NEUROBAND v8.0 WRIST POD + ARDUINO SSVEP
   const bioG = new THREE.Group();
   bioG.position.set(-168, 42, 12);
   bioG.rotation.z = 0.22;
 
-  const watchBaseMesh = new THREE.Mesh(buildGeo("watch_base_v6"), mat(0x1e293b, 0.12, 0.50));
-  watchBaseMesh.rotation.y = Math.PI;
-  bioG.add(watchBaseMesh);
+  const bandSaddleMesh = new THREE.Mesh(buildGeo("band_saddle_v8"), mat(0x1e293b, 0.12, 0.48));
+  bandSaddleMesh.position.set(0, 0, 5.2);
+  bandSaddleMesh.rotation.y = Math.PI;
+  bioG.add(bandSaddleMesh);
 
-  const watchBezelMesh = new THREE.Mesh(buildGeo("watch_bezel_v6"), mat(0x0284c7, 0.12, 0.42, true, 0.88));
-  watchBezelMesh.position.set(0, 0, 8.4);
-  watchBezelMesh.rotation.y = Math.PI;
-  bioG.add(watchBezelMesh);
+  const bandBezelMesh = new THREE.Mesh(buildGeo("band_bezel_v8"), mat(0x0284c7, 0.12, 0.40, true, 0.90));
+  bandBezelMesh.position.set(0, 0, 11.4);
+  bandBezelMesh.rotation.y = Math.PI;
+  bioG.add(bandBezelMesh);
 
-  // Inside sensors: MAX30102 + NTC + GSR Gold PCB + 6P Dupont + 22 mm Semi-Strap Loop
-  const max30 = makeBox(15.0, 20.5, 1.4, 0xdc2626); max30.position.set(0, -6.0, -1.8); bioG.add(max30);
-  const gsrPcb = makeBox(19.8, 61.6, 1.5, 0xb91c1c); gsrPcb.position.set(0, -0.2, 6.2); bioG.add(gsrPcb);
-  for (let gx = -6; gx <= 6; gx += 2) {
-    const trace = makeBox(0.9, 38.0, 0.3, 0xeab308, 0.85, 0.2);
-    trace.position.set(gx, 9.8, 7.1); bioG.add(trace);
-  }
-  const strapMat = mat(0x334155, 0.08, 0.72, true, 0.65);
-  const strapGeo = new THREE.TorusGeometry(28, 1.4, 8, 36, Math.PI * 1.15);
-  const strap = new THREE.Mesh(strapGeo, strapMat);
-  strap.rotation.y = Math.PI; strap.rotation.z = -Math.PI * 0.075; strap.position.set(0, 0, -24); strap.scale.set(1.0, 1.0, 0.78);
-  const semiStrap = new THREE.Mesh(new THREE.CylinderGeometry(28.5, 28.5, 21.0, 32, 1, true, Math.PI*0.35, Math.PI*1.3), strapMat);
-  semiStrap.rotation.x = Math.PI / 2; semiStrap.position.set(0, 0, -22);
+  const geoCuff = buildGeo("band_cuff_v8");
+  const cuffR = new THREE.Mesh(geoCuff, mat(0x334155, 0.14, 0.46));
+  cuffR.position.set(0, 10.9, -15.3);
+  cuffR.rotation.set(Math.PI / 2, 52 * Math.PI / 180, 0, "ZYX");
+  bioG.add(cuffR);
+
+  const cuffL = new THREE.Mesh(geoCuff, mat(0x334155, 0.14, 0.46));
+  cuffL.position.set(0, -10.9, -15.3);
+  cuffL.rotation.set(Math.PI / 2, 52 * Math.PI / 180, Math.PI, "ZYX");
+  bioG.add(cuffL);
+
+  // Inside sensors: MAX30102 optical module + brass 10k NTC probe + 22 mm semi-strap loop
+  const max30 = makeBox(14.0, 16.5, 1.4, 0xdc2626); max30.position.set(0, -2.0, 6.2); bioG.add(max30);
+  const ntcProbe = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 3.0, 16), mat(0xeab308, 0.85, 0.25));
+  ntcProbe.rotation.x = Math.PI / 2; ntcProbe.position.set(10.5, 4.0, 5.8); bioG.add(ntcProbe);
+
+  const strapMat = mat(0x1e293b, 0.08, 0.72, true, 0.75);
+  const semiStrap = new THREE.Mesh(new THREE.CylinderGeometry(28.2, 28.2, 22.0, 36, 1, true, Math.PI*0.35, Math.PI*1.3), strapMat);
+  semiStrap.rotation.x = Math.PI / 2; semiStrap.position.set(0, 0, -15.6); semiStrap.scale.set(1.07, 1.0, 0.86);
   bioG.add(semiStrap);
 
   regPart(bioG, "BIO", [-22, 0, 0]);
   layerGroups.peripherals.add(bioG);
-  tagAnchors.push({ obj: watchBezelMesh, text: "Biometric Watch v6.0 (PPG+GSR+NTC)", key: "BIO", col: "#10b981" });
+  tagAnchors.push({ obj: bandBezelMesh, text: "NeuroBand v8.0 (MAX30102 + NTC + 3P GSR)", key: "BIO", col: "#10b981" });
 
   const ardG = new THREE.Group(); ardG.position.set(-142, -84, 0);
   ardG.add(makeBox(68, 53, 3.0, 0x0284c7, 0.12, 0.45));
@@ -752,6 +775,12 @@ function init3D() {
 
   // Wire UI Events
   document.getElementById("explodeRange").addEventListener("input", e => setExplode(Number(e.target.value) / 100));
+  document.getElementById("btnHead").onclick = function() {
+    manVisible = !manVisible;
+    this.classList.toggle("active", manVisible);
+    this.textContent = manVisible ? "3D Head & Wrist: ON" : "3D Head & Wrist: OFF";
+    layerGroups.mannequin.visible = manVisible;
+  };
   document.getElementById("btnQuickSlide").onclick = function() {
     quickSlideOpen = !quickSlideOpen;
     this.classList.toggle("active", quickSlideOpen);

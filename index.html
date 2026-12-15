@@ -1,1068 +1,1491 @@
 <!DOCTYPE html>
-<!-- Copyright (c) 2026 Gioele Rolando (@Gioele-Rolando) | NeuroLink BCI | Software: GPL-3.0-or-later | Hardware & Docs: CC BY-NC-SA 4.0 -->
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeuroLink BCI - Active Dry-Electrode EEG for Ultracortex Mark IV</title>
-<meta name="description" content="Open-hardware 4-channel active dry-electrode EEG and multimodal biometric BCI by Gioele Rolando, with parametric OpenSCAD files, live EEG/IMU filter simulator, and WebGL 3D Studio.">
-<style>
-  :root {
-    --bg: #0c0e12;
-    --surface: #14171f;
-    --surface-2: #1b202b;
-    --border: #262c3a;
-    --text: #edeff4;
-    --text-muted: #98a2b3;
-    --accent: #10b981;
-    --accent-hover: #059669;
-    --accent-fg: #051b12;
-    --accent-tint: rgba(16, 185, 129, 0.09);
-    --scope-bg: #0f1218;
-    --scope-grid: #1e2431;
-    --radius-lg: 8px;
-    --radius-sm: 6px;
-    --font-sans: "Plus Jakarta Sans", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f6f7f9;
-      --surface: #fbfcfd;
-      --surface-2: #eceff4;
-      --border: #d5dbe3;
-      --text: #141820;
-      --text-muted: #4b5563;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-fg: #f8fafc;
-      --accent-tint: rgba(5, 150, 105, 0.08);
-      --scope-bg: #f1f4f8;
-      --scope-grid: #dce2ea;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroLink BCI v8.0 | Open Hardware 4-Ch EEG, NeuroBand &amp; CUDA Analytics</title>
+  <meta name="description" content="Open-hardware multimodal Brain-Computer Interface on Ultracortex Mark IV: 4x active INA333 dry electrodes, Quick-Slide Oz/POz snap-stack, NeuroBand v8.0 wrist pod, Comfort Ear Clips, and real-time RTX 3050 CUDA DSP.">
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg-elev: #0f1623;
+      --bg-card: #131c2e;
+      --border: #22304a;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f472b6;
+      --shadow: 0 18px 42px rgba(2, 6, 16, 0.45);
+      --display: "Space Grotesk", "Bahnschrift", system-ui, sans-serif;
+      --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+      --radius: 14px;
     }
-  }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f6f8fb;
+        --bg-elev: #ffffff;
+        --bg-card: #ffffff;
+        --border: #dbe3ee;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #059669;
+        --accent-soft: rgba(5, 150, 105, 0.10);
+        --cyan: #0284c7;
+        --amber: #d97706;
+        --rose: #db2777;
+        --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      }
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --cyan: #0284c7;
+      --amber: #d97706;
+      --rose: #db2777;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
 
-  html[data-theme="light"] {
-    --bg: #f6f7f9;
-    --surface: #fbfcfd;
-    --surface-2: #eceff4;
-    --border: #d5dbe3;
-    --text: #141820;
-    --text-muted: #4b5563;
-    --accent: #059669;
-    --accent-hover: #047857;
-    --accent-fg: #f8fafc;
-    --accent-tint: rgba(5, 150, 105, 0.08);
-    --scope-bg: #f1f4f8;
-    --scope-grid: #dce2ea;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; height: auto; }
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .wordmark {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .wordmark-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--cyan);
+      text-decoration: none;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #04130d;
+      border-color: var(--accent);
+    }
+    .btn.primary:hover {
+      filter: brightness(1.06);
+    }
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn.mono { font-family: var(--mono); font-size: 0.8rem; }
 
-  /* Single-line Nav (64px max) */
-  .site-nav {
-    position: sticky; top: 0; z-index: 30;
-    height: 64px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    max-width: 1280px; margin: 0 auto; height: 100%; padding: 0 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .wordmark { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
-  .nav-links { display: flex; align-items: center; gap: 20px; }
-  .nav-links a:not(.btn) { font-size: 14px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
-  .nav-links a:not(.btn):hover { color: var(--text); }
+    /* Hero */
+    .hero {
+      padding: 54px 0 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    h1, h2, h3 {
+      font-family: var(--display);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .spec-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .spec-val {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .spec-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hero-media {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+    }
+    .media-cap {
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+    }
 
-  /* Uniform Control Buttons & Radius (6px) */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 9px 15px; border-radius: var(--radius-sm);
-    font-family: var(--font-sans); font-size: 13.5px; font-weight: 600;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    cursor: pointer; white-space: nowrap;
-    transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
-  }
-  .btn:hover { border-color: var(--accent); background: var(--surface-2); }
-  .btn:active { transform: translateY(-1px); }
-  .btn-primary {
-    background: var(--accent); border-color: var(--accent); color: var(--accent-fg);
-  }
-  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .btn-sm { padding: 6px 11px; font-size: 12.5px; }
-  .btn.is-active {
-    background: var(--accent); border-color: var(--accent); color: var(--accent-fg);
-  }
-  .btn-nav { padding: 6px 12px; font-size: 13px; }
+    /* Sections */
+    section { padding: 58px 0; border-bottom: 1px solid var(--border); }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.5vw, 2.15rem); margin-bottom: 6px; }
+    .sec-sub { color: var(--muted); max-width: 66ch; font-size: 0.96rem; }
 
-  /* Section 1: Asymmetric Split Hero (Fits initial viewport) */
-  .hero {
-    min-height: calc(100dvh - 64px);
-    display: flex; align-items: center;
-    padding: 40px 0 48px;
-  }
-  .hero-grid {
-    display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center;
-  }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
-    color: var(--accent); margin-bottom: 14px;
-  }
-  .hero h1 {
-    font-size: clamp(1.85rem, 3.0vw, 2.7rem);
-    font-weight: 700; letter-spacing: -0.03em; line-height: 1.06;
-    margin-bottom: 16px;
-  }
-  .hero-sub {
-    font-size: 16.5px; color: var(--text-muted); max-width: 46ch; margin-bottom: 26px;
-  }
-  .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .hero-media {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    overflow: hidden; aspect-ratio: 4 / 3;
-  }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+    /* Cards & Grids */
+    .cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .cards-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
-  /* Shared Section Structure (No eyebrows on Sections 2-5) */
-  .section { padding: 72px 0; border-top: 1px solid var(--border); }
-  .sec-head { max-width: 62ch; margin-bottom: 32px; }
-  .sec-head h2 {
-    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-    font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 10px;
-  }
-  .sec-head p { font-size: 15.5px; color: var(--text-muted); }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body { padding: 18px 20px; flex: 1; }
+    .card-title {
+      font-family: var(--display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card-text { font-size: 0.92rem; color: var(--muted); margin-bottom: 12px; }
+    .card img.shot {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: #0b111c;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--bg-elev) 70%, var(--border));
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
 
-  /* Section 2: 4-Cell Asymmetric Bento Grid */
-  .bento-grid {
-    display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
-  }
-  .bento-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  }
-  .bento-card.tinted { background: var(--accent-tint); border-color: var(--accent); }
-  .span-7 { grid-column: span 7; }
-  .span-5 { grid-column: span 5; }
-  .bento-card h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
-  .bento-card p { font-size: 14px; color: var(--text-muted); }
+    /* Photo Strip */
+    .photo-card img.shot { height: 210px; }
 
-  .photo-pair {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-  }
-  .photo-pair img {
-    width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
-    border-radius: var(--radius-sm); border: 1px solid var(--border);
-  }
-  .metric-big {
-    font-family: var(--font-mono); font-size: clamp(2.4rem, 4vw, 3.2rem);
-    font-weight: 700; letter-spacing: -0.04em; color: var(--accent); line-height: 1;
-  }
-  .mono-meta {
-    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted);
-  }
-  .cad-shot {
-    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-    border-radius: var(--radius-sm); border: 1px solid var(--border);
-  }
-  .rules-list { list-style: none; display: grid; gap: 10px; font-size: 14px; }
-  .rules-list li { color: var(--text-muted); }
-  .rules-list strong { color: var(--text); font-family: var(--font-mono); font-size: 13px; }
-  .doc-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    /* 3D Studio Section */
+    .studio-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .studio-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      flex-wrap: wrap;
+    }
+    .studio-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .studio-wrap {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      min-height: 500px;
+    }
+    #studioCanvasWrap {
+      position: relative;
+      min-height: 500px;
+      background: radial-gradient(circle at 45% 42%, #111c2e 0%, #070b12 100%);
+    }
+    .studio-side {
+      border-left: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg-elev);
+    }
+    .inspector-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.87rem;
+    }
+    .inspector-box h3 { font-size: 1rem; margin-bottom: 6px; color: var(--cyan); }
+    .inspector-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); margin-bottom: 6px; }
 
-  /* Section 3: Interactive 3D CAD Studio (8fr / 4fr Workbench) */
-  .studio-header-row {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    margin-bottom: 24px;
-  }
-  .studio-header-row .sec-head { margin-bottom: 0; }
-  .studio-grid {
-    display: grid; grid-template-columns: 8fr 4fr; gap: 16px; align-items: stretch;
-  }
-  .viewport-box {
-    position: relative; height: 500px; min-height: 360px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .viewport-box canvas { display: block; width: 100%; height: 100%; outline: none; }
-  .vp-status {
-    position: absolute; bottom: 10px; left: 12px;
-    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted);
-    background: var(--bg); border: 1px solid var(--border); padding: 4px 9px;
-    border-radius: var(--radius-sm); pointer-events: none;
-  }
-  .studio-panel {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    padding: 18px; display: flex; flex-direction: column; gap: 16px;
-  }
-  .ctrl-label {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px; font-weight: 600; margin-bottom: 7px;
-  }
-  .ctrl-label span.mono { font-family: var(--font-mono); color: var(--accent); font-size: 12.5px; }
-  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  .inspector-box {
-    margin-top: auto; padding: 14px;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
-    font-size: 13px;
-  }
-  .inspector-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-  .inspector-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 6px; }
-  .inspector-box code {
-    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
-  }
+    /* Simulator Section */
+    .sim-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .sim-bar {
+      padding: 12px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sim-canvases {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 0;
+      background: #060a11;
+    }
+    .sim-pane { padding: 14px; border-right: 1px solid #1e293b; }
+    .sim-pane:last-child { border-right: none; }
+    .sim-pane-title {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    canvas.scope { width: 100%; display: block; border-radius: 8px; background: #090e18; }
+    .bio-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .bio-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .bio-stat .k { font-size: 0.76rem; color: var(--muted); }
+    .bio-stat .v { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; color: var(--accent); }
 
-  /* Section 4: Interactive EEG & IMU Artifact Simulator */
-  .sim-shell {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-  .sim-toolbar {
-    padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2);
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
-  .motion-ctrl {
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  }
-  .motion-slider-wrap { display: flex; align-items: center; gap: 8px; min-width: 210px; font-size: 13px; }
-  .motion-slider-wrap span.mono { font-family: var(--font-mono); color: var(--accent); min-width: 52px; }
-  .sim-body {
-    display: grid; grid-template-columns: 240px 1fr; min-height: 290px;
-  }
-  .sim-channels {
-    border-right: 1px solid var(--border); padding: 10px 12px;
-    display: flex; flex-direction: column; justify-content: space-around; gap: 6px;
-  }
-  .sim-ch {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 6px 8px; border-radius: var(--radius-sm); border-left: 3px solid var(--border);
-    font-size: 12.5px; cursor: pointer;
-  }
-  .sim-ch:hover { background: var(--surface-2); }
-  .sim-ch .val { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
-  .sim-canvas-wrap { position: relative; min-height: 290px; background: var(--scope-bg); }
-  #simCanvas { display: block; width: 100%; height: 100%; }
+    /* Developer Section */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .timeline { display: flex; flex-direction: column; gap: 12px; }
+    .t-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+    .t-item .t-ver { font-family: var(--mono); font-size: 0.78rem; color: var(--cyan); font-weight: 700; }
+    .t-item h4 { font-family: var(--display); font-size: 0.98rem; margin: 2px 0 4px; }
+    .t-item p { font-size: 0.86rem; color: var(--muted); }
 
-  /* Section 5: 2x2 Spec Card Grid (no 10-row hairline tables) */
-  .spec-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
-  }
-  .spec-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-    padding: 20px; display: flex; flex-direction: column; gap: 10px;
-  }
-  .spec-card h3 { font-size: 16px; font-weight: 700; }
-  .spec-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--accent); }
-  .spec-card p { font-size: 14px; color: var(--text-muted); }
-  .lab-shot {
-    width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
-    border-radius: var(--radius-sm); border: 1px solid var(--border);
-  }
+    /* Hardware Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-elev); font-family: var(--display); font-size: 0.84rem; color: var(--text); }
+    td code { font-family: var(--mono); font-size: 0.8rem; color: var(--cyan); }
+    tr:last-child td { border-bottom: none; }
 
-  /* Minimalist Footer */
-  footer {
-    border-top: 1px solid var(--border); padding: 28px 0;
-    font-size: 13.5px; color: var(--text-muted);
-  }
-  .footer-inner {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
-  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-  .footer-links a:hover { color: var(--text); }
+    .code-box {
+      background: #0a0f18;
+      color: #dbeafe;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
 
-  /* Explicit < 768px Responsive Collapse */
-  @media (max-width: 768px) {
-    .container, .nav-inner { padding-left: 16px; padding-right: 16px; }
-    .nav-links { gap: 8px; }
-    .btn-nav { padding: 7px 10px; font-size: 12px; }
-    .nav-links a.hide-sm { display: none; }
-    .hero-grid > *, .studio-grid > *, .sim-body > *, .bento-card { min-width: 0; }
-    .motion-slider-wrap { min-width: 0; width: 100%; }
-    .hero { min-height: auto; padding: 28px 0 40px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-    .section { padding: 48px 0; }
-    .span-7, .span-5 { grid-column: span 12; }
-    .studio-grid { grid-template-columns: 1fr; }
-    .viewport-box { height: 340px; min-height: 300px; }
-    .sim-body { grid-template-columns: 1fr; }
-    .sim-channels { border-right: none; border-bottom: 1px solid var(--border); }
-    .spec-grid { grid-template-columns: 1fr; }
-  }
-</style>
+    footer {
+      padding: 30px 0 44px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .studio-wrap, .sim-canvases, .dev-grid { grid-template-columns: 1fr; }
+      .studio-side { border-left: none; border-top: 1px solid var(--border); }
+      .sim-pane { border-right: none; border-bottom: 1px solid #1e293b; }
+      .cards-3, .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spec-strip, .bio-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .cards-2, .cards-3, .cards-4 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="#" class="wordmark">NeuroLink BCI</a>
-    <div class="nav-links">
-      <a href="#hardware" class="hide-sm">Hardware</a>
-      <a href="#studio" class="hide-sm">3D Studio</a>
-      <a href="#simulator" class="hide-sm">Simulator</a>
-      <a href="#specs" class="hide-sm">Specs</a>
-      <button type="button" class="btn btn-nav" id="themeToggle" onclick="toggleTheme()">Light mode</button>
-      <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener" class="btn btn-primary btn-nav">GitHub</a>
-    </div>
-  </div>
-</nav>
-
-<main>
-  <!-- Section 1: Asymmetric Split Hero -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">OPEN HARDWARE BCI BY GIOELE ROLANDO</div>
-        <h1>Active dry-electrode EEG for Ultracortex Mark IV.</h1>
-        <p class="hero-sub">Four local INA333 pre-amplifiers, dual 24-bit ADCs, and an IMU motion filter inside a tool-free Quick-Slide nape bay with biometric watch &amp; compliant ear clips.</p>
-        <div class="hero-actions">
-          <a href="#studio" class="btn btn-primary">Open 3D Studio</a>
-          <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener" class="btn">Repository</a>
-        </div>
-      </div>
-      <div class="hero-media">
-        <img src="renders_v7/03_Helmet_v7_Side_MinimumBridge.png" width="1400" height="980" alt="Assembled NeuroLink BCI v7.0 headset clearing both Oz and POz back Octabolts">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="#top">
+        <span>NEUROLINK BCI</span>
+        <span class="wordmark-tag">REV 8.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="#studio" data-i18n="nav_studio">3D Head Studio</a>
+        <a href="#simulator" data-i18n="nav_sim">Signal Simulator</a>
+        <a href="#developer" data-i18n="nav_dev">Developer</a>
+        <a href="#hardware" data-i18n="nav_hw">STL v8.0 &amp; Code</a>
+      </nav>
+      <div class="nav-controls">
+        <button class="btn mono" id="btnLang" type="button">IT / EN</button>
+        <button class="btn mono" id="btnTheme" type="button">Theme: Dark</button>
+        <a class="btn primary" href="./NeuroLink_Complete_BCI_Studio.html" data-i18n="nav_workbench">Full 3D Workbench</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- Section 2: Hardware Overview (4-Cell Asymmetric Bento) -->
-  <section id="hardware" class="section">
-    <div class="container">
-      <div class="sec-head">
-        <h2>Engineered for snap-interlock prints and organized wiring.</h2>
-        <p>Revised in v7.0 Snap-Interlock Pro with six walled internal 30 AWG wire channels, flat Faraday aluminum + plastic + double-sided tape floor, a lowered 37.5 mm Quick-Slide bridge, and 12x strut clips + 6x stabilizer tips.</p>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card span-7">
-          <div class="photo-pair">
-            <img src="docs/photos/03_ultracortex_helmet_prototype.jpg" width="576" height="738" alt="Ultracortex helmet frame with Full Octa electrode">
-            <img src="docs/photos/01_full_octa_active_electrode.jpg" width="472" height="645" alt="Assembled Full Octa active dry electrode in hand">
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_eyebrow">OPEN HARDWARE MULTIMODAL BCI / REV 8.0</span>
+          <h1 data-i18n="hero_title">Active Dry-Electrode EEG &amp; Biometric Wrist Telemetry.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            A complete, zero-support 3D-printed instrumentation stack for Ultracortex Mark IV: active INA333 scalp electrodes, a 37.5 mm Quick-Slide occipital bridge leaving Oz and POz unobstructed, tool-free snap LiPo bay, clinical-style 1.4 g ear clips, NeuroBand v8.0 PPG/NTC wrist pod, and RTX 3050 CUDA adaptive signal processing.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#studio" data-i18n="cta_studio">Inspect 3D Head Assembly</a>
+            <a class="btn" href="#simulator" data-i18n="cta_sim">Run NLMS Simulator</a>
+            <a class="btn" href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener">GitHub Repo</a>
           </div>
-          <div>
-            <h3>Full Octa Active Electrodes, Stabilizer Tips &amp; Ear Clips v7.0</h3>
-            <p>Active sites pair a 6-pin gold Pogo header with a conical bore spring and WCMCU-333 cap. Four extra Octabolt frame stabilizers mount smooth 10b comfort domes, paired with A1/A2 earlobe clips (2.20 mm resting gap).</p>
+          <div class="spec-strip">
+            <div class="spec-box">
+              <div class="spec-val">4-Ch 24-bit</div>
+              <div class="spec-lbl" data-i18n="spec1">2x ADS1220 @ 250 SPS</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val">37.5 mm</div>
+              <div class="spec-lbl" data-i18n="spec2">Quick-Slide Bridge (Oz Free)</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val">11.0 g PLA</div>
+              <div class="spec-lbl" data-i18n="spec3">NeuroBand v8.0 Wrist Pod</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val">1.4 g / clip</div>
+              <div class="spec-lbl" data-i18n="spec4">Clinical Ear Clips A1/A2</div>
+            </div>
           </div>
         </div>
-
-        <div class="bento-card span-5">
-          <div>
-            <div class="metric-big">88 x 84 mm</div>
-            <div class="mono-meta">v7.0 Wire-Channeled Bay (~46.8 g) + Low-Profile 37.5 mm Bridge (~22.1 g)</div>
-          </div>
-          <div>
-            <h3>Tool-Free Snap Nape Stack &amp; Low Bridge</h3>
-            <p>Bolts only at Plane 8 (4x M3) while Sled, LiPo Vault (11.0 mm), and Bay lock together with side cantilever snap-claws and zero hardware screws. Smooth 2.0 mm floor accepts Aluminum Faraday foil toward the ALU GND post.</p>
-          </div>
-          <img class="cad-shot" src="renders_v7/04_Helmet_v7_Rear_QuickSlide_Portal.png" width="1400" height="980" alt="Quick-Slide Bridge slid open showing clear Oz and POz portal">
-        </div>
-
-        <div class="bento-card span-5">
-          <img class="cad-shot" src="renders_v7/06_Biometric_Watch_and_Accessories_v7.png" width="1400" height="980" alt="Biometric Watch Bay, Comfort Stabilizer Tip, Strut Clip, and Ear Clips">
-          <div>
-            <h3>Watch Bay, Strut Clips &amp; Comfort Stabilizers</h3>
-            <p>Curved 68 x 41 mm forearm pod (MAX30102 + 10k NTC + Elegoo GSR gold window + 22 mm lugs) alongside snap-on 4-wire Ultracortex frame clips and Octabolt stabilizer comfort tips.</p>
-          </div>
-        </div>
-
-        <div class="bento-card span-7 tinted">
-          <div>
-            <h3>3-Layer Shielding, Star Power &amp; Scientific Suite</h3>
-            <ul class="rules-list">
-              <li><strong>Aluminum + Plastic + Double-Sided Tape:</strong> Ground Aluminum foil to the dedicated ALU GND corner post, insulate completely with PVC tape, then mount PCBs inside the walled 4.6 mm channels and Central Star Power Bus.</li>
-              <li><strong>Travel Ready &amp; Wet/Saline Pogo Safety:</strong> Lightly touch only the outer 1 mm gold pogo tips on a well-wrung saline cloth; never wear electrodes while connected via non-isolated USB to an AC wall-powered laptop.</li>
-              <li><strong>NeuroLink Pro v7.0 Workstation:</strong> Full Python + WebSockets DSP (68.8 dB 50 Hz notch, 25.6 dB 6-axis IMU NLMS), RTX 3050 CUDA EEGNet, 30s/60s Fixation Calibration, 6 protocols, and EN/IT AI reporting.</li>
-            </ul>
-          </div>
-          <div class="doc-links">
-            <a href="renders_v7/01_Component_Bay_v7_WireChannels.png" target="_blank" rel="noopener" class="btn btn-sm">Bay v7.0 Wire Channels PNG</a>
-            <a href="renders_v7/02_SnapStack_LowProfile_v7.png" target="_blank" rel="noopener" class="btn btn-sm">Snap Stack v7.0 PNG</a>
-            <a href="renders_v7/05_Travel_Clips_Stabilizers_EarClips.png" target="_blank" rel="noopener" class="btn btn-sm">Travel Print Plate PNG</a>
-            <a href="LISTA_STAMPA_VIAGGIO_E_ASSEMBLAGGIO.md" target="_blank" rel="noopener" class="btn btn-sm">Travel Print Checklist</a>
-          </div>
+        <div class="hero-media">
+          <img src="./renders_v8/01_Hero_Helmet_On_3D_Head_Studio.png" alt="NeuroLink BCI v8.0 Ultracortex Mark IV assembly mounted on a 3D human head with Comfort Ear Clips and rear Quick-Slide bay">
+          <div class="media-cap" data-i18n="hero_cap">Blender 5.3 OptiX render: Ultracortex M4 + Full-Octa active caps + v8.0 Comfort Ear Clips + Rear Snap Stack</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Section 3: Embedded Interactive 3D CAD Studio -->
-  <section id="studio" class="section">
-    <div class="container">
-      <div class="studio-header-row">
+    <section id="architecture">
+      <div class="container">
         <div class="sec-head">
-          <h2>Interactive 3D assembly</h2>
-          <p>Inspect all 15 pre-welded STL meshes directly in WebGL. Slide off the Quick-Slide mount, zoom into the Biometric Watch, or click any component to trace its wiring.</p>
-        </div>
-        <a href="NeuroLink_Complete_BCI_Studio.html" class="btn">Open Fullscreen Workbench</a>
-      </div>
-
-      <div class="studio-grid">
-        <div class="viewport-box" id="studioViewport">
-          <div class="vp-status" id="vpStatus">Loading WebGL geometry...</div>
-        </div>
-
-        <aside class="studio-panel">
           <div>
-            <div class="ctrl-label">Camera Views</div>
-            <div class="btn-group" id="camGroup">
-              <button type="button" class="btn btn-sm is-active" onclick="setStudioCam('full', this)">Full Headset</button>
-              <button type="button" class="btn btn-sm" onclick="setStudioCam('nape', this)">Quick-Slide Bridge</button>
-              <button type="button" class="btn btn-sm" onclick="setStudioCam('inside', this)">Internal PCBs</button>
-              <button type="button" class="btn btn-sm" onclick="setStudioCam('electrode', this)">Active Electrode</button>
-              <button type="button" class="btn btn-sm" onclick="setStudioCam('bio', this)">Biometric Watch</button>
-              <button type="button" class="btn btn-sm" onclick="setStudioCam('cables', this)">Cables</button>
+            <h2 data-i18n="arch_title">Hardware Architecture v8.0 &amp; Bench Prototypes</h2>
+            <p class="sec-sub" data-i18n="arch_sub">Every sub-assembly is modeled in parametric OpenSCAD, verified with numpy geometry audits for flat bed adhesion (0 supports), and integrated with physical bench hardware.</p>
+          </div>
+        </div>
+
+        <div class="cards-2" style="margin-bottom:24px;">
+          <article class="card">
+            <img class="shot" src="./renders_v8/03_NeuroBand_v8_Bracelet_On_3D_Wrist.png" alt="NeuroBand v8.0 compact wrist pod and inverted skin-contact bay">
+            <div class="card-body">
+              <div class="card-title" data-i18n="c1_t">NeuroBand v8.0: Wrist PPG &amp; NTC Pod (39 x 36 x 11.4 mm)</div>
+              <p class="card-text" data-i18n="c1_p">
+                Redesigned from the bottom up as an ergonomic watch-sized capsule (~11.0 g total PLA). The skin-facing saddle exposes the MAX30102 optical pulse/SpO2 sensor and a thermally isolated 10k NTC probe at +10.5 mm, anchored by dual articulated 22 mm strap cuffs. A front 3P GSR port passes through to the external Elegoo palmar/finger conductance sensor.
+              </p>
+              <div class="pill-row">
+                <span class="pill">MAX30102 I2C (GPIO8/9)</span>
+                <span class="pill">10k NTC (GPIO2)</span>
+                <span class="pill">3P GSR Pass-Through</span>
+                <span class="pill">22 mm Semi-Strap Cuffs</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="shot" src="./renders_v8/04_Clinical_Comfort_Ear_Clips_v8_Studio.png" alt="Clinical Comfort Ear Clips v8.0 A1 and A2 with silver wire channels">
+            <div class="card-body">
+              <div class="card-title" data-i18n="c2_t">Clinical Comfort Ear Clips v8.0 (A1 Left REF / A2 Right GND)</div>
+              <p class="card-text" data-i18n="c2_p">
+                Trimmed by 60% in volume compared to v7 down to 33.7 x 12.7 x 9.6 mm (1.4 g each). A compliant C-flex hinge holds a gentle 2.40 mm resting gap with chamfered skin pads, internal 30AWG silver-plated PTFE wire grooves, and rear strain-relief eyelets built for over-the-ear helix cable routing.
+              </p>
+              <div class="pill-row">
+                <span class="pill">A1 = 1.65 V Mid-Rail REF</span>
+                <span class="pill">A2 = Analog GND Bias</span>
+                <span class="pill">Over-Ear Helix Routing</span>
+                <span class="pill">2.8 g / Pair</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="shot" src="./renders_v8/02_Rear_SnapStack_On_3D_Head_Oz_POz.png" alt="Quick-Slide Low-Profile Bridge on occipital Plane 8 clearing Oz and POz electrodes">
+            <div class="card-body">
+              <div class="card-title" data-i18n="c3_t">Quick-Slide Bridge &amp; Tool-Free Snap Stack (37.5 mm)</div>
+              <p class="card-text" data-i18n="c3_p">
+                Mounted on Ultracortex Plane 8 with only four M3x8 screws while leaving an unobstructed 48.2 x 40 mm portal directly over both Oz and POz nodes. The Universal Snap Sled, LiPo Safety Vault (SR250 PPTC fuse + SS12D00 hardware cutoff switch), and Wire-Pro Bay snap lock mechanically without tools and slide off in 1 second.
+              </p>
+              <div class="pill-row">
+                <span class="pill">Clears Oz &amp; POz</span>
+                <span class="pill">Tool-Free Latching</span>
+                <span class="pill">SR250 Fuse + Guarded Switch</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="shot" src="./renders_v8/05_WirePro_Bay_v8_Internal_Studio.png" alt="Wire-Pro Bay v8.0 internal wiring channels, Faraday base plate, and drop-in Dupont pockets">
+            <div class="card-body">
+              <div class="card-title" data-i18n="c4_t">Wire-Pro Bay v8.0: Shielded Compartments &amp; Wire Channels</div>
+              <p class="card-text" data-i18n="c4_p">
+                Flat 2.0 mm shielded floor engineered for grounded aluminum tape + insulating PET tape + 3M VHB PCB mounting. Millimeter-accurate bays cradle the ESP32-S3 SuperMini, HC-5509 USB-C LiPo charger (+1.5 mm offset), header-free MPU-9250/6500 IMU on dowel alignment pins, dual ADS1220 ADCs, and seven labeled drop-in Dupont pockets.
+              </p>
+              <div class="pill-row">
+                <span class="pill">ALU Faraday Ground</span>
+                <span class="pill">MPU-9250 @ [0.0, 0.6]</span>
+                <span class="pill">7x Stop-Blocked Ports</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 style="margin-bottom:14px;" data-i18n="photos_heading">Verified Physical Prints &amp; Live Bench Capture</h3>
+        <div class="cards-4">
+          <div class="card photo-card">
+            <img class="shot" src="./docs/photos/01_full_octa_active_electrode.jpg" alt="Printed Full-Octa active EEG electrode with spring-loaded gold pogo pins">
+            <div class="card-body">
+              <div class="card-title" style="font-size:0.96rem;" data-i18n="ph1_t">Full-Octa Active Electrode</div>
+              <p class="card-text" style="font-size:0.84rem;" data-i18n="ph1_p">6-pin gold spring array inside the friction-fit threaded Octabolt holder.</p>
             </div>
           </div>
+          <div class="card photo-card">
+            <img class="shot" src="./docs/photos/02_full_octa_mounted_on_helmet.jpg" alt="Full-Octa active electrode threaded directly into Ultracortex Mark IV frame">
+            <div class="card-body">
+              <div class="card-title" style="font-size:0.96rem;" data-i18n="ph2_t">Helmet Thread Integration</div>
+              <p class="card-text" style="font-size:0.84rem;" data-i18n="ph2_p">Local INA333 buffering at 0 cm scalp distance suppresses cable mains hum.</p>
+            </div>
+          </div>
+          <div class="card photo-card">
+            <img class="shot" src="./docs/photos/03_ultracortex_helmet_prototype.jpg" alt="Printed Ultracortex Mark IV frame on bench with mounted WCMCU-333 enclosure">
+            <div class="card-body">
+              <div class="card-title" style="font-size:0.96rem;" data-i18n="ph3_t">Ultracortex M4 Frame Build</div>
+              <p class="card-text" style="font-size:0.84rem;" data-i18n="ph3_p">M4 Medium lattice assembled on the workbench with active amplifier caps.</p>
+            </div>
+          </div>
+          <div class="card photo-card">
+            <img class="shot" src="./docs/photos/04_live_eeg_imu_neuro_simulator.jpg" alt="Live 4-channel EEG and IMU motion calibration GUI running on COM5">
+            <div class="card-body">
+              <div class="card-title" style="font-size:0.96rem;" data-i18n="ph4_t">Live 4-Ch GUI &amp; IMU Cancel</div>
+              <p class="card-text" style="font-size:0.84rem;" data-i18n="ph4_p">Real-time serial acquisition showing 10-20 map, PSD bands, and IMU orientation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="studio">
+      <div class="container">
+        <div class="sec-head">
           <div>
-            <div class="ctrl-label">
-              <span>Explode Assembly</span>
-              <span class="mono" id="explodeReadout">0%</span>
-            </div>
-            <input type="range" id="explodeInput" min="0" max="100" value="0">
+            <h2 data-i18n="studio_title">Interactive 3D Head &amp; Wrist Assembly</h2>
+            <p class="sec-sub" data-i18n="studio_sub">Inspect every STL mesh in v8.0 mounted on the aligned 3D human head and forearm mannequins. Click any component for electrical pinouts and mechanical notes.</p>
           </div>
+          <a class="btn" href="./NeuroLink_Complete_BCI_Studio.html" data-i18n="studio_open_full">Open Pro Workbench (Oscilloscope + Pinout)</a>
+        </div>
 
+        <div class="studio-shell">
+          <div class="studio-toolbar">
+            <div class="studio-btns">
+              <button class="btn active" type="button" data-cam="full" data-i18n="cam_full">Full Helmet</button>
+              <button class="btn" type="button" data-cam="nape" data-i18n="cam_nape">Rear Bridge (Oz/POz)</button>
+              <button class="btn" type="button" data-cam="bio" data-i18n="cam_bio">NeuroBand v8</button>
+              <button class="btn" type="button" data-cam="ear" data-i18n="cam_ear">Ear Clips v8</button>
+              <button class="btn" type="button" data-cam="inside" data-i18n="cam_in">Wire-Pro Interior</button>
+            </div>
+            <div class="studio-btns">
+              <button class="btn active" id="stBtnMan" type="button">3D Head &amp; Wrist: ON</button>
+              <button class="btn" id="stBtnSlide" type="button">Quick-Slide: Locked</button>
+              <label style="font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:8px;font-family:var(--mono);">
+                <span data-i18n="explode_lbl">Explode</span>
+                <input id="stExplode" type="range" min="0" max="100" value="0" style="width:110px;">
+                <span id="stExplodePct">0%</span>
+              </label>
+            </div>
+          </div>
+          <div class="studio-wrap">
+            <div id="studioCanvasWrap"></div>
+            <aside class="studio-side">
+              <div class="inspector-box" id="stInspector">
+                <div class="inspector-meta">REV 8.0 INTERACTIVE INSPECTOR</div>
+                <h3>NeuroLink v8.0 Complete Stack</h3>
+                <p style="color:var(--muted);line-height:1.5;">Drag to orbit, right-drag to pan, scroll to zoom. Click the helmet, rear bay, NeuroBand wrist pod, or Comfort Ear Clips to inspect pinouts.</p>
+              </div>
+              <div class="inspector-box">
+                <div class="inspector-meta" data-i18n="wear_h">WEARING CHECKLIST</div>
+                <p style="color:var(--muted);font-size:0.83rem;line-height:1.5;" data-i18n="wear_p">
+                  1. Lightly dampen electrode pogo tips on a squeezed saline cloth before seating.<br>
+                  2. Loop Ear Clip A1 (Left, 1.65V) &amp; A2 (Right, GND) cables over the ear helix into strut clips.<br>
+                  3. Strap NeuroBand v8.0 on distal forearm; route 3P GSR out to palm/fingers.
+                </p>
+              </div>
+              <img src="./renders_v8/06_NeuroLink_v8_Complete_System_Showcase.png" alt="Full NeuroLink v8 system overview" style="width:100%;border-radius:9px;border:1px solid var(--border);margin-top:auto;">
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <div class="container">
+        <div class="sec-head">
           <div>
-            <div class="ctrl-label">Hardware Layers</div>
-            <div class="btn-group">
-              <button type="button" class="btn btn-sm" id="btnQuickSlide">Quick-Slide: Locked</button>
-              <button type="button" class="btn btn-sm" id="btnAuto">Auto Explode</button>
-              <button type="button" class="btn btn-sm is-active" id="btnLipo">LiPo Vault: ON</button>
-              <button type="button" class="btn btn-sm" id="btnXray">X-Ray Shell</button>
-              <button type="button" class="btn btn-sm is-active" id="btnPulses">Signal Pulses</button>
+            <h2 data-i18n="sim_title">Multimodal Signal &amp; Adaptive NLMS Simulator</h2>
+            <p class="sec-sub" data-i18n="sim_sub">Interactive browser signal generator modeling 4-channel scalp EEG (Fp1, Fp2, C3, Oz), live FFT power spectrum, MPU-9250 NLMS motion artifact subtraction, and NeuroBand v8.0 optical PPG + temperature telemetry.</p>
+          </div>
+        </div>
+
+        <div class="sim-shell">
+          <div class="sim-bar">
+            <div class="studio-btns" id="simPresets">
+              <button class="btn active" type="button" data-preset="alpha" data-i18n="pre_alpha">Alpha 10 Hz (Relax)</button>
+              <button class="btn" type="button" data-preset="ssvep" data-i18n="pre_ssvep">12 Hz SSVEP Visual Lock</button>
+              <button class="btn" type="button" data-preset="motor" data-i18n="pre_motor">Motor Imagery C3 (Mu Drop)</button>
+              <button class="btn" type="button" data-preset="beta" data-i18n="pre_beta">Focused Beta Workload</button>
+              <button class="btn" type="button" data-preset="motion" data-i18n="pre_motion">Head Motion Stress Test</button>
+            </div>
+            <div class="studio-btns">
+              <button class="btn active mono" id="simNlmsBtn" type="button">NLMS IMU Filter: ON</button>
+              <button class="btn active mono" id="simNotchBtn" type="button">50 Hz Notch: ON</button>
+              <button class="btn mono" id="simSpikeBtn" type="button">Inject Motion Impulse</button>
             </div>
           </div>
 
-          <div class="inspector-box" id="inspectorBox">
-            <h4>Quick-Slide Bridge and Armored Bay v6.0</h4>
-            <p>Plane 8 dovetail bridge projects to w=42.0 mm with a 48.2 x 40 mm open Oz portal and clear POz top access, plus a guarded LiPo Safety Vault and 86 x 82 mm Faraday-ready Bay.</p>
-            <code>4x M3 (30.5, 29.5) | Bay PLA: ~40.1 g | Bridge: ~23.3 g</code>
+          <div class="sim-canvases">
+            <div class="sim-pane">
+              <div class="sim-pane-title">
+                <span data-i18n="scope_eeg">4-CH EEG STREAM (SOLID = NLMS CLEANED / FAINT = RAW CONTAMINATED)</span>
+                <span id="simStateTag">STATE: RELAXED ALPHA</span>
+              </div>
+              <canvas id="eegCanvas" class="scope" height="295"></canvas>
+            </div>
+            <div class="sim-pane">
+              <div class="sim-pane-title">
+                <span data-i18n="scope_fft">FFT SPECTRUM (Oz / C3, 1-45 Hz)</span>
+                <span id="simPeakHz">Peak: 10.2 Hz</span>
+              </div>
+              <canvas id="fftCanvas" class="scope" height="142"></canvas>
+              <div class="sim-pane-title" style="margin-top:10px;">
+                <span data-i18n="scope_ppg">NEUROBAND v8.0 PPG OPTICAL PULSE</span>
+                <span>MAX30102 100 Hz</span>
+              </div>
+              <canvas id="ppgCanvas" class="scope" height="114"></canvas>
+            </div>
           </div>
-        </aside>
+
+          <div class="bio-metrics">
+            <div class="bio-stat">
+              <div class="k" data-i18n="m_bpm">Heart Rate (MAX30102)</div>
+              <div class="v" id="valBpm">68 BPM</div>
+            </div>
+            <div class="bio-stat">
+              <div class="k" data-i18n="m_spo2">SpO2 Oxygenation</div>
+              <div class="v" id="valSpo2">98.4 %</div>
+            </div>
+            <div class="bio-stat">
+              <div class="k" data-i18n="m_temp">Wrist Temp (10k NTC)</div>
+              <div class="v" id="valTemp">33.8 C</div>
+            </div>
+            <div class="bio-stat">
+              <div class="k" data-i18n="m_gsr">Palmar GSR (Elegoo A0)</div>
+              <div class="v" id="valGsr">4.2 uS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="developer">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="dev_title">About the Developer: Gioele Rolando</h2>
+            <p class="sec-sub" data-i18n="dev_sub">Independent 16-year-old hardware and software developer in Italy, building open neural interfaces from analog circuit layout to GPU-accelerated signal processing.</p>
+          </div>
+          <a class="btn primary" href="https://github.com/Gioele-Rolando" target="_blank" rel="noopener">GitHub @Gioele-Rolando</a>
+        </div>
+
+        <div class="dev-grid">
+          <div class="card">
+            <div class="card-body">
+              <div class="card-title" data-i18n="dev_profile_t">Engineering Disciplines &amp; Stack</div>
+              <p class="card-text" data-i18n="dev_profile_p">
+                NeuroLink BCI was designed and prototyped end-to-end across mechanical CAD, mixed-signal analog front-end wiring, embedded firmware, and Python GPU workstations: combining affordable modular PCBs with rigorous mechanical protection and reproducible signal analysis.
+              </p>
+              <div class="cards-2" style="gap:12px;margin-top:14px;">
+                <div class="spec-box">
+                  <div class="spec-val" style="font-size:0.88rem;color:var(--cyan);">CAD &amp; Mechanisms</div>
+                  <div class="spec-lbl">Parametric OpenSCAD, compliant ear-clip flexures, Bambu Lab A1 tool-free snap interlocks, Blender Cycles renders.</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-val" style="font-size:0.88rem;color:var(--cyan);">Analog &amp; Mixed-Signal</div>
+                  <div class="spec-lbl">INA333 active preamps, 24-bit SPI ADS1220, mid-rail 1.65 V biasing, SR250 PPTC LiPo protection, aluminum Faraday tape shielding.</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-val" style="font-size:0.88rem;color:var(--cyan);">Embedded &amp; Real-Time DSP</div>
+                  <div class="spec-lbl">ESP32-S3 telemetry, MPU-9250 I2C adaptive NLMS artifact cancellation, IIR Butterworth + 50 Hz notch filtering, FFT PSD.</div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-val" style="font-size:0.88rem;color:var(--cyan);">Workstation &amp; CUDA AI</div>
+                  <div class="spec-lbl">FastAPI WebSockets, PyTorch RTX 3050 CUDA inference, calibrated baseline tests, bilingual WebGL/Canvas instrumentation.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="t-item">
+              <div class="t-ver">REV 1.0 - 2.0</div>
+              <h4 data-i18n="tl1_t">Breadboard Analog Chain &amp; Gyroscope Orientation Calibration</h4>
+              <p data-i18n="tl1_p">Verified inverted sensor orientation transforms, pitch/roll baseline calibration, and real-time motion artifact rejection proofs on bench hardware.</p>
+            </div>
+            <div class="t-item">
+              <div class="t-ver">REV 4.0 - 6.0</div>
+              <h4 data-i18n="tl2_t">Full-Octa Active Electrode Caps &amp; Quick-Slide Nape Portal</h4>
+              <p data-i18n="tl2_p">Moved INA333 amplification directly onto spring-loaded 6-pin pogo holders and architected a high-clearance occipital bridge freeing Oz and POz electrodes.</p>
+            </div>
+            <div class="t-item">
+              <div class="t-ver">REV 7.0</div>
+              <h4 data-i18n="tl3_t">Wire-Pro Faraday Bay, Tool-Free Interlocks &amp; NeuroLink Pro</h4>
+              <p data-i18n="tl3_p">Added internal wire channels, grounded aluminum-tape baseplate, stabilizer Octabolt comfort tips, and the full PyTorch RTX 3050 + FastAPI workstation suite.</p>
+            </div>
+            <div class="t-item">
+              <div class="t-ver">REV 8.0 (CURRENT)</div>
+              <h4 data-i18n="tl4_t">NeuroBand Wrist Pod &amp; Clinical Comfort Ear Clips</h4>
+              <p data-i18n="tl4_p">Compact 39 x 36 x 11.4 mm PPG/NTC wrist pod with 3P GSR pass-through plus 1.4 g discrete medical ear clips, validated on 3D anatomical meshes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hardware">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="hw_title">STL v8.0 Fabrication Catalog &amp; Software Launch</h2>
+            <p class="sec-sub" data-i18n="hw_sub">All 16 verified STL print files print flat on a Bambu Lab A1 bed in PLA with zero supports required.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_file">STL File (stl_v8/)</th>
+                <th data-i18n="th_dim">Bounding Box (mm)</th>
+                <th data-i18n="th_wt">PLA Weight (A1)</th>
+                <th data-i18n="th_role">Mechanical &amp; Electrical Role</th>
+                <th data-i18n="th_cad">SCAD Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="./stl_v8/04_Component_Bay_v8_Print_Both_A1.stl"><code>04_Component_Bay_v8_Print_Both_A1.stl</code></a></td>
+                <td><code>184.0 x 84.0 x 14.8</code></td>
+                <td>~46.8 g (Base + Lid)</td>
+                <td>Shielded Wire-Pro electronics enclosure, 7 drop-in Dupont pockets, MPU-9250 dowel mount</td>
+                <td><a href="./cad_v8/04_Component_Bay_v8_0_WirePro.scad"><code>04_...WirePro.scad</code></a></td>
+              </tr>
+              <tr>
+                <td><a href="./stl_v8/05b_QuickSlide_Bridge_Sled_Pins_A1.stl"><code>05b_QuickSlide_Bridge_Sled_Pins_A1.stl</code></a></td>
+                <td><code>160.2 x 91.4 x 37.5</code></td>
+                <td>~32.8 g (Plate)</td>
+                <td>37.5 mm low-profile Plane 8 portal bridge (clears Oz &amp; POz) + tool-free Universal Snap Sled</td>
+                <td><a href="./cad_v8/05_QuickSlide_LowProfile_SnapStack_v8_0.scad"><code>05_...SnapStack.scad</code></a></td>
+              </tr>
+              <tr>
+                <td><a href="./stl_v8/07_LiPo_Snap_Vault_v8.stl"><code>07_LiPo_Snap_Vault_v8.stl</code></a></td>
+                <td><code>95.0 x 66.8 x 16.7</code></td>
+                <td>~15.8 g</td>
+                <td>3.7 V LiPo vault with SR250 PPTC polyfuse bay and collision-guarded SS12D00 cutoff switch</td>
+                <td><a href="./cad_v8/05_QuickSlide_LowProfile_SnapStack_v8_0.scad"><code>05_...SnapStack.scad</code></a></td>
+              </tr>
+              <tr>
+                <td><a href="./stl_v8/08b_Comfort_Ear_Clips_Pair_A1_A2_v8.stl"><code>08b_Comfort_Ear_Clips_Pair_A1_A2_v8.stl</code></a></td>
+                <td><code>33.7 x 31.7 x 9.6</code></td>
+                <td>~2.8 g (1.4 g each)</td>
+                <td>Clinical Comfort Ear Clips A1 (1.65V REF) &amp; A2 (GND) with C-flex hinge and helix relief loops</td>
+                <td><a href="./cad_v8/08_Clinical_Comfort_Ear_Clip_v8_0.scad"><code>08_...Ear_Clip.scad</code></a></td>
+              </tr>
+              <tr>
+                <td><a href="./stl_v8/09_NeuroBand_Print_Set_A1.stl"><code>09_NeuroBand_Print_Set_A1.stl</code></a></td>
+                <td><code>92.9 x 76.0 x 21.8</code></td>
+                <td>~11.0 g (4-part set)</td>
+                <td>NeuroBand v8.0 wrist pod: skin saddle + crown bezel + 2x 22 mm cuffs (MAX30102 + NTC + 3P GSR)</td>
+                <td><a href="./cad_v8/09_NeuroBand_Biometric_Bracelet_v8_0.scad"><code>09_...NeuroBand.scad</code></a></td>
+              </tr>
+              <tr>
+                <td><a href="./stl_v8/10_Travel_Pack_12xClips_6xTips_A1.stl"><code>10_Travel_Pack_12xClips_6xTips_A1.stl</code></a></td>
+                <td><code>111.4 x 60.2 x 16.1</code></td>
+                <td>~18.4 g (18 parts)</td>
+                <td>12x Ultracortex snap strut cable clips + 6x threaded Octabolt non-conductive comfort stabilizers</td>
+                <td><a href="./cad_v8/10_Ultracortex_Cable_Clip_and_Stabilizer_v8_0.scad"><code>10_...TravelPack.scad</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cards-2" style="margin-top:22px;">
+          <div class="card">
+            <div class="card-body">
+              <div class="card-title" data-i18n="sw_t">NeuroLink Pro v7 Workstation (Python + CUDA)</div>
+              <p class="card-text" data-i18n="sw_p">Run the full scientific suite locally with live serial acquisition, 30s/60s resting baseline calibration, cognitive tasks, thermal monitoring, and RTX 3050 PyTorch spectral inference:</p>
+              <div class="code-box">git clone https://github.com/Gioele-Rolando/NeuroLink-BCI.git<br>cd NeuroLink-BCI/software/neurolink_pro<br>pip install -r requirements.txt<br>python run_neurolink.py</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="card-title" data-i18n="doc_t">Fabrication &amp; Attribution Documentation</div>
+              <p class="card-text" data-i18n="doc_p">Complete Italian engineering docs, Bambu Lab A1 travel-kit checklists, and open-hardware attribution notices are included directly in the repository:</p>
+              <div class="pill-row">
+                <a class="btn" href="./PROGETTO_SCATOLA_NUCA_NEUROLINK.md">PROGETTO_SCATOLA_NUCA_NEUROLINK.md</a>
+                <a class="btn" href="./LISTA_STAMPA_VIAGGIO_E_ASSEMBLAGGIO.md">LISTA_STAMPA_VIAGGIO_E_ASSEMBLAGGIO.md</a>
+                <a class="btn" href="./THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>NeuroLink BCI v8.0 by Gioele Rolando (<a href="https://github.com/Gioele-Rolando" target="_blank" rel="noopener">@Gioele-Rolando</a>). Open Hardware (CERN-OHL-S-2.0) &amp; Software (MIT).</div>
+      <div class="pill-row">
+        <a href="./README.md">README.md</a>
+        <a href="./LICENSE-HARDWARE.md">LICENSE-HARDWARE.md</a>
+        <a href="./NeuroLink_Complete_BCI_Studio.html">3D Workbench</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- Section 4: Interactive EEG & IMU Motion-Filter Simulator -->
-  <section id="simulator" class="section">
-    <div class="container">
-      <div class="sec-head">
-        <h2>EEG and IMU artifact simulator</h2>
-        <p>Test how head acceleration captured by the rear MPU-9250 injects low-frequency motion drift into EEG leads and how adaptive ICA suppression clears the trace.</p>
-      </div>
+  <script src="./js/three.min.js"></script>
+  <script src="./js/OrbitControls.js"></script>
+  <script src="./stl_bundle.js"></script>
+  <script>
+    // ================= 1. BILINGUAL & THEME SWITCHER =================
+    const I18N = {
+      en: {
+        nav_arch: "Architecture", nav_studio: "3D Head Studio", nav_sim: "Signal Simulator",
+        nav_dev: "Developer", nav_hw: "STL v8.0 & Code", nav_workbench: "Full 3D Workbench",
+        hero_eyebrow: "OPEN HARDWARE MULTIMODAL BCI / REV 8.0",
+        hero_title: "Active Dry-Electrode EEG & Biometric Wrist Telemetry.",
+        hero_lead: "A complete, zero-support 3D-printed instrumentation stack for Ultracortex Mark IV: active INA333 scalp electrodes, a 37.5 mm Quick-Slide occipital bridge leaving Oz and POz unobstructed, tool-free snap LiPo bay, clinical-style 1.4 g ear clips, NeuroBand v8.0 PPG/NTC wrist pod, and RTX 3050 CUDA adaptive signal processing.",
+        cta_studio: "Inspect 3D Head Assembly", cta_sim: "Run NLMS Simulator",
+        spec1: "2x ADS1220 @ 250 SPS", spec2: "Quick-Slide Bridge (Oz Free)",
+        spec3: "NeuroBand v8.0 Wrist Pod", spec4: "Clinical Ear Clips A1/A2",
+        hero_cap: "Blender 5.3 OptiX render: Ultracortex M4 + Full-Octa active caps + v8.0 Comfort Ear Clips + Rear Snap Stack",
+        arch_title: "Hardware Architecture v8.0 & Bench Prototypes",
+        arch_sub: "Every sub-assembly is modeled in parametric OpenSCAD, verified with numpy geometry audits for flat bed adhesion (0 supports), and integrated with physical bench hardware.",
+        c1_t: "NeuroBand v8.0: Wrist PPG & NTC Pod (39 x 36 x 11.4 mm)",
+        c1_p: "Redesigned from the bottom up as an ergonomic watch-sized capsule (~11.0 g total PLA). The skin-facing saddle exposes the MAX30102 optical pulse/SpO2 sensor and a thermally isolated 10k NTC probe at +10.5 mm, anchored by dual articulated 22 mm strap cuffs. A front 3P GSR port passes through to the external Elegoo palmar/finger conductance sensor.",
+        c2_t: "Clinical Comfort Ear Clips v8.0 (A1 Left REF / A2 Right GND)",
+        c2_p: "Trimmed by 60% in volume compared to v7 down to 33.7 x 12.7 x 9.6 mm (1.4 g each). A compliant C-flex hinge holds a gentle 2.40 mm resting gap with chamfered skin pads, internal 30AWG silver-plated PTFE wire grooves, and rear strain-relief eyelets built for over-the-ear helix cable routing.",
+        c3_t: "Quick-Slide Bridge & Tool-Free Snap Stack (37.5 mm)",
+        c3_p: "Mounted on Ultracortex Plane 8 with only four M3x8 screws while leaving an unobstructed 48.2 x 40 mm portal directly over both Oz and POz nodes. The Universal Snap Sled, LiPo Safety Vault (SR250 PPTC fuse + SS12D00 hardware cutoff switch), and Wire-Pro Bay snap lock mechanically without tools and slide off in 1 second.",
+        c4_t: "Wire-Pro Bay v8.0: Shielded Compartments & Wire Channels",
+        c4_p: "Flat 2.0 mm shielded floor engineered for grounded aluminum tape + insulating PET tape + 3M VHB PCB mounting. Millimeter-accurate bays cradle the ESP32-S3 SuperMini, HC-5509 USB-C LiPo charger (+1.5 mm offset), header-free MPU-9250/6500 IMU on dowel alignment pins, dual ADS1220 ADCs, and seven labeled drop-in Dupont pockets.",
+        photos_heading: "Verified Physical Prints & Live Bench Capture",
+        ph1_t: "Full-Octa Active Electrode", ph1_p: "6-pin gold spring array inside the friction-fit threaded Octabolt holder.",
+        ph2_t: "Helmet Thread Integration", ph2_p: "Local INA333 buffering at 0 cm scalp distance suppresses cable mains hum.",
+        ph3_t: "Ultracortex M4 Frame Build", ph3_p: "M4 Medium lattice assembled on the workbench with active amplifier caps.",
+        ph4_t: "Live 4-Ch GUI & IMU Cancel", ph4_p: "Real-time serial acquisition showing 10-20 map, PSD bands, and IMU orientation.",
+        studio_title: "Interactive 3D Head & Wrist Assembly",
+        studio_sub: "Inspect every STL mesh in v8.0 mounted on the aligned 3D human head and forearm mannequins. Click any component for electrical pinouts and mechanical notes.",
+        studio_open_full: "Open Pro Workbench (Oscilloscope + Pinout)",
+        cam_full: "Full Helmet", cam_nape: "Rear Bridge (Oz/POz)", cam_bio: "NeuroBand v8", cam_ear: "Ear Clips v8", cam_in: "Wire-Pro Interior",
+        explode_lbl: "Explode", wear_h: "WEARING CHECKLIST",
+        wear_p: "1. Lightly dampen electrode pogo tips on a squeezed saline cloth before seating.<br>2. Loop Ear Clip A1 (Left, 1.65V) & A2 (Right, GND) cables over the ear helix into strut clips.<br>3. Strap NeuroBand v8.0 on distal forearm; route 3P GSR out to palm/fingers.",
+        sim_title: "Multimodal Signal & Adaptive NLMS Simulator",
+        sim_sub: "Interactive browser signal generator modeling 4-channel scalp EEG (Fp1, Fp2, C3, Oz), live FFT power spectrum, MPU-9250 NLMS motion artifact subtraction, and NeuroBand v8.0 optical PPG + temperature telemetry.",
+        pre_alpha: "Alpha 10 Hz (Relax)", pre_ssvep: "12 Hz SSVEP Visual Lock", pre_motor: "Motor Imagery C3 (Mu Drop)", pre_beta: "Focused Beta Workload", pre_motion: "Head Motion Stress Test",
+        scope_eeg: "4-CH EEG STREAM (SOLID = NLMS CLEANED / FAINT = RAW CONTAMINATED)",
+        scope_fft: "FFT SPECTRUM (Oz / C3, 1-45 Hz)",
+        scope_ppg: "NEUROBAND v8.0 PPG OPTICAL PULSE",
+        m_bpm: "Heart Rate (MAX30102)", m_spo2: "SpO2 Oxygenation", m_temp: "Wrist Temp (10k NTC)", m_gsr: "Palmar GSR (Elegoo A0)",
+        dev_title: "About the Developer: Gioele Rolando",
+        dev_sub: "Independent 16-year-old hardware and software developer in Italy, building open neural interfaces from analog circuit layout to GPU-accelerated signal processing.",
+        dev_profile_t: "Engineering Disciplines & Stack",
+        dev_profile_p: "NeuroLink BCI was designed and prototyped end-to-end across mechanical CAD, mixed-signal analog front-end wiring, embedded firmware, and Python GPU workstations: combining affordable modular PCBs with rigorous mechanical protection and reproducible signal analysis.",
+        tl1_t: "Breadboard Analog Chain & Gyroscope Orientation Calibration", tl1_p: "Verified inverted sensor orientation transforms, pitch/roll baseline calibration, and real-time motion artifact rejection proofs on bench hardware.",
+        tl2_t: "Full-Octa Active Electrode Caps & Quick-Slide Nape Portal", tl2_p: "Moved INA333 amplification directly onto spring-loaded 6-pin pogo holders and architected a high-clearance occipital bridge freeing Oz and POz electrodes.",
+        tl3_t: "Wire-Pro Faraday Bay, Tool-Free Interlocks & NeuroLink Pro", tl3_p: "Added internal wire channels, grounded aluminum-tape baseplate, stabilizer Octabolt comfort tips, and the full PyTorch RTX 3050 + FastAPI workstation suite.",
+        tl4_t: "NeuroBand Wrist Pod & Clinical Comfort Ear Clips", tl4_p: "Compact 39 x 36 x 11.4 mm PPG/NTC wrist pod with 3P GSR pass-through plus 1.4 g discrete medical ear clips, validated on 3D anatomical meshes.",
+        hw_title: "STL v8.0 Fabrication Catalog & Software Launch",
+        hw_sub: "All 16 verified STL print files print flat on a Bambu Lab A1 bed in PLA with zero supports required.",
+        th_file: "STL File (stl_v8/)", th_dim: "Bounding Box (mm)", th_wt: "PLA Weight (A1)", th_role: "Mechanical & Electrical Role", th_cad: "SCAD Source",
+        sw_t: "NeuroLink Pro v7 Workstation (Python + CUDA)",
+        sw_p: "Run the full scientific suite locally with live serial acquisition, 30s/60s resting baseline calibration, cognitive tasks, thermal monitoring, and RTX 3050 PyTorch spectral inference:",
+        doc_t: "Fabrication & Attribution Documentation",
+        doc_p: "Complete Italian engineering docs, Bambu Lab A1 travel-kit checklists, and open-hardware attribution notices are included directly in the repository:"
+      },
+      it: {
+        nav_arch: "Architettura", nav_studio: "Studio 3D Testa", nav_sim: "Simulatore Segnali",
+        nav_dev: "Sviluppatore", nav_hw: "STL v8.0 & Codice", nav_workbench: "Workbench 3D Completo",
+        hero_eyebrow: "OPEN HARDWARE MULTIMODAL BCI / REV 8.0",
+        hero_title: "EEG Attivo a Secco & Telemetria Biometrica da Polso.",
+        hero_lead: "Stack completo stampato in 3D senza supporti per Ultracortex Mark IV: elettrodi attivi INA333, ponte Quick-Slide occipitale da 37.5 mm che lascia liberi Oz e POz, vano LiPo a scatto rapido, clip auricolari cliniche da 1.4 g, bracciale NeuroBand v8.0 PPG/NTC ed elaborazione adattiva CUDA su RTX 3050.",
+        cta_studio: "Esplora Casco 3D su Testa", cta_sim: "Avvia Simulatore NLMS",
+        spec1: "2x ADS1220 @ 250 SPS", spec2: "Bridge Quick-Slide (Oz Libero)",
+        spec3: "Bracciale NeuroBand v8.0", spec4: "Ear Clips Cliniche A1/A2",
+        hero_cap: "Render Blender 5.3 OptiX: Ultracortex M4 + Capsule attive Full-Octa + Ear Clips v8.0 + Stack Nuca",
+        arch_title: "Architettura Hardware v8.0 & Prototipi Reali",
+        arch_sub: "Ogni sottosistema e progettato in OpenSCAD parametrico, verificato a codice con controllo appoggio piano (0 supporti) e integrato su banco reale.",
+        c1_t: "NeuroBand v8.0: Capsula Polso PPG & NTC (39 x 36 x 11.4 mm)",
+        c1_p: "Riprogettata da zero come capsula compatta (~11.0 g PLA). La sella a contatto pelle espone il sensore ottico MAX30102 e la sonda NTC 10k isolata termicamente a +10.5 mm, con doppie anse articolate da 22 mm per semi-cinturino e pass-through 3P frontale verso il sensore GSR Elegoo su mano/dita.",
+        c2_t: "Clinical Comfort Ear Clips v8.0 (A1 SX REF / A2 DX GND)",
+        c2_p: "Volume ridotto del 60% rispetto alla v7 a 33.7 x 12.7 x 9.6 mm (1.4 g ciascuna). Cerniera elastica C-flex con gap da 2.40 mm a riposo, pad smussati anti-pizzicamento, gole interne 30AWG in rame argentato e passacavo per giro sopra l'orecchio (over-ear helix).",
+        c3_t: "Quick-Slide Bridge & Stack a Incastro Tool-Free (37.5 mm)",
+        c3_p: "Fissato su Plane 8 con sole quattro viti M3x8 lasciando un portale 48.2 x 40 mm aperto sopra entrambi i nodi Oz e POz. Sled universale, LiPo Safety Vault (fusibile PPTC SR250 + interruttore protetto SS12D00) e Wire-Pro Bay scattano senza viti e si sfilano in 1 secondo.",
+        c4_t: "Wire-Pro Bay v8.0: Scomparti Schermati & Canali Cavi",
+        c4_p: "Pavimento piatto da 2.0 mm pronto per nastro alluminio a GND + nastro isolante + biadesivo PCB. Sedi al millimetro per ESP32-S3 SuperMini, HC-5509 USB-C, IMU MPU-9250/6500 senza pin su pioli di centraggio, 2x ADS1220 e 7 tasche Dupont etichettate con fermo anti-spinta.",
+        photos_heading: "Stampe Fisiche Verificate & Acquisizione Live",
+        ph1_t: "Elettrodo Attivo Full-Octa", ph1_p: "Gruppo 6 pogo-pin dorati su molla conica dentro holder filettato Octabolt.",
+        ph2_t: "Integrazione su Reticolo M4", ph2_p: "Preamplificatore INA333 a 0 cm dallo scalpo per abbattere il ronzio 50 Hz.",
+        ph3_t: "Casco Ultracortex M4 Reale", ph3_p: "Reticolo Medium stampato su banco con capsule attive montate.",
+        ph4_t: "GUI Live 4-Ch & Filtro IMU", ph4_p: "Streaming seriale in tempo reale con mappa 10-20, bande FFT e assetto giroscopio.",
+        studio_title: "Esploratore 3D Interattivo Testa & Polso",
+        studio_sub: "Ispeziona ogni STL della v8.0 montato sui manichini anatomici 3D di testa e avambraccio. Clicca qualsiasi parte per vedere pinout e geometria.",
+        studio_open_full: "Apri Workbench Pro (Oscilloscopio + Pinout)",
+        cam_full: "Casco Completo", cam_nape: "Bridge Nuca (Oz/POz)", cam_bio: "NeuroBand v8", cam_ear: "Ear Clips v8", cam_in: "Interno Wire-Pro",
+        explode_lbl: "Esplodi", wear_h: "GUIDA RAPIDA ALL'USO",
+        wear_p: "1. Passa le punte dei pogo su un panno appena umido di soluzione salina prima di indossare.<br>2. Fai passare il filo delle Ear Clip A1 (SX 1.65V) & A2 (DX GND) sopra l'orecchio verso la clip 10a.<br>3. Indossa NeuroBand v8.0 sul polso/avambraccio e collega il cavo 3P GSR al sensore Elegoo su mano/dita.",
+        sim_title: "Simulatore Segnali Multimodali & Filtro NLMS Adattivo",
+        sim_sub: "Motore di simulazione interattivo nel browser con 4 canali EEG (Fp1, Fp2, C3, Oz), spettro FFT dal vivo, cancellazione adattiva NLMS da IMU MPU-9250 e onda PPG/NTC di NeuroBand v8.0.",
+        pre_alpha: "Alfa 10 Hz (Riposo)", pre_ssvep: "Lock Visivo SSVEP 12 Hz", pre_motor: "Immaginazione Motoria C3 (Mu)", pre_beta: "Carico Cognitivo Beta", pre_motion: "Stress Test Movimento Testa",
+        scope_eeg: "FLUSSO 4-CH EEG (LINEA PIENA = PULITA NLMS / TENUE = GREZZA)",
+        scope_fft: "SPETTRO FFT (Oz / C3, 1-45 Hz)",
+        scope_ppg: "ONDA OTTICA PPG NEUROBAND v8.0",
+        m_bpm: "Battito Cardiaco (MAX30102)", m_spo2: "Ossigenazione SpO2", m_temp: "Temp. Polso (NTC 10k)", m_gsr: "GSR Palmare (Elegoo A0)",
+        dev_title: "Sviluppatore: Gioele Rolando",
+        dev_sub: "Sviluppatore indipendente di 16 anni in Italia: progettazione end-to-end da circuiti analogici e CAD parametrico fino all'analisi neurale accelerata su GPU.",
+        dev_profile_t: "Competenze Ingegneristiche & Stack",
+        dev_profile_p: "NeuroLink BCI e progettato e testato interamente dallo schema analogico alla meccanica stampabile e alla suite Python GPU, unendo componentistica accessibile a schermatura rigorosa e DSP riproducibile.",
+        tl1_t: "Catena Analogica su Banco & Calibrazione Giroscopio", tl1_p: "Verifica dell'orientamento invertito su vertice, taratura baseline pitch/roll e prime prove sperimentali di soppressione artefatti da movimento.",
+        tl2_t: "Capsule Attive Full-Octa & Portale Quick-Slide", tl2_p: "Amplificazione INA333 spostata direttamente sul supporto a molla conico e bridge occipitale ad alta luce su Oz e POz.",
+        tl3_t: "Wire-Pro Bay Schermata, Incastri Tool-Free & NeuroLink Pro", tl3_p: "Introdotti canali cavi al millimetro, fondo schermato con nastro in alluminio, tip morbide sugli stabilizzatori e workstation CUDA RTX 3050.",
+        tl4_t: "Bracciale NeuroBand & Clinical Comfort Ear Clips", tl4_p: "Capsula da polso compatta 39 x 36 x 11.4 mm con pass-through GSR ed ear clip discrete da 1.4 g validate su modelli anatomici 3D.",
+        hw_title: "Catalogo Stampa STL v8.0 & Avvio Software",
+        hw_sub: "Tutti i 16 file STL v8.0 stampano in piano su Bambu Lab A1 in PLA senza alcun supporto.",
+        th_file: "File STL (stl_v8/)", th_dim: "Ingombro (mm)", th_wt: "Peso PLA (A1)", th_role: "Ruolo Meccanico & Elettrico", th_cad: "Sorgente SCAD",
+        sw_t: "Workstation NeuroLink Pro v7 (Python + CUDA)",
+        sw_p: "Avvia la suite scientifica locale con acquisizione seriale live, calibrazione baseline 30s/60s, protocolli cognitivi, telemetria termica e inferenza PyTorch su RTX 3050:",
+        doc_t: "Documentazione Tecnica & Licenze",
+        doc_p: "Guide complete di cablaggio, lista di stampa da viaggio per Bambu Lab A1 e note di attribuzione open-hardware sono disponibili nella repo:"
+      }
+    };
 
-      <div class="sim-shell">
-        <div class="sim-toolbar">
-          <div class="btn-group" id="scenarioGroup">
-            <button type="button" class="btn btn-sm is-active" onclick="setSimState('alpha', this)">Eyes Closed (Alpha 10 Hz)</button>
-            <button type="button" class="btn btn-sm" onclick="setSimState('focus', this)">Mental Focus (Beta 20 Hz)</button>
-            <button type="button" class="btn btn-sm" onclick="setSimState('motor', this)">Hand Motor (C3 Mu ERD)</button>
-            <button type="button" class="btn btn-sm" onclick="setSimState('ssvep', this)">12 Hz SSVEP</button>
-          </div>
-          <div class="motion-ctrl">
-            <div class="motion-slider-wrap">
-              <label for="motionInput">Head Movement:</label>
-              <input type="range" id="motionInput" min="0" max="100" value="0">
-              <span class="mono" id="motionReadout">0.00 g</span>
-            </div>
-            <button type="button" class="btn btn-sm is-active" id="btnFilter">MPU-9250 Adaptive Filter: ON</button>
-          </div>
-        </div>
-
-        <div class="sim-body">
-          <div class="sim-channels">
-            <div class="sim-ch" style="border-left-color:#ec4899;" onclick="focusFromSim('CH1')">
-              <span>CH1 Fp1</span><span class="val" id="m-ch1">18 uV</span>
-            </div>
-            <div class="sim-ch" style="border-left-color:#0ea5e9;" onclick="focusFromSim('CH2')">
-              <span>CH2 Fp2</span><span class="val" id="m-ch2">16 uV</span>
-            </div>
-            <div class="sim-ch" style="border-left-color:#10b981;" onclick="focusFromSim('CH3')">
-              <span>CH3 C3</span><span class="val" id="m-ch3">24 uV</span>
-            </div>
-            <div class="sim-ch" style="border-left-color:#f59e0b;" onclick="focusFromSim('CH4')">
-              <span>CH4 POz</span><span class="val" id="m-ch4">52 uV</span>
-            </div>
-            <div class="sim-ch" style="border-left-color:#8b5cf6;" onclick="focusFromSim('MPU9250')">
-              <span>MPU-9250 Z</span><span class="val" id="m-imu">0.01 g</span>
-            </div>
-            <div class="sim-ch" style="border-left-color:#14b8a6;" onclick="focusFromSim('BIO')">
-              <span>GSR / Temp</span><span class="val" id="m-bio">33.4 C</span>
-            </div>
-          </div>
-          <div class="sim-canvas-wrap">
-            <canvas id="simCanvas"></canvas>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: 4-Card Technical Summary -->
-  <section id="specs" class="section">
-    <div class="container">
-      <div class="sec-head">
-        <h2>System specifications</h2>
-        <p>Verified hardware measurements, print weights, and desktop calibration tooling.</p>
-      </div>
-
-      <div class="spec-grid">
-        <div class="spec-card">
-          <h3>Analog Front-End</h3>
-          <div class="spec-val">4x WCMCU-333 (INA333)</div>
-          <p>Dry 6-pin gold Pogo contacts feed local 0 cm differential amplification against a 1.65 V buffered reference over 3.3 V DC.</p>
-        </div>
-
-        <div class="spec-card">
-          <h3>Conversion and Motion IMU</h3>
-          <div class="spec-val">2x ADS1220 + MPU-9250</div>
-          <p>24-bit SPI conversion on ESP32-S3 SuperMini (CLK bridged to GND) paired with I2C address 0x68 9-axis kinematics and 100 uF supply buffering.</p>
-        </div>
-
-        <div class="spec-card">
-          <h3>Printed Mass (v7.0 Snap-Interlock)</h3>
-          <div class="spec-val">~151 g Complete Travel Kit</div>
-          <p>Bay Wire Pro: ~46.8 g. Low Bridge + Snap Sled + Pins: ~32.8 g. LiPo Snap Vault: ~15.8 g. Ear Clips A1/A2: ~7.0 g. Biometric Watch: ~14.7 g. Travel Pack (12x Clips + 6x Comfort Tips): ~18.4 g.</p>
-        </div>
-
-        <div class="spec-card">
-          <h3>NeuroLink Pro v7.0 Scientific Suite</h3>
-          <img class="lab-shot" src="docs/photos/04_live_eeg_imu_neuro_simulator.jpg" width="1024" height="575" alt="Python Tkinter live EEG and IMU calibration desktop monitor">
-          <p>Launch <code>software/LAUNCH_NEUROLINK_PRO.bat</code> for 250 Hz SciPy DSP, RTX 3050 CUDA EEGNet classification, 30s/60s Fixation Baseline Calibration, 6 test protocols, and AC/Thermal safety telemetry.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="container footer-inner">
-    <div>Gioele Rolando (@Gioele-Rolando) - Hardware: <a href="LICENSE-HARDWARE.md">CC BY-NC-SA 4.0</a> - Software: <a href="LICENSE">GPL-3.0</a></div>
-    <div class="footer-links">
-      <a href="THIRD_PARTY_NOTICES.md">Upstream: OpenBCI Ultracortex Mark IV</a>
-      <a href="CITATION.cff">Cite (CFF)</a>
-      <a href="https://github.com/Gioele-Rolando/NeuroLink-BCI" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</footer>
-
-<script src="js/three.min.js"></script>
-<script src="js/OrbitControls.js"></script>
-<script src="stl_bundle.js"></script>
-<script>
-// Theme state (Dark default unless system prefers-color-scheme: light or manual toggle)
-function initTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem("nl_theme"); } catch (e) {}
-  const sysLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-  const theme = saved || (sysLight ? "light" : "dark");
-  applyTheme(theme);
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  const btn = document.getElementById("themeToggle");
-  if (btn) btn.textContent = (theme === "dark") ? "Light mode" : "Dark mode";
-  if (scene) scene.background = new THREE.Color(theme === "dark" ? 0x10131b : 0xf1f4f8);
-}
-
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute("data-theme") || "dark";
-  const next = cur === "dark" ? "light" : "dark";
-  try { localStorage.setItem("nl_theme", next); } catch (e) {}
-  applyTheme(next);
-}
-
-// Component inspector lookup (plain language, zero em-dashes)
-const PART_INFO = {
-  CH1: { title: "CH1 - Fp1 Active Full Octa", text: "Prefrontal left site with 6-pin gold Pogo needles, copper bore spring, and friction-fit WCMCU-333 cap.", code: "Pin1: 3.3V | Pin2: 1.65V REF | Pin3: GND | Pin4: OUT -> ADS1220 #1" },
-  CH2: { title: "CH2 - Fp2 Active Full Octa", text: "Prefrontal right site mounted on Octabolt thread sleeve with flush 4-pin female Dupont header.", code: "WCMCU-333 G=1001x -> CJMCU-1220 #1 AIN2" },
-  CH3: { title: "CH3 - C3 Motor Cortex", text: "Left primary motor site tracking 8-12 Hz Mu desynchronization during right-hand movement.", code: "C3 -> CJMCU-1220 #2 AIN0 (CLK bridged to GND)" },
-  CH4: { title: "CH4 - Oz / POz Back Portal", text: "Both Oz and POz sit completely free behind the 48.2 x 40 mm Quick-Slide Bridge window (+7.5 mm / +8.1 mm axial clearance).", code: "Oz/POz -> SX Pocket CH4 (10.8 mm @ Y=-20.1)" },
-  EAR: { title: "Compliant Ear Clips v6.0 A1 / A2", text: "Reverse-pinch S-flexure clips with Omega bow-spring, 2.20 mm resting jaw gap, and 30 AWG Ag-PTFE lacing grooves.", code: "Right Pocket EAR (5.8 mm @ Y=+20.0) -> 1.65V REF / GND" },
-  MPU9250: { title: "MPU-9250 Bare IMU", text: "Desoldered 9-axis sensor aligned on two 2.25->1.75 mm floor pips with 3M foam tape for motion artifact sensing.", code: "I2C 0x68 (GPIO8/9) -> Adaptive Artifact Cancellation" },
-  BIO: { title: "Biometric Watch Bay v6.0", text: "Curved R=72 mm forearm watch pod w/ 22 mm semi-strap lugs, MAX30102 optical dome, 10k NTC skin well & 39x16.4 mm GSR gold pad.", code: "6P BIO (15.9 mm @ Y=+1.5) -> ESP32 GPIO1/2 + I2C" },
-  SYNC: { title: "Arduino 12 Hz SSVEP", text: "External Arduino Uno R3 visual stimulus trigger synced over GPIO5.", code: "ESP32 GPIO5 -> Right Pocket SYNC (8.3 mm @ Y=-18.5)" },
-  NAPE: { title: "Component Bay v7.0 and Snap-Interlock Bridge", text: "88 x 84 x 16.6 mm Wire-Channeled Bay (2.0 mm flat floor for Alu+Plastic+Tape, ALU GND post, 6 internal wire channels) + 37.5 mm Low Bridge + Tool-Free LiPo Snap Vault.", code: "4x M3 on Plane 8 only | Snap-Claws @ +-X=44.0 | Oz/POz Clear" },
-};
-
-let scene, camera, renderer, controls, helmetTilt = new THREE.Group(), rootGroup = new THREE.Group(), napeAnchor = new THREE.Group();
-let animParts = [], cables = [], pulses = [], lipoParts = [], bayParts = [], quickSlideParts = [];
-let lipoOn = true, quickSlideOpen = false, xrayOn = false, pulsesOn = true, autoExplode = false, explodeVal = 0, animPhase = 0;
-let simState = "alpha", filterOn = true, motionLevel = 0.0, simT = 0;
-const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
-const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function stlGeo(key) {
-  const m = window.NEUROLINK_MODELS[key];
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(m.v), 3));
-  g.setIndex(new THREE.BufferAttribute(new Uint32Array(m.i), 1));
-  g.computeVertexNormals();
-  return g;
-}
-function stdMat(col, metal = 0.1, rough = 0.48, transp = false, op = 1.0) {
-  return new THREE.MeshStandardMaterial({ color: col, metalness: metal, roughness: rough, transparent: transp, opacity: op, depthWrite: !transp });
-}
-function reg(obj, key, exp = [0, 0, 0], isShell = false) {
-  const basePos = obj.position.clone();
-  obj.traverse(c => { if (c.isMesh) { c.userData.infoKey = key; } });
-  const rec = { obj, basePos, vec: new THREE.Vector3(...exp), isShell };
-  animParts.push(rec);
-  return rec;
-}
-function boxMesh(w, h, d, col) {
-  return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stdMat(col, 0.12, 0.45));
-}
-function pcbGroup(w, l, t, col, usbX = null) {
-  const g = new THREE.Group();
-  const board = boxMesh(w, l, t, col); board.position.z = t / 2; g.add(board);
-  const ic = boxMesh(w * 0.34, l * 0.25, 1.3, 0x0f172a); ic.position.z = t + 0.65; g.add(ic);
-  if (usbX !== null) {
-    const usb = new THREE.Mesh(new THREE.BoxGeometry(8.8, 7.2, 3.2), stdMat(0xcbd5e1, 0.85, 0.24));
-    usb.position.set(usbX, -l / 2 + 2.8, t + 1.6);
-    g.add(usb);
-  }
-  return g;
-}
-function boreSpringMesh() {
-  const pts = [];
-  for (let i = 0; i <= 76; i++) {
-    const u = i / 76, r = 2.48 + (3.5 - 2.48) * u, a = u * 6.5 * Math.PI * 2;
-    pts.push(new THREE.Vector3(r * Math.cos(a), u * 11.0, r * Math.sin(a)));
-  }
-  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 76, 0.3, 7, false), stdMat(0xd97706, 0.85, 0.25));
-}
-function pogoClusterMesh() {
-  const g = new THREE.Group();
-  const holder = boxMesh(6.0, 2.8, 4.0, 0x18181b); holder.position.y = 1.4; g.add(holder);
-  const gMat = stdMat(0xfacc15, 0.9, 0.2);
-  const geo = new THREE.CylinderGeometry(0.48, 0.48, 4.2, 10);
-  [-2, 0, 2].forEach(px => [-1, 1].forEach(pz => {
-    const pin = new THREE.Mesh(geo, gMat);
-    pin.position.set(px, -1.9, pz);
-    g.add(pin);
-  }));
-  return g;
-}
-
-function initStudio3D() {
-  const vp = document.getElementById("studioViewport");
-  const statusEl = document.getElementById("vpStatus");
-  if (!window.THREE || !window.NEUROLINK_MODELS || !window.NEUROLINK_CABLES) {
-    statusEl.textContent = "Bundle files unavailable";
-    return;
-  }
-
-  scene = new THREE.Scene();
-  const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
-  scene.background = new THREE.Color(isDark ? 0x10131b : 0xf1f4f8);
-
-  camera = new THREE.PerspectiveCamera(40, Math.max(1, vp.clientWidth) / Math.max(1, vp.clientHeight), 1, 2000);
-  camera.position.set(235, 145, -235);
-
-  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(vp.clientWidth, vp.clientHeight);
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  vp.appendChild(renderer.domElement);
-
-  controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.target.set(-10, 56, 0);
-
-  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-  const dl1 = new THREE.DirectionalLight(0xffffff, 0.95); dl1.position.set(210, 310, -240); scene.add(dl1);
-  const dl2 = new THREE.DirectionalLight(0x94a3b8, 0.45); dl2.position.set(-220, 120, 220); scene.add(dl2);
-
-  scene.add(helmetTilt);
-  rootGroup.rotation.x = -Math.PI / 2;
-  helmetTilt.add(rootGroup);
-
-  // Frame halves
-  rootGroup.add(reg(new THREE.Mesh(stlGeo("helmet_front"), stdMat(0xdbe2ec, 0.06, 0.52)), "NAPE", [0, -24, 0], true).obj);
-  rootGroup.add(reg(new THREE.Mesh(stlGeo("helmet_back"),  stdMat(0xcbd5e1, 0.06, 0.52)), "NAPE", [0,  16, 0], true).obj);
-
-  // 4x Full Octa active electrodes (1:1 geometry)
-  const gOct = stlGeo("octabolt");
-  const gEh  = stlGeo("pogo_v61");       gEh.rotateX(-Math.PI / 2);
-  const gCap = stlGeo("cap_v41_base");   gCap.rotateX(-Math.PI / 2);
-  const gLid = stlGeo("cap_v41_lid");    gLid.rotateY(Math.PI); gLid.rotateX(-Math.PI / 2);
-
-  [
-    { k: "CH1", pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553] },
-    { k: "CH2", pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273] },
-    { k: "CH3", pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592] },
-    { k: "CH4", pos: [ -0.40,  112.90, 36.10], nrm: [-0.0230,  0.9997, 0.0050] },
-    { k: "CH4", pos: [ -0.30,  101.00, 77.50], nrm: [-0.0060,  0.8770, 0.4810] },
-  ].forEach(s => {
-    const sg = new THREE.Group();
-    sg.position.set(...s.pos);
-    sg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...s.nrm).normalize());
-
-    const pogo = pogoClusterMesh(); pogo.position.y = -10.3; sg.add(pogo);
-    const eh   = new THREE.Mesh(gEh,  stdMat(0x1e293b, 0.12, 0.55)); eh.position.y = -10.0; sg.add(eh);
-    const oct  = new THREE.Mesh(gOct, stdMat(0x27303f, 0.14, 0.50)); oct.position.y = -5.5; sg.add(oct);
-    const spr  = boreSpringMesh(); spr.position.y = 11.2; sg.add(spr);
-    const capB = new THREE.Mesh(gCap, stdMat(0x1e2430, 0.10, 0.58)); capB.position.y = 16.8; sg.add(capB);
-    const pcb  = pcbGroup(15.0, 13.0, 1.5, 0x1d4ed8, null); pcb.rotation.x = -Math.PI / 2; pcb.position.y = 27.5; sg.add(pcb);
-
-    const dup = new THREE.Group(); dup.position.y = 27.5;
-    const dupB = boxMesh(10.1, 2.6, 10.1, 0x111827); dupB.position.set(8.5, 1.0, 0); dup.add(dupB);
-    [-3.81, -1.27, 1.27, 3.81].forEach(pz => {
-      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.95, 0.95), stdMat(0xeab308, 0.9, 0.25));
-      pin.position.set(13.4, 1.0, pz); dup.add(pin);
-    });
-    sg.add(dup);
-
-    const capL = new THREE.Mesh(gLid, stdMat(0x2d3748, 0.10, 0.56)); capL.position.y = 37.3; sg.add(capL);
-
-    sg._subs = [
-      { o: pogo, by: -10.3, dy: -32 }, { o: eh, by: -10.0, dy: -16 },
-      { o: oct, by: -5.5, dy: 6 },     { o: spr, by: 11.2, dy: 24 },
-      { o: capB, by: 16.8, dy: 38 },   { o: pcb, by: 27.5, dy: 52 },
-      { o: dup, by: 27.5, dy: 52 },    { o: capL, by: 37.3, dy: 68 },
-    ];
-    reg(sg, s.k, s.nrm.map(v => v * 26));
-    rootGroup.add(sg);
-  });
-
-  // Compliant Ear Clips v6.0
-  const gEar = stlGeo("ear_clip_v6");
-  [[-88, 10, 4, 0.3], [88, 10, 4, Math.PI - 0.3]].forEach(([x, y, z, ry]) => {
-    const ec = new THREE.Mesh(gEar, stdMat(0xec4899, 0.12, 0.48));
-    ec.position.set(x, y, z); ec.rotation.set(Math.PI / 2, ry, 0);
-    rootGroup.add(reg(ec, "EAR", [x < 0 ? -24 : 24, 0, -14]).obj);
-  });
-
-  // Curved Biometric Watch Bay v6.0 + Semi-Strap
-  const bioG = new THREE.Group();
-  bioG.position.set(-168, 42, 12);
-  bioG.rotation.z = 0.22;
-  const wBase = new THREE.Mesh(stlGeo("watch_base_v6"), stdMat(0x1e293b, 0.12, 0.50));
-  wBase.rotation.y = Math.PI; bioG.add(wBase);
-  const wBez = new THREE.Mesh(stlGeo("watch_bezel_v6"), stdMat(0x0284c7, 0.12, 0.44, true, 0.88));
-  wBez.position.set(0, 0, 8.4); wBez.rotation.y = Math.PI; bioG.add(wBez);
-  const wGsr = boxMesh(19.8, 61.6, 1.5, 0xb91c1c); wGsr.position.set(0, -0.2, 6.2); bioG.add(wGsr);
-  for (let gx = -6; gx <= 6; gx += 2) {
-    const tr = boxMesh(0.9, 38.0, 0.3, 0xeab308); tr.position.set(gx, 9.8, 7.1); bioG.add(tr);
-  }
-  const sStrap = new THREE.Mesh(
-    new THREE.CylinderGeometry(28.5, 28.5, 21.0, 28, 1, true, Math.PI * 0.35, Math.PI * 1.3),
-    stdMat(0x334155, 0.08, 0.72, true, 0.65)
-  );
-  sStrap.rotation.x = Math.PI / 2; sStrap.position.set(0, 0, -22); bioG.add(sStrap);
-  rootGroup.add(reg(bioG, "BIO", [-22, 0, 0]).obj);
-
-  // Plane 8 Quick-Slide Nape Stack v6.0
-  napeAnchor.position.set(-0.428, 112.897, 51.901);
-  const bx = new THREE.Vector3(-1, 0, 0);
-  const bz = new THREE.Vector3(-0.014152, 0.966451, 0.256459).normalize();
-  const by = new THREE.Vector3().crossVectors(bz, bx).normalize();
-  napeAnchor.matrixAutoUpdate = false;
-  napeAnchor.matrix.makeBasis(bx, by, bz).setPosition(napeAnchor.position);
-  rootGroup.add(napeAnchor);
-
-  function addNape(obj, infoKey, lp, ev, role = null, isShell = false, slides = true) {
-    obj.position.set(...lp);
-    napeAnchor.add(obj);
-    const rec = reg(obj, infoKey, ev, isShell);
-    if (slides) { rec.baseY = lp[1]; quickSlideParts.push(rec); }
-    if (role === "lipo") lipoParts.push(rec);
-    if (role === "bay") { rec.zOn = lp[2]; rec.zOff = lp[2] - 11.0; bayParts.push(rec); }
-    return rec;
-  }
-
-  const gBridge = stlGeo("bridge_v6"); gBridge.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gBridge, stdMat(0xf59e0b, 0.14, 0.44)), "NAPE", [0, 0, 37.5], [0, 0, 12], null, true, false);
-  const gSled = stlGeo("sled_v6"); gSled.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gSled, stdMat(0x10b981, 0.12, 0.46)), "NAPE", [0, 0, 40.3], [0, 0, 32], null, true, true);
-  addNape(new THREE.Mesh(stlGeo("lipo_vault_v6"), stdMat(0x0ea5e9, 0.12, 0.44, true, 0.90)), "NAPE", [0, 0, 40.3], [0, 0, 48], "lipo", true, true);
-  addNape(boxMesh(48, 34, 7.2, 0x94a3b8), "NAPE", [0, 0, 45.7], [0, 0, 54], "lipo", false, true);
-
-  const zBay = 51.3, zPcb = zBay + 3.2;
-  addNape(new THREE.Mesh(stlGeo("bay_v6_base"), stdMat(0x334155, 0.12, 0.48)), "NAPE", [0, 0, zBay], [0, 0, 74], "bay", true, true);
-  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH1", [-14.2, 26.8, zPcb], [-10, 10, 108], "bay", false, true);
-  addNape(pcbGroup(20, 22, 1.6, 0x059669, null), "CH3", [ 14.2, 26.8, zPcb], [ 10, 10, 108], "bay", false, true);
-  addNape(pcbGroup(26, 15, 1.6, 0x1d4ed8, null), "MPU9250", [0, 3.0, zPcb], [0, 0, 112], "bay", false, true);
-  addNape(pcbGroup(18, 23.5, 1.6, 0x0f172a, 0.0), "NAPE", [-18.0, -26.8, zPcb], [-10, -10, 110], "bay", false, true);
-  addNape(pcbGroup(20, 27, 1.6, 0x9a3412, 1.5),   "NAPE", [ 17.5, -25.5, zPcb], [ 10, -10, 110], "bay", false, true);
-
-  const gBayLid = stlGeo("bay_v6_lid"); gBayLid.rotateY(Math.PI);
-  addNape(new THREE.Mesh(gBayLid, stdMat(0x0284c7, 0.1, 0.44, true, 0.80)), "NAPE", [0, 0, zBay + 16.6], [0, 0, 136], "bay", true, true);
-
-  // Cables and Pulses
-  const rCols = { CH1: 0xec4899, CH2: 0x0ea5e9, CH3: 0x10b981, CH4: 0xf59e0b, EAR_A1: 0x94a3b8, EAR_A2: 0x64748b, BIO: 0x14b8a6, SYNC: 0x6366f1 };
-  Object.entries(window.NEUROLINK_CABLES.routes).forEach(([rk, pts]) => {
-    const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
-    const rad = rk === "BIO" ? 2.0 : 1.5;
-    const cMat = new THREE.MeshStandardMaterial({ color: rCols[rk] || 0x10b981, roughness: 0.45 });
-    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, rad, 8, false), cMat);
-    mesh.userData.infoKey = rk.startsWith("EAR") ? "EAR" : rk;
-    rootGroup.add(mesh);
-    cables.push({ mesh, mat: cMat });
-    for (let i = 0; i < 4; i++) {
-      const pm = new THREE.Mesh(new THREE.SphereGeometry(rad * 1.35, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-      rootGroup.add(pm);
-      pulses.push({ mesh: pm, curve, u: i * 0.25, spd: rk === "SYNC" ? -0.25 : 0.24 });
+    let currentLang = "en";
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.getElementById("btnLang").textContent = lang === "en" ? "IT / EN" : "EN / IT";
     }
-  });
+    document.getElementById("btnLang").addEventListener("click", () => applyLang(currentLang === "en" ? "it" : "en"));
 
-  const gClip = stlGeo("cable_clip");
-  window.NEUROLINK_CABLES.clips.forEach(cl => {
-    const cm = new THREE.Mesh(gClip, stdMat(0xf59e0b, 0.1, 0.46));
-    cm.position.set(...cl.pos);
-    cm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...cl.nrm).normalize());
-    rootGroup.add(cm);
-  });
+    const themeBtn = document.getElementById("btnTheme");
+    let currentTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    function applyTheme(t) {
+      currentTheme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      themeBtn.textContent = t === "dark" ? "Theme: Dark" : "Theme: Light";
+    }
+    applyTheme(currentTheme);
+    themeBtn.addEventListener("click", () => applyTheme(currentTheme === "dark" ? "light" : "dark"));
 
-  // Wire controls
-  document.getElementById("explodeInput").addEventListener("input", e => setExplode(Number(e.target.value) / 100));
-  document.getElementById("btnQuickSlide").onclick = function () {
-    quickSlideOpen = !quickSlideOpen;
-    this.classList.toggle("is-active", quickSlideOpen);
-    this.textContent = quickSlideOpen ? "Quick-Slide: Slid Open" : "Quick-Slide: Locked";
-    setExplode(explodeVal);
-  };
-  document.getElementById("btnAuto").onclick = function () {
-    autoExplode = !autoExplode;
-    this.classList.toggle("is-active", autoExplode);
-    this.textContent = autoExplode ? "Pause Explode" : "Auto Explode";
-  };
-  document.getElementById("btnLipo").onclick = function () {
-    lipoOn = !lipoOn;
-    this.classList.toggle("is-active", lipoOn);
-    this.textContent = lipoOn ? "LiPo Vault: ON" : "LiPo Vault: OFF";
-    lipoParts.forEach(r => { r.obj.visible = lipoOn; });
-    bayParts.forEach(r => { r.basePos.z = lipoOn ? r.zOn : r.zOff; });
-    setExplode(explodeVal);
-  };
-  document.getElementById("btnXray").onclick = function () {
-    xrayOn = !xrayOn;
-    this.classList.toggle("is-active", xrayOn);
-    animParts.forEach(r => {
-      if (r.isShell) {
-        r.obj.traverse(c => {
-          if (c.isMesh && c.material) {
-            c.material.transparent = xrayOn;
-            c.material.opacity = xrayOn ? 0.28 : 1.0;
-            c.material.depthWrite = !xrayOn;
-          }
+    // ================= 2. INTERACTIVE 3D HEAD & WRIST STUDIO =================
+    const PART_READOUT = {
+      NAPE: { meta: "PLANE 8 REAR SNAP STACK v8.0", title: "Quick-Slide Bridge + LiPo Vault + Wire-Pro Bay", body: "88 x 84 x 14.8 mm Faraday-lined enclosure over 37.5 mm high-clearance occipital bridge. Clears both Oz and POz dry electrodes and snaps onto Plane 8 without tools." },
+      BIO:  { meta: "NEUROBAND v8.0 WRIST POD (11.0 g)", title: "MAX30102 Optical + 10k NTC + 3P GSR Pass-Through", body: "39.0 x 36.0 x 11.4 mm rounded bracelet pod with 22 mm articulated lugs. Optical dome contacts wrist skin alongside isolated NTC thermistor; front 3P port drives palmar Elegoo GSR." },
+      EAR:  { meta: "CLINICAL COMFORT EAR CLIPS v8.0 (1.4 g)", title: "A1 Left (1.65V REF) & A2 Right (GND Bias)", body: "33.7 x 12.7 x 9.6 mm compliant C-flex clips gripping earlobes at a 2.40 mm gap. Over-ear helix loops eliminate cable pull artifacts." },
+      EEG:  { meta: "FULL-OCTA ACTIVE ELECTRODES", title: "Fp1, Fp2, C3, Oz + 3x Stabilizer Comfort Tips", body: "6-pin gold spring pogos dampened before seating drive local INA333 (WCMCU-333) instrumentation amps directly inside the Ultracortex caps." }
+    };
+
+    (function initHeroStudio() {
+      const wrap = document.getElementById("studioCanvasWrap");
+      if (!window.THREE || !window.NEUROLINK_MODELS) return;
+      const models = window.NEUROLINK_MODELS;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, Math.max(1, wrap.clientWidth) / 500, 1, 2000);
+      camera.position.set(250, 155, -245);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(wrap.clientWidth, 500);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      wrap.appendChild(renderer.domElement);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.target.set(-15, 58, -5);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      const dl1 = new THREE.DirectionalLight(0xffffff, 0.95); dl1.position.set(220, 320, -240); scene.add(dl1);
+      const dl2 = new THREE.DirectionalLight(0x38bdf8, 0.45); dl2.position.set(-240, 110, 230); scene.add(dl2);
+
+      const rootGroup = new THREE.Group();
+      rootGroup.rotation.x = -Math.PI / 2;
+      scene.add(rootGroup);
+
+      const manGroup = new THREE.Group();
+      rootGroup.add(manGroup);
+      const partsGroup = new THREE.Group();
+      rootGroup.add(partsGroup);
+
+      function buildGeo(k) {
+        const m = models[k];
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(m.v), 3));
+        g.setIndex(new THREE.BufferAttribute(new Uint32Array(m.i), 1));
+        g.computeVertexNormals();
+        return g;
+      }
+      function mat(col, metal, rough, op) {
+        return new THREE.MeshStandardMaterial({ color: col, metalness: metal, roughness: rough, transparent: op < 1, opacity: op, depthWrite: op >= 0.99 });
+      }
+      const animEntries = [];
+      let slideGroup = null;
+
+      // Translucent Mannequins
+      if (models.head_mannequin) {
+        const hm = new THREE.Mesh(buildGeo("head_mannequin"), mat(0x64748b, 0.05, 0.58, 0.44));
+        hm.userData.pickKey = "NAPE";
+        manGroup.add(hm);
+      }
+      if (models.wrist_mannequin) {
+        const wm = new THREE.Mesh(buildGeo("wrist_mannequin"), mat(0x64748b, 0.05, 0.58, 0.44));
+        wm.position.set(-168, 42, 12);
+        wm.rotation.z = 0.22;
+        wm.userData.pickKey = "BIO";
+        manGroup.add(wm);
+      }
+
+      // Ultracortex M4 Frame
+      const hf = new THREE.Mesh(buildGeo("helmet_front"), mat(0x1f2937, 0.12, 0.48, 1));
+      const hb = new THREE.Mesh(buildGeo("helmet_back"), mat(0x1f2937, 0.12, 0.48, 1));
+      hf.userData.pickKey = "EEG"; hb.userData.pickKey = "EEG";
+      partsGroup.add(hf, hb);
+
+      // Active Electrodes (Fp1, Fp2, C3, Oz) + Stabilizers
+      const gBolt = buildGeo("octabolt"), gCapB = buildGeo("cap_v41_base"), gCapL = buildGeo("cap_v41_lid"), gTip = buildGeo("stabilizer_tip");
+      [
+        { pos: [-26.59, -114.29, 42.62], nrm: [-0.2095, -0.9654, 0.1553], stab: false },
+        { pos: [ 26.73, -113.88, 42.43], nrm: [ 0.1958, -0.9724, 0.1273], stab: false },
+        { pos: [-85.49,   16.94, 91.81], nrm: [-0.8848,  0.0798, 0.4592], stab: false },
+        { pos: [ -0.40,  112.90, 36.10], nrm: [-0.0230,  0.9997, 0.0050], stab: false },
+        { pos: [  0.00, -118.00, 46.00], nrm: [ 0.0000, -0.9850, 0.1740], stab: true },
+        { pos: [-88.00,   -8.00, 64.00], nrm: [-0.9550, -0.0500, 0.2920], stab: true },
+        { pos: [ 88.00,   -8.00, 64.00], nrm: [ 0.9550, -0.0500, 0.2920], stab: true }
+      ].forEach(s => {
+        const g = new THREE.Group();
+        g.position.set(...s.pos);
+        g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...s.nrm).normalize());
+        const bolt = new THREE.Mesh(gBolt, mat(0x334155, 0.15, 0.45, 1));
+        bolt.rotation.x = Math.PI / 2; bolt.position.z = -5.5; g.add(bolt);
+        if (s.stab) {
+          const tip = new THREE.Mesh(gTip, mat(0x10b981, 0.1, 0.45, 1));
+          tip.position.z = -10; g.add(tip);
+        } else {
+          const cb = new THREE.Mesh(gCapB, mat(0x0f172a, 0.15, 0.45, 1)); cb.position.z = 16.8;
+          const cl = new THREE.Mesh(gCapL, mat(0x0284c7, 0.15, 0.42, 0.95)); cl.position.z = 37.3; cl.rotation.y = Math.PI;
+          g.add(cb, cl);
+        }
+        g.traverse(c => { if (c.isMesh) c.userData.pickKey = "EEG"; });
+        partsGroup.add(g);
+        animEntries.push({ obj: g, base: g.position.clone(), vec: new THREE.Vector3(...s.nrm).multiplyScalar(22) });
+      });
+
+      // Ear Clips v8.0
+      const gEar = buildGeo("ear_clip_v6");
+      [[-75.9, -6.6, -25.0, -15 * Math.PI / 180, -20], [75.9, -5.8, -24.7, 195 * Math.PI / 180, 20]].forEach(([x, y, z, rz, ex]) => {
+        const ec = new THREE.Mesh(gEar, mat(0x0284c7, 0.15, 0.40, 1));
+        ec.position.set(x, y, z); ec.rotation.set(0, 0, rz); ec.userData.pickKey = "EAR";
+        partsGroup.add(ec);
+        animEntries.push({ obj: ec, base: ec.position.clone(), vec: new THREE.Vector3(ex, 0, -10) });
+      });
+
+      // Rear Nape Stack v8.0
+      const nape = new THREE.Group();
+      const bx = new THREE.Vector3(-1, 0, 0), bz = new THREE.Vector3(-0.014152, 0.966451, 0.256459).normalize(), by = new THREE.Vector3().crossVectors(bz, bx).normalize();
+      const m4 = new THREE.Matrix4().makeBasis(bx, by, bz); m4.setPosition(-0.428, 112.897, 51.901);
+      nape.matrixAutoUpdate = false; nape.matrix.copy(m4); nape.updateMatrixWorld(true);
+      partsGroup.add(nape);
+
+      const bridge = new THREE.Mesh(buildGeo("bridge_v6"), mat(0xf59e0b, 0.15, 0.45, 1));
+      bridge.position.z = 37.5; bridge.rotation.y = Math.PI; bridge.userData.pickKey = "NAPE";
+      nape.add(bridge);
+
+      slideGroup = new THREE.Group();
+      const sled = new THREE.Mesh(buildGeo("sled_v6"), mat(0x10b981, 0.15, 0.45, 1));
+      sled.position.z = 40.3; sled.rotation.y = Math.PI;
+      const lipo = new THREE.Mesh(buildGeo("lipo_vault_v6"), mat(0xeab308, 0.15, 0.48, 0.92));
+      lipo.position.z = 40.3;
+      const bayB = new THREE.Mesh(buildGeo("bay_v6_base"), mat(0x1e293b, 0.15, 0.48, 1));
+      bayB.position.z = 51.3;
+      const bayL = new THREE.Mesh(buildGeo("bay_v6_lid"), mat(0x0284c7, 0.15, 0.40, 0.90));
+      bayL.position.z = 67.9; bayL.rotation.y = Math.PI;
+      slideGroup.add(sled, lipo, bayB, bayL);
+      slideGroup.traverse(c => { if (c.isMesh) c.userData.pickKey = "NAPE"; });
+      nape.add(slideGroup);
+      animEntries.push({ obj: bayB, base: bayB.position.clone(), vec: new THREE.Vector3(0, 0, 18) });
+      animEntries.push({ obj: bayL, base: bayL.position.clone(), vec: new THREE.Vector3(0, 0, 46) });
+
+      // NeuroBand v8.0 Wrist Pod
+      const bioG = new THREE.Group();
+      bioG.position.set(-168, 42, 12); bioG.rotation.z = 0.22;
+      const bSad = new THREE.Mesh(buildGeo("band_saddle_v8"), mat(0x1e293b, 0.15, 0.46, 1));
+      bSad.position.set(0, 0, 5.2); bSad.rotation.y = Math.PI;
+      const bBez = new THREE.Mesh(buildGeo("band_bezel_v8"), mat(0x0284c7, 0.15, 0.40, 0.92));
+      bBez.position.set(0, 0, 11.4); bBez.rotation.y = Math.PI;
+      const gCuff = buildGeo("band_cuff_v8");
+      const cuffR = new THREE.Mesh(gCuff, mat(0x334155, 0.15, 0.46, 1)); cuffR.position.set(0, 10.9, -15.3); cuffR.rotation.set(Math.PI/2, 52*Math.PI/180, 0, "ZYX");
+      const cuffL = new THREE.Mesh(gCuff, mat(0x334155, 0.15, 0.46, 1)); cuffL.position.set(0, -10.9, -15.3); cuffL.rotation.set(Math.PI/2, 52*Math.PI/180, Math.PI, "ZYX");
+      bioG.add(bSad, bBez, cuffR, cuffL);
+      bioG.traverse(c => { if (c.isMesh) c.userData.pickKey = "BIO"; });
+      partsGroup.add(bioG);
+      animEntries.push({ obj: bBez, base: bBez.position.clone(), vec: new THREE.Vector3(0, 0, 24) });
+
+      let quickOpen = false, manOn = true;
+      function updateExplode(t) {
+        animEntries.forEach(e => e.obj.position.copy(e.base).addScaledVector(e.vec, t));
+        slideGroup.position.set(0, quickOpen ? 56 : 0, 0);
+      }
+
+      document.getElementById("stExplode").addEventListener("input", e => {
+        const v = Number(e.target.value);
+        document.getElementById("stExplodePct").textContent = v + "%";
+        updateExplode(v / 100);
+      });
+      document.getElementById("stBtnMan").addEventListener("click", function () {
+        manOn = !manOn;
+        manGroup.visible = manOn;
+        this.classList.toggle("active", manOn);
+        this.textContent = manOn ? "3D Head & Wrist: ON" : "3D Head & Wrist: OFF";
+      });
+      document.getElementById("stBtnSlide").addEventListener("click", function () {
+        quickOpen = !quickOpen;
+        this.classList.toggle("active", quickOpen);
+        this.textContent = quickOpen ? "Quick-Slide: Slid Open" : "Quick-Slide: Locked";
+        updateExplode(Number(document.getElementById("stExplode").value) / 100);
+      });
+
+      const CAM_PRESETS = {
+        full:   { pos: [250, 155, -245], tgt: [-15, 58, -5] },
+        nape:   { pos: [145, 115, -340], tgt: [0, 56, -155] },
+        bio:    { pos: [-265, 95, 78],   tgt: [-168, 12, -42] },
+        ear:    { pos: [-165, 35, 65],   tgt: [-66, -18, 8] },
+        inside: { pos: [28, 118, -315],  tgt: [0, 56, -168] }
+      };
+      document.querySelectorAll("[data-cam]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-cam]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = CAM_PRESETS[btn.getAttribute("data-cam")];
+          if (p) { camera.position.set(...p.pos); controls.target.set(...p.tgt); controls.update(); }
+          const pk = btn.getAttribute("data-cam") === "bio" ? "BIO" : btn.getAttribute("data-cam") === "ear" ? "EAR" : "NAPE";
+          const r = PART_READOUT[pk];
+          document.getElementById("stInspector").innerHTML = `<div class="inspector-meta">${r.meta}</div><h3>${r.title}</h3><p style="color:var(--muted);line-height:1.5;">${r.body}</p>`;
         });
+      });
+
+      const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+      renderer.domElement.addEventListener("pointerdown", ev => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        ptr.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        ptr.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        ray.setFromCamera(ptr, camera);
+        const hits = ray.intersectObjects(rootGroup.children, true);
+        if (hits.length) {
+          const k = hits[0].object.userData.pickKey;
+          if (k && PART_READOUT[k]) {
+            const r = PART_READOUT[k];
+            document.getElementById("stInspector").innerHTML = `<div class="inspector-meta">${r.meta}</div><h3>${r.title}</h3><p style="color:var(--muted);line-height:1.5;">${r.body}</p>`;
+          }
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        const w = Math.max(300, wrap.clientWidth);
+        camera.aspect = w / 500;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, 500);
+      });
+
+      (function tick() {
+        requestAnimationFrame(tick);
+        controls.update();
+        renderer.render(scene, camera);
+      })();
+    })();
+
+    // ================= 3. MULTIMODAL EEG + FFT + PPG SIMULATOR =================
+    (function initSimulator() {
+      const eegC = document.getElementById("eegCanvas"), fftC = document.getElementById("fftCanvas"), ppgC = document.getElementById("ppgCanvas");
+      const eegCtx = eegC.getContext("2d"), fftCtx = fftC.getContext("2d"), ppgCtx = ppgC.getContext("2d");
+
+      const PRESETS = {
+        alpha:  { tag: "STATE: ALPHA RELAXED (10 Hz)", d: 0.25, th: 0.25, al: 1.45, be: 0.30, ssvep: 0.0, motion: 0.12, bpm: 66, spo2: 98.5, temp: 33.8, gsr: 3.9 },
+        ssvep:  { tag: "STATE: 12 Hz SSVEP LOCK",       d: 0.20, th: 0.20, al: 0.45, be: 0.45, ssvep: 1.75, motion: 0.14, bpm: 74, spo2: 98.4, temp: 33.9, gsr: 5.4 },
+        motor:  { tag: "STATE: MOTOR IMAGERY C3",     d: 0.22, th: 0.35, al: 0.55, be: 0.95, ssvep: 0.0, motion: 0.18, bpm: 78, spo2: 98.3, temp: 34.0, gsr: 6.1 },
+        beta:   { tag: "STATE: FOCUSED BETA TASK",    d: 0.15, th: 0.25, al: 0.30, be: 1.35, ssvep: 0.0, motion: 0.15, bpm: 84, spo2: 98.2, temp: 34.1, gsr: 7.4 },
+        motion: { tag: "STATE: HEAD MOTION STRESS",   d: 0.30, th: 0.30, al: 0.65, be: 0.40, ssvep: 0.0, motion: 2.35, bpm: 92, spo2: 98.1, temp: 34.2, gsr: 8.8 }
+      };
+
+      const CHS = [
+        { name: "Fp1", col: "#f472b6" },
+        { name: "Fp2", col: "#38bdf8" },
+        { name: "C3",  col: "#4ade80" },
+        { name: "Oz",  col: "#facc15" }
+      ];
+
+      let curPreset = "alpha", nlmsOn = true, notchOn = true, spikeAmp = 0, simT = 0;
+      const N_HIST = 220;
+      const rawBuf = [[], [], [], []], cleanBuf = [[], [], [], []], ppgBuf = [];
+      for (let c = 0; c < 4; c++) { for (let i = 0; i < N_HIST; i++) { rawBuf[c].push(0); cleanBuf[c].push(0); } }
+      for (let i = 0; i < 160; i++) ppgBuf.push(0);
+
+      document.querySelectorAll("[data-preset]").forEach(b => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-preset]").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          curPreset = b.getAttribute("data-preset");
+          const p = PRESETS[curPreset];
+          document.getElementById("simStateTag").textContent = p.tag;
+          document.getElementById("valBpm").textContent = p.bpm + " BPM";
+          document.getElementById("valSpo2").textContent = p.spo2.toFixed(1) + " %";
+          document.getElementById("valTemp").textContent = p.temp.toFixed(1) + " C";
+          document.getElementById("valGsr").textContent = p.gsr.toFixed(1) + " uS";
+        });
+      });
+
+      document.getElementById("simNlmsBtn").addEventListener("click", function () {
+        nlmsOn = !nlmsOn;
+        this.classList.toggle("active", nlmsOn);
+        this.textContent = nlmsOn ? "NLMS IMU Filter: ON" : "NLMS IMU Filter: OFF";
+      });
+      document.getElementById("simNotchBtn").addEventListener("click", function () {
+        notchOn = !notchOn;
+        this.classList.toggle("active", notchOn);
+        this.textContent = notchOn ? "50 Hz Notch: ON" : "50 Hz Notch: OFF";
+      });
+      document.getElementById("simSpikeBtn").addEventListener("click", () => { spikeAmp = 3.2; });
+
+      function fitCanvas(c) {
+        const w = c.clientWidth || 400;
+        if (c.width !== w) c.width = w;
+        return [c.width, c.height];
       }
-    });
-  };
-  document.getElementById("btnPulses").onclick = function () {
-    pulsesOn = !pulsesOn;
-    this.classList.toggle("is-active", pulsesOn);
-    pulses.forEach(p => { p.mesh.visible = pulsesOn; });
-  };
 
-  renderer.domElement.addEventListener("pointerdown", ev => {
-    const r = renderer.domElement.getBoundingClientRect();
-    pointer.x = ((ev.clientX - r.left) / r.width) * 2 - 1;
-    pointer.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects(rootGroup.children, true);
-    if (hits.length && hits[0].object.userData.infoKey) showInspector(hits[0].object.userData.infoKey);
-  });
+      function step() {
+        const p = PRESETS[curPreset];
+        simT += 0.032;
+        spikeAmp *= 0.94;
 
-  if (window.ResizeObserver) {
-    new ResizeObserver(() => {
-      const w = Math.max(240, vp.clientWidth), h = Math.max(240, vp.clientHeight);
-      camera.aspect = w / h; camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      renderer.render(scene, camera);
-    }).observe(vp);
-  }
+        const imuArtifact = (p.motion * (Math.sin(simT * 4.2) + 0.65 * Math.sin(simT * 9.5)) + spikeAmp * Math.sin(simT * 18.0));
+        const mainsHum = 0.55 * Math.sin(2 * Math.PI * 50 * simT * 0.1);
 
-  statusEl.textContent = "Drag to orbit, scroll to zoom, click any component";
-}
+        for (let c = 0; c < 4; c++) {
+          const chBoost = (c === 3) ? 1.25 : (c === 2 && curPreset === "motor" ? 0.35 : 0.85);
+          const neural =
+            p.d * 0.5 * Math.sin(2 * Math.PI * 2.2 * simT + c) +
+            p.th * 0.6 * Math.sin(2 * Math.PI * 5.8 * simT + c * 1.3) +
+            p.al * chBoost * Math.sin(2 * Math.PI * 10.2 * simT + c * 0.6) +
+            p.be * Math.sin(2 * Math.PI * 21.5 * simT + c * 0.9) +
+            (c === 3 ? p.ssvep * Math.sin(2 * Math.PI * 12.0 * simT) : 0);
 
-function setExplode(t) {
-  explodeVal = t;
-  document.getElementById("explodeReadout").textContent = Math.round(t * 100) + "%";
-  const dySlide = quickSlideOpen ? 56.0 : 0.0;
-  animParts.forEach(r => {
-    r.obj.position.copy(r.basePos).addScaledVector(r.vec, t);
-    if (r.baseY !== undefined) r.obj.position.y = r.baseY + dySlide + r.vec.y * t;
-    if (r.obj._subs) r.obj._subs.forEach(s => { s.o.position.y = s.by + s.dy * t; });
-  });
-  const op = Math.max(0.2, 1 - t * 0.8);
-  cables.forEach(c => { c.mat.transparent = t > 0.05; c.mat.opacity = op; });
-}
+          const rawVal = neural + imuArtifact * (0.7 + 0.12 * c) + mainsHum;
+          const nlmsResid = nlmsOn ? 0.08 * imuArtifact : imuArtifact * (0.7 + 0.12 * c);
+          const notchResid = notchOn ? 0.04 * mainsHum : mainsHum;
+          const cleanVal = neural + nlmsResid + notchResid;
 
-function setStudioCam(preset, btn) {
-  if (btn) {
-    document.querySelectorAll("#camGroup .btn").forEach(b => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-  }
-  const map = {
-    full:      { pos: [235, 145, -235], tgt: [-10, 56, 0],     key: "NAPE" },
-    cables:    { pos: [215, 175, -170], tgt: [10, 68, -25],    key: "CH1" },
-    nape:      { pos: [145, 115, -340], tgt: [0, 56, -155],    key: "NAPE" },
-    inside:    { pos: [25, 115, -320],  tgt: [0, 56, -168],    key: "MPU9250" },
-    electrode: { pos: [-72, 92, 225],   tgt: [-30, 46, 128],   key: "CH1" },
-    bio:       { pos: [-265, 115, 105], tgt: [-150, 18, -28],  key: "BIO" },
-  }[preset];
-  if (!map || !camera) return;
-  camera.position.set(...map.pos);
-  controls.target.set(...map.tgt);
-  controls.update();
-  showInspector(map.key);
-}
+          rawBuf[c].shift(); rawBuf[c].push(rawVal);
+          cleanBuf[c].shift(); cleanBuf[c].push(cleanVal);
+        }
 
-function showInspector(key) {
-  const d = PART_INFO[key];
-  if (!d) return;
-  document.getElementById("inspectorBox").innerHTML = `
-    <h4>${d.title}</h4>
-    <p>${d.text}</p>
-    <code>${d.code}</code>`;
-}
+        // PPG systolic + dicrotic wave
+        const hrHz = p.bpm / 60.0;
+        const phase = (simT * hrHz) % 1.0;
+        const ppgVal = Math.exp(-Math.pow((phase - 0.18) / 0.075, 2)) + 0.42 * Math.exp(-Math.pow((phase - 0.38) / 0.09, 2)) - 0.15;
+        ppgBuf.shift(); ppgBuf.push(ppgVal);
 
-// EEG & IMU Motion-Filter Simulator
-const N_BUF = 240;
-const sBuf = { CH1: new Float32Array(N_BUF), CH2: new Float32Array(N_BUF), CH3: new Float32Array(N_BUF), CH4: new Float32Array(N_BUF), IMU: new Float32Array(N_BUF), BIO: new Float32Array(N_BUF) };
+        // Draw 4-Ch EEG
+        const [ew, eh] = fitCanvas(eegC);
+        eegCtx.clearRect(0, 0, ew, eh);
+        const rowH = eh / 4;
+        CHS.forEach((ch, idx) => {
+          const cy = rowH * (idx + 0.5);
+          eegCtx.strokeStyle = "rgba(148,163,184,0.14)";
+          eegCtx.beginPath(); eegCtx.moveTo(0, cy); eegCtx.lineTo(ew, cy); eegCtx.stroke();
 
-function setSimState(st, btn) {
-  simState = st;
-  if (btn) {
-    document.querySelectorAll("#scenarioGroup .btn").forEach(b => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-  }
-}
-function focusFromSim(key) {
-  showInspector(key);
-  if (key === "MPU9250") setStudioCam("inside", null);
-  else if (key === "CH1" || key === "CH2") setStudioCam("electrode", null);
-  else if (key === "NAPE") setStudioCam("nape", null);
-}
+          eegCtx.fillStyle = ch.col;
+          eegCtx.font = "bold 11px JetBrains Mono, monospace";
+          eegCtx.fillText(ch.name, 8, cy - rowH * 0.25);
 
-function stepSim() {
-  simT += 0.025;
-  const t = simT;
-  const motWave = motionLevel * 48 * Math.sin(2 * Math.PI * 1.45 * t);
-  const rawArt = motionLevel * (78 * Math.sin(2 * Math.PI * 2.1 * t) + 26 * Math.sin(2 * Math.PI * 34 * t));
-  const art = filterOn ? rawArt * 0.06 : rawArt;
+          // Raw faint trace
+          eegCtx.strokeStyle = "rgba(245,158,11,0.34)";
+          eegCtx.lineWidth = 1.1;
+          eegCtx.beginPath();
+          for (let i = 0; i < N_HIST; i++) {
+            const x = 44 + (i / (N_HIST - 1)) * (ew - 52);
+            const y = cy - rawBuf[idx][i] * 11.5;
+            i === 0 ? eegCtx.moveTo(x, y) : eegCtx.lineTo(x, y);
+          }
+          eegCtx.stroke();
 
-  if (!reduceMotion) {
-    helmetTilt.rotation.z = motionLevel > 0.02 ? (0.16 * motionLevel * Math.sin(2 * Math.PI * 1.1 * t)) : (helmetTilt.rotation.z * 0.9);
-    helmetTilt.rotation.x = motionLevel > 0.02 ? (0.10 * motionLevel * Math.sin(2 * Math.PI * 1.4 * t)) : (helmetTilt.rotation.x * 0.9);
-  }
+          // Clean trace
+          eegCtx.strokeStyle = ch.col;
+          eegCtx.lineWidth = 1.85;
+          eegCtx.beginPath();
+          for (let i = 0; i < N_HIST; i++) {
+            const x = 44 + (i / (N_HIST - 1)) * (ew - 52);
+            const y = cy - cleanBuf[idx][i] * 11.5;
+            i === 0 ? eegCtx.moveTo(x, y) : eegCtx.lineTo(x, y);
+          }
+          eegCtx.stroke();
+        });
 
-  const alpha = simState === "alpha" ? 44 : 12;
-  const beta  = simState === "focus" ? 34 : 10;
-  const mu    = simState === "motor" ? 6  : 24;
-  const ssvep = simState === "ssvep" ? 40 : 0;
+        // Draw FFT PSD Spectrum (1-45 Hz parametric model curve)
+        const [fw, fh] = fitCanvas(fftC);
+        fftCtx.clearRect(0, 0, fw, fh);
+        let peakHz = 10.2, peakMag = 0;
+        const nBins = 44;
+        const barW = (fw - 28) / nBins;
+        for (let b = 0; b < nBins; b++) {
+          const hz = b + 1.5;
+          let mag =
+            p.d * Math.exp(-Math.pow((hz - 2.3) / 1.4, 2)) +
+            p.th * Math.exp(-Math.pow((hz - 5.8) / 1.6, 2)) +
+            p.al * Math.exp(-Math.pow((hz - 10.2) / 1.7, 2)) +
+            p.ssvep * 1.1 * Math.exp(-Math.pow((hz - 12.0) / 1.1, 2)) +
+            p.be * Math.exp(-Math.pow((hz - 21.5) / 4.2, 2)) +
+            (nlmsOn ? 0.04 : p.motion * 0.48) * Math.exp(-Math.pow((hz - 3.0) / 2.2, 2)) +
+            0.05 * Math.sin(simT * 5 + hz);
+          mag = Math.max(0.05, Math.min(1.9, mag));
+          if (mag > peakMag) { peakMag = mag; peakHz = hz; }
+          const bh = (mag / 2.0) * (fh - 24);
+          fftCtx.fillStyle = hz < 4 ? "#a855f7" : hz < 8 ? "#38bdf8" : hz < 13.5 ? "#10b981" : "#f472b6";
+          fftCtx.fillRect(14 + b * barW, fh - 16 - bh, Math.max(2, barW - 2), bh);
+        }
+        fftCtx.fillStyle = "#94a3b8";
+        fftCtx.font = "10px JetBrains Mono, monospace";
+        fftCtx.fillText("2Hz", 14, fh - 4);
+        fftCtx.fillText("10Hz", fw * 0.22, fh - 4);
+        fftCtx.fillText("20Hz", fw * 0.45, fh - 4);
+        fftCtx.fillText("35Hz", fw * 0.78, fh - 4);
+        document.getElementById("simPeakHz").textContent = "Peak: " + peakHz.toFixed(1) + " Hz";
 
-  const v1 = beta * Math.sin(2 * Math.PI * 20 * t) + 7 * Math.sin(2 * Math.PI * 6 * t) + art + (Math.random() - 0.5) * 3.5;
-  const v2 = beta * 1.1 * Math.sin(2 * Math.PI * 23 * t) + (simState === "focus" ? 14 : 4) * Math.sin(2 * Math.PI * 36 * t) + art * 0.9 + (Math.random() - 0.5) * 3.5;
-  const v3 = mu * Math.sin(2 * Math.PI * 10.5 * t) + (simState === "motor" ? 18 : 7) * Math.sin(2 * Math.PI * 21 * t) + art * 0.8 + (Math.random() - 0.5) * 3;
-  const v4 = alpha * Math.sin(2 * Math.PI * 10 * t) + ssvep * Math.sin(2 * Math.PI * 12 * t) + art * 1.05 + (Math.random() - 0.5) * 3;
-  const vBio = 26 * Math.pow(Math.max(0, Math.sin(Math.PI * (simState === "focus" ? 1.4 : 1.1) * t)), 4) - 8;
+        // Draw PPG Waveform
+        const [pw, ph] = fitCanvas(ppgC);
+        ppgCtx.clearRect(0, 0, pw, ph);
+        ppgCtx.strokeStyle = "#10b981";
+        ppgCtx.lineWidth = 2.0;
+        ppgCtx.beginPath();
+        for (let i = 0; i < ppgBuf.length; i++) {
+          const x = 8 + (i / (ppgBuf.length - 1)) * (pw - 16);
+          const y = ph * 0.76 - ppgBuf[i] * (ph * 0.56);
+          i === 0 ? ppgCtx.moveTo(x, y) : ppgCtx.lineTo(x, y);
+        }
+        ppgCtx.stroke();
 
-  const push = (a, v) => { a.copyWithin(0, 1); a[N_BUF - 1] = v; };
-  push(sBuf.CH1, v1); push(sBuf.CH2, v2); push(sBuf.CH3, v3); push(sBuf.CH4, v4);
-  push(sBuf.IMU, motWave + (Math.random() - 0.5) * 1.5); push(sBuf.BIO, vBio);
-
-  if (Math.floor(simT * 40) % 5 === 0) {
-    document.getElementById("m-ch1").textContent = Math.round(Math.abs(v1) + 10) + " uV";
-    document.getElementById("m-ch2").textContent = Math.round(Math.abs(v2) + 9) + " uV";
-    document.getElementById("m-ch3").textContent = Math.round(Math.abs(v3) + 8) + " uV";
-    document.getElementById("m-ch4").textContent = Math.round(Math.abs(v4) + 12) + " uV";
-    document.getElementById("m-imu").textContent = motionLevel.toFixed(2) + " g";
-    document.getElementById("m-bio").textContent = simState === "focus" ? "33.1 C" : "33.5 C";
-  }
-
-  const cv = document.getElementById("simCanvas");
-  const w = cv.clientWidth, h = cv.clientHeight;
-  if (w > 20 && h > 20) {
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    const ctx = cv.getContext("2d");
-    const cs = getComputedStyle(document.documentElement);
-    ctx.fillStyle = cs.getPropertyValue("--scope-bg").trim() || "#0f1218";
-    ctx.fillRect(0, 0, w, h);
-    const gridCol = cs.getPropertyValue("--scope-grid").trim() || "#1e2431";
-
-    const rows = [
-      [sBuf.CH1, "#ec4899"], [sBuf.CH2, "#0ea5e9"], [sBuf.CH3, "#10b981"],
-      [sBuf.CH4, "#f59e0b"], [sBuf.IMU, "#8b5cf6"], [sBuf.BIO, "#14b8a6"],
-    ];
-    const rowH = h / rows.length;
-    rows.forEach(([arr, col], idx) => {
-      const mid = (idx + 0.5) * rowH;
-      ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
-      ctx.strokeStyle = col; ctx.lineWidth = 1.65;
-      ctx.beginPath();
-      for (let i = 0; i < N_BUF; i++) {
-        const x = (i / (N_BUF - 1)) * w;
-        const y = mid - Math.max(-0.44, Math.min(0.44, arr[i] / 110)) * rowH;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        requestAnimationFrame(step);
       }
-      ctx.stroke();
-    });
-  }
-}
-
-function tick() {
-  requestAnimationFrame(tick);
-  if (autoExplode && !reduceMotion) {
-    animPhase += 0.015;
-    const t = 0.5 - 0.5 * Math.cos(animPhase);
-    document.getElementById("explodeInput").value = Math.round(t * 100);
-    setExplode(t);
-  }
-  if (pulsesOn && !reduceMotion && pulses.length) {
-    pulses.forEach(p => {
-      p.u = (p.u + p.spd * 0.016 + 1) % 1;
-      p.curve.getPointAt(p.u, p.mesh.position);
-    });
-  }
-  stepSim();
-  if (renderer && scene && camera) {
-    controls.update();
-    renderer.render(scene, camera);
-  }
-}
-
-window.addEventListener("load", () => {
-  initTheme();
-  document.getElementById("motionInput").addEventListener("input", e => {
-    motionLevel = Number(e.target.value) / 100;
-    document.getElementById("motionReadout").textContent = motionLevel.toFixed(2) + " g";
-  });
-  document.getElementById("btnFilter").onclick = function () {
-    filterOn = !filterOn;
-    this.classList.toggle("is-active", filterOn);
-    this.textContent = filterOn ? "MPU-9250 Adaptive Filter: ON" : "MPU-9250 Adaptive Filter: OFF";
-  };
-  initStudio3D();
-  requestAnimationFrame(tick);
-});
-</script>
+      requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 </html>
